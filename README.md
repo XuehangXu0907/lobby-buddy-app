@@ -6,6 +6,8 @@ A small Windows tray app for **League of Legends ARAM Mayhem**. When the augment
 
 ## What you see
 
+![Tier labels above three augment cards: S with "Best" and a strong synergy line, C, and C with a clash line](docs/images/cards-en.jpg)
+
 - A label above every card: a tier letter (**S**, **A**, **B** or **C**) and how many games the tier is based on.
 - The best card is marked with a gold border and a "Best" tag.
 - A second line names the augment you already hold that the card works well with (strong synergy, synergy) or badly with (conflict). With nothing held, it names the card's best partner.
@@ -27,6 +29,10 @@ It sits in the system tray and waits for a game. Right-click the tray icon for O
 If you start it in the middle of a game, it cannot know which augments you picked before, so it only shows best-partner hints for that game.
 
 ## Window
+
+![The window in a custom lobby with the shuffled teams, when a match is found with Decline, and in ARAM Mayhem champion select with the bench and win rates](docs/images/window-en.png)
+
+*Left to right: a custom lobby after Shuffle, a match found, ARAM Mayhem champion select.*
 
 - Open it by double-clicking the tray icon, or with **Open Lobby Buddy** at the top of the tray menu. It also opens once by itself on the first start. The close button only hides it: the app keeps running in the tray until you choose Exit there. The window remembers where you put it.
 - One page, top to bottom: whether the League client runs and what it is doing (lobby, queue, match found, champion select, in game); then the tools for the moment: the custom lobby's teams, Decline when a match is found, or the ARAM bench, else a hint where tools show up; then the **Switches** card: auto accept, auto switch sides, the wrong-team prompt, bring the window to the front, show labels and show synergy, each with a one-line description, and the language. The statistics date and the version stay at the bottom. The page scrolls when it is taller than the window.
