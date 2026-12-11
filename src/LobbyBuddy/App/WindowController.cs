@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Media;
 using LobbyBuddy.Core.Engine;
 using LobbyBuddy.Core.Lobby;
+using LobbyBuddy.Core.Plugin;
 using LobbyBuddy.Core.Localization;
 using LobbyBuddy.Core.Rates;
 using LobbyBuddy.Core.Ui;
@@ -21,6 +22,7 @@ internal sealed class WindowController : IDisposable
     private readonly MainWindow _window;
     private readonly LobbyHub _hub;
     private readonly Func<Settings> _settings;
+    private readonly Func<bool> _pluginRunning;
     private readonly Action<Settings> _changeSettings;
     private readonly Func<Lang> _lang;
     private readonly Func<string?> _dataLine;
@@ -36,9 +38,10 @@ internal sealed class WindowController : IDisposable
     private (int Left, int Top)? _position;
     private bool _disposed;
 
+    /// <param name="pluginRunning">Whether the Lobby Buddy Pengu plugin runs in the client; null: never.</param>
     public WindowController(MainWindow window, LobbyHub hub, Func<Settings> settings, Action<Settings> changeSettings,
-        Func<Lang> lang, Func<string?> dataLine, ChampionRatesFeed? rates = null)
-        : this(window, hub, settings, changeSettings, lang, dataLine, null, null, null, rates)
+        Func<Lang> lang, Func<string?> dataLine, ChampionRatesFeed? rates = null, Func<bool>? pluginRunning = null)
+        : this(window, hub, settings, changeSettings, lang, dataLine, null, null, null, rates, pluginRunning)
     {
     }
 
@@ -49,14 +52,16 @@ internal sealed class WindowController : IDisposable
     /// </param>
     /// <param name="windowState">Whether the window is visible and whether it is minimised; null: the window's own.</param>
     /// <param name="rates">The champion rate feed; null: the bench shows no rates.</param>
+    /// <param name="pluginRunning">Whether the Lobby Buddy Pengu plugin runs in the client; null: never.</param>
     /// <remarks>
     /// Tests pass recorders for <paramref name="front"/> and <paramref name="show"/> and a stand-in for
     /// <paramref name="windowState"/>, so no window is ever shown or activated.
     /// </remarks>
     internal WindowController(MainWindow window, LobbyHub hub, Func<Settings> settings, Action<Settings> changeSettings,
         Func<Lang> lang, Func<string?> dataLine, Action<FrontAction>? front, Action<bool>? show,
-        Func<(bool Visible, bool Minimized)>? windowState, ChampionRatesFeed? rates = null)
+        Func<(bool Visible, bool Minimized)>? windowState, ChampionRatesFeed? rates = null, Func<bool>? pluginRunning = null)
     {
+        _pluginRunning = pluginRunning ?? (() => false);
         _window = window;
         _hub = hub;
         _settings = settings;
@@ -74,6 +79,8 @@ internal sealed class WindowController : IDisposable
         window.CancelClicked += Cancel;
         window.SwitchClicked += Switch;
         window.DeclineClicked += Decline;
+        window.HandOverClicked += AcceptHandOver;
+        window.HandOverDeclined += DeclineHandOver;
         window.BenchClicked += Swap;
         window.ToggleChanged += Toggle;
         window.LanguageChosen += ChooseLanguage;
@@ -92,14 +99,17 @@ internal sealed class WindowController : IDisposable
     {
         if (_disposed) return;
         var settings = _settings();
+        var running = _pluginRunning();
         var hub = _hub.Snapshot;
-        var view = WindowViewBuilder.Build(hub, _dataLine(), settings, _lang(), _rates?.Current);
+        var view = WindowViewBuilder.Build(hub, _dataLine(), settings, _lang(), _rates?.Current, running);
         _window.Apply(view);
         // Only due once a day; the feed ignores the rest.
         if (_rates is not null && hub.Phase == "ChampSelect" && hub.Mayhem) _ = _rates.RefreshAsync(CancellationToken.None);
         _lockTimer.Enabled = hub.Lobby.LockSeconds > 0;
         var (visible, minimized) = _windowState();
-        var action = _tracker.Update(FrontPolicy.Wanted(settings, hub), visible, minimized, hub.Phase);
+        // Handed over, bring-to-front is paused: a raised window steps back as when the phase ends.
+        var action = _tracker.Update(FrontPolicy.Wanted(HandOver.Effective(settings, running), hub), visible, minimized,
+            hub.Phase);
         if (action != FrontAction.None) _front(action);
         foreach (var item in view.Bench?.Items ?? [])
         {
@@ -173,6 +183,8 @@ internal sealed class WindowController : IDisposable
         _window.CancelClicked -= Cancel;
         _window.SwitchClicked -= Switch;
         _window.DeclineClicked -= Decline;
+        _window.HandOverClicked -= AcceptHandOver;
+        _window.HandOverDeclined -= DeclineHandOver;
         _window.BenchClicked -= Swap;
         _window.ToggleChanged -= Toggle;
         _window.LanguageChosen -= ChooseLanguage;
@@ -244,6 +256,11 @@ internal sealed class WindowController : IDisposable
 
     private void Decline() => _ = _hub.DeclineAsync();
 
+    // Saves always start from the real settings, never the paused ones.
+    private void AcceptHandOver() => _changeSettings(_settings() with { PluginHandOver = true });
+
+    private void DeclineHandOver() => _changeSettings(_settings() with { PluginHandOver = false });
+
     private void Swap(int championId) => _ = _hub.SwapAsync(championId);
 
     private void Toggle(ToggleKey key, bool on)
@@ -257,6 +274,7 @@ internal sealed class WindowController : IDisposable
             ToggleKey.BringToFront => s with { BringToFront = on },
             ToggleKey.Labels => s with { ShowLabels = on },
             ToggleKey.Synergy => s with { ShowSynergy = on },
+            ToggleKey.HandOver => s with { PluginHandOver = on },
             _ => s,
         });
     }

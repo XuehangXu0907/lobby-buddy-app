@@ -18,7 +18,7 @@ A small Windows tray app for **League of Legends ARAM Mayhem**. When the augment
 
 - Windows 10 (version 2004 or later) or Windows 11, 64-bit. No administrator rights needed.
 - The game must run in **Borderless** or **Windowed** mode. An overlay cannot draw over exclusive fullscreen: switch it in the game's Video settings (the tray tells you when it is needed).
-- The Windows text-recognition (OCR) language that matches your game client's language. For example, an English client needs English, a Chinese client needs Chinese. If it is missing, the tray says which one; add it under Settings > Time & language > Language & region (this may need an administrator).
+- The Windows text-recognition (OCR) language that matches your game client's language. For example, an English client needs English, a Chinese client needs Chinese: simplified Chinese for the Chinese mainland, Malaysian and Singaporean clients, traditional Chinese for the Taiwan and Hong Kong clients. If it is missing, the tray says which one; add it under Settings > Time & language > Language & region (this may need an administrator).
 
 ## Use
 
@@ -53,6 +53,17 @@ They work through the League client's own local interface on your PC. Nothing is
 
 Team posts carry the same signature code as the Lobby Buddy Pengu plugin, so app users and plugin users can be in one lobby: each reads and follows the other's posts. A post is written in the app's language.
 
+## With the Lobby Buddy Pengu plugin
+
+If you also use the Lobby Buddy Pengu plugin, the app notices when the plugin runs in the League client. The window then offers **Hand over to the plugin**:
+
+- Shuffle, Decline and the bench leave the window; one note says the plugin in the client provides them. Augment labels, the client status and the switches for labels stay.
+- Auto accept, auto switch sides, the wrong-team notification and bring-to-front pause. Your own settings for them do not change.
+- The plugin's auto accept, auto switch, "Decline after accept" and "ARAM free bench swap" are off by default; the note names the ones to turn on in the gear at the client's top right.
+- The switch **Hand over to the Pengu plugin** undoes it at any time. When the client closes or the plugin is turned off, the app's own tools come back by themselves.
+
+**No thanks** keeps everything in the app, and the offer does not come back.
+
 ## Where the numbers come from
 
 Statistics come from [resg.top](https://resg.top) through a daily mirror on GitHub. The app downloads about 7 MB for each changed version, at start or once a day, never during a game. For statistics the app only contacts GitHub; it never asks resg.top (see Privacy for everything it contacts). Where the mirror has no data for a champion, no labels are shown for it. Everything is cached locally. A tier combines how much better or worse than average the augment does on your champion with how well it combines with what you hold, adjusted so that small samples cannot look better than large ones.
@@ -70,6 +81,7 @@ Right after a new patch, a champion may have few games in the newest data. Until
 - It draws its own transparent window on top, which screen capture does not see.
 - It never picks for you.
 - It never posts to the lobby chat, accepts or declines a match, switches sides or swaps a champion unless you clicked it or turned that switch on.
+- To see whether the Lobby Buddy Pengu plugin runs, it reads which files the League client process has loaded and the Pengu Loader plugins folder. It never opens Pengu Loader's settings or data and never writes to them.
 
 ## Privacy
 
@@ -79,7 +91,7 @@ The app contacts exactly three things:
 2. **The League client on this PC**, through its local interface (127.0.0.1, never over the network), for the lobby tools.
 3. **Riot's match-history service**, which the app asks for the lobby members' recent games, as the client itself does, using the client's own sign-in token (and the same User-Agent). The token is never saved or logged. The games give each player a rating that only balances the shuffle; ratings are never shown.
 
-It never contacts resg.top or anything else. Logs never contain chat text, player names or sign-in tokens. Saving diagnostics is off by default; when you turn it on, card screenshots (name strips only) and what was read are saved in a local folder, and nothing is uploaded.
+Seeing whether the Pengu plugin runs contacts nothing: it only reads files on this PC. It never contacts resg.top or anything else. Logs never contain chat text, player names or sign-in tokens. Saving diagnostics is off by default; when you turn it on, card screenshots (name strips only) and what was read are saved in a local folder, and nothing is uploaded.
 
 ## Settings and logs
 

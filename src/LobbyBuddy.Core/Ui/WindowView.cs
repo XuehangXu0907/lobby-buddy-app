@@ -3,7 +3,7 @@ using LobbyBuddy.Core.Localization;
 namespace LobbyBuddy.Core.Ui;
 
 /// <summary>Which switch a <see cref="Toggle"/> stands for.</summary>
-public enum ToggleKey { AutoSwitch, AutoAccept, SwitchPrompt, BringToFront, Labels, Synergy }
+public enum ToggleKey { AutoSwitch, AutoAccept, SwitchPrompt, BringToFront, Labels, Synergy, HandOver }
 
 /// <summary>One switch: its title, its state and a one-line description under the title.</summary>
 public sealed record Toggle(ToggleKey Key, string Text, bool On, string? Description);
@@ -39,14 +39,25 @@ public sealed record BenchView(string Title, IReadOnlyList<BenchItem> Items, str
 /// <summary>One entry of the language list; a null <paramref name="Code"/> means "same as the client".</summary>
 public sealed record LanguageChoice(string? Code, string Text);
 
+/// <summary>The offer to hand the duplicate tools over to the Lobby Buddy Pengu plugin, with its two buttons.</summary>
+public sealed record OfferView(string Title, string Body, string Accept, string Decline);
+
+/// <summary>
+/// Shown instead of the lobby, ready-check and bench sections while handed over: what the plugin provides, and which of
+/// its switches (off by default) to turn on in the client.
+/// </summary>
+public sealed record HandedOverView(string Line, string Hint);
+
 /// <summary>
 /// Everything the window shows, as plain text and flags; <paramref name="Lang"/> is the language of the texts.
 /// <paramref name="Minimize"/> and <paramref name="Close"/> name the title bar's icon buttons. <paramref name="IdleText"/>
-/// is set exactly when none of <paramref name="Lobby"/>, <paramref name="Ready"/> and <paramref name="Bench"/> is.
-/// <paramref name="Switches"/> holds every switch, in the order the window shows them.
+/// is set exactly when none of <paramref name="Lobby"/>, <paramref name="Ready"/>, <paramref name="Bench"/> and
+/// <paramref name="HandedOver"/> is. <paramref name="Switches"/> holds every switch, in the order the window shows them.
+/// <paramref name="Offer"/> is set while the Pengu plugin runs and the user has not decided about handing over.
 /// </summary>
 public sealed record WindowView(string Title, string AppName, string Minimize, string Close,
     string Status, bool Connected,
     string? DataLine, LobbyView? Lobby, ReadyView? Ready, BenchView? Bench, string? IdleText,
     string SwitchesTitle, IReadOnlyList<Toggle> Switches,
-    string LanguageLabel, IReadOnlyList<LanguageChoice> Languages, int LanguageIndex, Lang Lang);
+    string LanguageLabel, IReadOnlyList<LanguageChoice> Languages, int LanguageIndex, Lang Lang,
+    OfferView? Offer = null, HandedOverView? HandedOver = null);

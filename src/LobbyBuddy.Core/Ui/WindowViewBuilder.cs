@@ -2,6 +2,7 @@ using System.Globalization;
 using LobbyBuddy.Core.Engine;
 using LobbyBuddy.Core.Lcu;
 using LobbyBuddy.Core.Lobby;
+using LobbyBuddy.Core.Plugin;
 using LobbyBuddy.Core.Localization;
 using LobbyBuddy.Core.Rates;
 
@@ -15,31 +16,67 @@ public static class WindowViewBuilder
 
     /// <param name="dataLine">The tray's statistics line, passed in as the tray builds it.</param>
     /// <param name="rates">The champion win-rate table; the bench shows it only in ARAM Mayhem.</param>
-    public static WindowView Build(HubSnapshot hub, string? dataLine, Settings settings, Lang lang, ChampionRates? rates = null)
+    /// <param name="pluginRunning">
+    /// Whether the Lobby Buddy Pengu plugin runs in the client: it brings the hand-over offer and switch, and while
+    /// handed over the duplicate tools and switches give way to one note.
+    /// </param>
+    public static WindowView Build(HubSnapshot hub, string? dataLine, Settings settings, Lang lang, ChampionRates? rates = null,
+        bool pluginRunning = false)
     {
         var connected = hub.Link != LinkState.Disconnected;
-        var customLobby = connected && hub.Lobby.InCustomLobby;
+        var handedOver = HandOver.Active(settings, pluginRunning);
+        var customLobby = connected && hub.Lobby.InCustomLobby && !handedOver;
         var lobby = customLobby ? BuildLobby(hub.Lobby, lang) : null;
-        var ready = hub.Phase == "ReadyCheck" ? BuildReady(hub.Ready, lang) : null;
-        var bench = hub.Phase == "ChampSelect" && hub.Bench.Aram ? BuildBench(hub, lang, hub.Mayhem ? rates : null) : null;
+        var ready = hub.Phase == "ReadyCheck" && !handedOver ? BuildReady(hub.Ready, lang) : null;
+        var bench = hub.Phase == "ChampSelect" && hub.Bench.Aram && !handedOver
+            ? BuildBench(hub, lang, hub.Mayhem ? rates : null)
+            : null;
         var appName = Strings.T(lang, "app.name");
         return new WindowView(
             appName, appName,
             Strings.T(lang, "window.minimize"), Strings.T(lang, "window.close"),
             StatusKey(hub, lang), connected, dataLine,
             lobby, ready, bench,
-            lobby is null && ready is null && bench is null ? Strings.T(lang, "window.idle") : null,
+            lobby is null && ready is null && bench is null && !handedOver ? Strings.T(lang, "window.idle") : null,
             Strings.T(lang, "switches.title"),
-            [
-                Switch(lang, ToggleKey.AutoAccept, "tools.autoAccept", "desc.autoAccept", settings.AutoAccept),
-                Switch(lang, ToggleKey.AutoSwitch, "tools.autoSwitch", "desc.autoSwitch", settings.AutoSwitch),
-                Switch(lang, ToggleKey.SwitchPrompt, "tools.switchPrompt", "desc.switchPrompt", settings.SwitchPrompt),
-                Switch(lang, ToggleKey.BringToFront, "tools.bringToFront", "desc.bringToFront", settings.BringToFront),
-                Switch(lang, ToggleKey.Labels, "tray.showLabels", "desc.labels", settings.ShowLabels),
-                Switch(lang, ToggleKey.Synergy, "tray.showSynergy", "desc.synergy", settings.ShowSynergy),
-            ],
+            Switches(settings, lang, pluginRunning, handedOver),
             Strings.T(lang, "tray.language"), LanguageChoices(lang),
-            Array.FindIndex(Choices, c => c.Code == settings.Language) + 1, lang);
+            Array.FindIndex(Choices, c => c.Code == settings.Language) + 1, lang,
+            pluginRunning && settings.PluginHandOver is null
+                ? new OfferView(Strings.T(lang, "offer.title"), Strings.T(lang, "offer.body"),
+                    Strings.T(lang, "offer.accept"), Strings.T(lang, "offer.decline"))
+                : null,
+            handedOver ? new HandedOverView(Strings.T(lang, "handover.note"), Hint(settings, lang)) : null);
+    }
+
+    // The hand-over switch comes first while the plugin runs; while handed over the four paused switches are left out.
+    private static List<Toggle> Switches(Settings settings, Lang lang, bool pluginRunning, bool handedOver)
+    {
+        var switches = new List<Toggle>();
+        if (pluginRunning)
+            switches.Add(Switch(lang, ToggleKey.HandOver, "tools.handOver", "desc.handOver", settings.PluginHandOver == true));
+        if (!handedOver)
+        {
+            switches.Add(Switch(lang, ToggleKey.AutoAccept, "tools.autoAccept", "desc.autoAccept", settings.AutoAccept));
+            switches.Add(Switch(lang, ToggleKey.AutoSwitch, "tools.autoSwitch", "desc.autoSwitch", settings.AutoSwitch));
+            switches.Add(Switch(lang, ToggleKey.SwitchPrompt, "tools.switchPrompt", "desc.switchPrompt", settings.SwitchPrompt));
+            switches.Add(Switch(lang, ToggleKey.BringToFront, "tools.bringToFront", "desc.bringToFront", settings.BringToFront));
+        }
+        switches.Add(Switch(lang, ToggleKey.Labels, "tray.showLabels", "desc.labels", settings.ShowLabels));
+        switches.Add(Switch(lang, ToggleKey.Synergy, "tray.showSynergy", "desc.synergy", settings.ShowSynergy));
+        return switches;
+    }
+
+    // The plugin's switches that are off by default: auto accept and auto switch when the user had them on in the app,
+    // and always the two the app offered as buttons. Named as the plugin names them.
+    private static string Hint(Settings settings, Lang lang)
+    {
+        var names = new List<string>();
+        if (settings.AutoAccept) names.Add(Strings.T(lang, "plugin.autoAccept"));
+        if (settings.AutoSwitch) names.Add(Strings.T(lang, "plugin.autoSwitch"));
+        names.Add(Strings.T(lang, "plugin.declineAfterAccept"));
+        names.Add(Strings.T(lang, "plugin.benchSwap"));
+        return Strings.T(lang, "handover.hint", string.Join(Strings.T(lang, "list.separator"), names));
     }
 
     private static Toggle Switch(Lang lang, ToggleKey key, string text, string description, bool on) =>

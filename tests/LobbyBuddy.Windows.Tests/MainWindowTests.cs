@@ -187,6 +187,53 @@ public class MainWindowTests
     });
 
     [Fact]
+    public void Switch_rows_left_out_of_the_view_are_hidden() => Sta.Run(() =>
+    {
+        var w = NewWindow();
+        w.Apply(WindowViewBuilder.Build(Hub("Lobby"), null, new Settings(PluginHandOver: false), Lang.En, pluginRunning: true));
+        Assert.True(Shown(w.Find("toggle-" + ToggleKey.HandOver)));
+        Assert.True(Shown(w.Find("toggle-" + ToggleKey.AutoAccept)));
+
+        // Handed over: the four paused switches leave the card.
+        w.Apply(WindowViewBuilder.Build(Hub("Lobby"), null, new Settings(PluginHandOver: true), Lang.En, pluginRunning: true));
+        Assert.True(Shown(w.Find("toggle-" + ToggleKey.HandOver)));
+        foreach (var key in new[] { ToggleKey.AutoAccept, ToggleKey.AutoSwitch, ToggleKey.SwitchPrompt, ToggleKey.BringToFront })
+            Assert.False(Shown(w.Find("toggle-" + key)), key.ToString());
+
+        // The plugin is gone: the hand-over switch leaves and the four come back.
+        w.Apply(WindowViewBuilder.Build(Hub("Lobby"), null, new Settings(PluginHandOver: true), Lang.En, pluginRunning: false));
+        Assert.False(Shown(w.Find("toggle-" + ToggleKey.HandOver)));
+        Assert.True(Shown(w.Find("toggle-" + ToggleKey.AutoAccept)));
+    });
+
+    [Fact]
+    public void Offer_and_hand_over_cards_follow_the_view() => Sta.Run(() =>
+    {
+        var w = NewWindow();
+        w.Apply(WindowViewBuilder.Build(Hub("Lobby"), null, new Settings(), Lang.En, pluginRunning: true));
+        Assert.True(w.SectionShown("offer"));
+        Assert.False(w.SectionShown("handed-over"));
+        Assert.Contains("The Lobby Buddy Pengu plugin is running in the client", TextsIn(w.Find("offer")));
+        Assert.Equal("Hand over to the plugin", ((Button)w.Find("handover-accept")).Content);
+        Assert.Equal("No thanks", ((Button)w.Find("handover-decline")).Content);
+
+        w.Apply(WindowViewBuilder.Build(Hub("ReadyCheck"), null, new Settings(AutoAccept: true, PluginHandOver: true), Lang.En,
+            pluginRunning: true));
+        Assert.False(w.SectionShown("offer"));
+        Assert.True(w.SectionShown("handed-over"));
+        Assert.False(w.SectionShown("ready"));
+        Assert.False(w.SectionShown("idle"));
+        var texts = TextsIn(w.Find("handed-over"));
+        Assert.Contains("Shuffle, Decline and the bench come from the Lobby Buddy Pengu plugin in the client.", texts);
+        Assert.Contains(texts, t => t.EndsWith("Auto accept, Decline after accept, ARAM free bench swap", StringComparison.Ordinal));
+
+        w.Apply(View(Hub("Lobby")));
+        Assert.False(w.SectionShown("offer"));
+        Assert.False(w.SectionShown("handed-over"));
+        Assert.True(w.SectionShown("idle"));
+    });
+
+    [Fact]
     public void Apply_keeps_one_button_per_bench_champion() => Sta.Run(() =>
     {
         var w = NewWindow();
@@ -408,18 +455,22 @@ public class MainWindowTests
         })
         {
             w.Apply(view);
-            foreach (var key in Enum.GetValues<ToggleKey>()) Assert.True(Shown(w.Find("toggle-" + key)), key.ToString());
+            // Every switch but the hand-over one, which only shows while the Pengu plugin runs.
+            foreach (var key in Enum.GetValues<ToggleKey>().Where(k => k != ToggleKey.HandOver))
+                Assert.True(Shown(w.Find("toggle-" + key)), key.ToString());
             Assert.True(Shown(w.Find("language")));
             Assert.Equal("数据", w.DataLine.Text);
             Assert.True(Shown(w.DataLine));
         }
 
         // The switches card keeps the view's order.
+        // Without the Pengu plugin there is no hand-over switch.
+        var keys = Enum.GetValues<ToggleKey>().Where(k => k != ToggleKey.HandOver).ToArray();
         var rows = w.SwitchRows.Children.Cast<FrameworkElement>().ToList();
-        Assert.Equal(Enum.GetValues<ToggleKey>().Length, rows.Count);
+        Assert.Equal(keys.Length, rows.Count);
         Assert.Equal(
             [ToggleKey.AutoAccept, ToggleKey.AutoSwitch, ToggleKey.SwitchPrompt, ToggleKey.BringToFront, ToggleKey.Labels, ToggleKey.Synergy],
-            rows.Select(r => Enum.GetValues<ToggleKey>().Single(k => r.IsAncestorOf(w.Find("toggle-" + k)))));
+            rows.Select(r => keys.Single(k => r.IsAncestorOf(w.Find("toggle-" + k)))));
     });
 
     [Fact]

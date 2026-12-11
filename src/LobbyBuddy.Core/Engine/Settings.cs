@@ -5,10 +5,12 @@ namespace LobbyBuddy.Core.Engine;
 /// <summary>
 /// The user's choices from the tray. <paramref name="Language"/> is a UI language code
 /// (<c>en</c>, <c>zh-Hans</c>, <c>zh-Hant</c>, <c>ko</c>) or null to follow the League client.
+/// <paramref name="PluginHandOver"/>: null, not decided yet; true, the duplicate tools are left to the Lobby Buddy Pengu
+/// plugin while it runs in the client; false, refused.
 /// </summary>
 public sealed record Settings(bool ShowLabels = true, bool ShowSynergy = true, string? Language = null, bool Diagnostics = false,
     bool AutoSwitch = false, bool AutoAccept = false, bool SwitchPrompt = true, bool BringToFront = true,
-    int? WindowLeft = null, int? WindowTop = null, bool WindowShownOnce = false)
+    int? WindowLeft = null, int? WindowTop = null, bool WindowShownOnce = false, bool? PluginHandOver = null)
 {
     private static readonly JsonSerializerOptions Json = new()
     {

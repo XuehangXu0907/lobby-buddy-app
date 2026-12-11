@@ -54,6 +54,9 @@ public sealed partial class MainWindow : Window
     private bool _quiet;
 
     public event Action? ShuffleClicked, ConfirmClicked, CancelClicked, SwitchClicked, DeclineClicked;
+
+    /// <summary>The offer's two buttons: hand the duplicate tools over to the Pengu plugin, or not.</summary>
+    public event Action? HandOverClicked, HandOverDeclined;
     public event Action<int>? BenchClicked;
     public event Action<ToggleKey, bool>? ToggleChanged;
     public event Action<string?>? LanguageChosen;
@@ -93,6 +96,12 @@ public sealed partial class MainWindow : Window
         _named["cancel"] = CancelButton;
         _named["switch"] = SwitchButton;
         _named["decline"] = DeclineButton;
+        HandOverAcceptButton.Click += (_, _) => HandOverClicked?.Invoke();
+        HandOverDeclineButton.Click += (_, _) => HandOverDeclined?.Invoke();
+        _named["offer"] = OfferCard;
+        _named["handed-over"] = HandedOverCard;
+        _named["handover-accept"] = HandOverAcceptButton;
+        _named["handover-decline"] = HandOverDeclineButton;
         _named["language"] = LanguageBox;
         _named["minimize"] = MinimizeButton;
         _named["close"] = CloseButton;
@@ -109,6 +118,8 @@ public sealed partial class MainWindow : Window
         SetShown("ready", ReadyCard, false);
         SetShown("bench", BenchCard, false);
         SetShown("idle", IdleCard, false);
+        SetShown("offer", OfferCard, false);
+        SetShown("handed-over", HandedOverCard, false);
     }
 
     /// <summary>Shows <paramref name="view"/>. Setting switches and the language here raises no events.</summary>
@@ -127,6 +138,8 @@ public sealed partial class MainWindow : Window
             ApplyLobby(view.Lobby);
             ApplyReady(view.Ready);
             ApplyBench(view.Bench);
+            ApplyOffer(view.Offer);
+            ApplyHandedOver(view.HandedOver);
             SetShown("idle", IdleCard, view.IdleText is not null);
             IdleText.Text = view.IdleText ?? "";
             SwitchesTitle.Text = view.SwitchesTitle;
@@ -329,6 +342,24 @@ public sealed partial class MainWindow : Window
         panel.Visibility = lines.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
+    private void ApplyOffer(OfferView? offer)
+    {
+        SetShown("offer", OfferCard, offer is not null);
+        if (offer is null) return;
+        OfferTitle.Text = offer.Title;
+        OfferBody.Text = offer.Body;
+        HandOverAcceptButton.Content = offer.Accept;
+        HandOverDeclineButton.Content = offer.Decline;
+    }
+
+    private void ApplyHandedOver(HandedOverView? handedOver)
+    {
+        SetShown("handed-over", HandedOverCard, handedOver is not null);
+        if (handedOver is null) return;
+        HandedOverLine.Text = handedOver.Line;
+        HandedOverHint.Text = handedOver.Hint;
+    }
+
     private void ApplyReady(ReadyView? ready)
     {
         SetShown("ready", ReadyCard, ready is not null);
@@ -419,6 +450,11 @@ public sealed partial class MainWindow : Window
             }
             row.Show(toggle, first: i == 0);
         }
+        // A row the view leaves out (the hand-over switch without the plugin, the paused switches while handed over) is
+        // kept for later but hidden; the shown rows come first.
+        var shown = toggles.Select(t => t.Key).ToHashSet();
+        foreach (var (key, row) in _switchRows)
+            row.Root.Visibility = shown.Contains(key) ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void OnSwitch(ToggleKey key, ToggleButton source)

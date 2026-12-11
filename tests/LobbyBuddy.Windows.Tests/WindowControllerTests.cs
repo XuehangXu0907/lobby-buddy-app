@@ -13,6 +13,7 @@ using LobbyBuddy.App;
 using LobbyBuddy.Core.Engine;
 using LobbyBuddy.Core.Lcu;
 using LobbyBuddy.Core.Lobby;
+using LobbyBuddy.Core.Plugin;
 using LobbyBuddy.Core.Localization;
 using LobbyBuddy.Core.Rates;
 using LobbyBuddy.Core.Ui;
@@ -62,9 +63,10 @@ public class WindowControllerTests
             Settings = settings ?? new Settings();
             Window = new MainWindow(null);
             // random() is 0.99: a shuffle of four players picks the last of the six splits.
-            Hub = new LobbyHub(Clock, () => 0.99, () => Settings, () => Lang.En, null, _sgp);
+            // As the tray app does: the hub acts on the switches the hand-over leaves.
+            Hub = new LobbyHub(Clock, () => 0.99, () => HandOver.Effective(Settings, PluginRunning), () => Lang.En, null, _sgp);
             Controller = new WindowController(Window, Hub, () => Settings, Change, () => Lang.En, () => DataLine, Front, Show,
-                () => (Visible, Minimized), rates);
+                () => (Visible, Minimized), rates, () => PluginRunning);
         }
 
         public FakeTimeProvider Clock { get; } = new();
@@ -78,6 +80,9 @@ public class WindowControllerTests
         public FakeClient Client { get; } = new();
 
         public Settings Settings { get; private set; }
+
+        /// <summary>Whether the Lobby Buddy Pengu plugin runs in the client.</summary>
+        public bool PluginRunning { get; set; }
 
         /// <summary>Every settings change, in order.</summary>
         public List<Settings> Saved { get; } = [];
@@ -251,6 +256,79 @@ public class WindowControllerTests
         encoder.Save(stream);
         return stream.ToArray();
     }
+
+    [Fact]
+    public void Hand_over_from_the_offer_saves_yes_and_shows_the_note() => Sta.Run(() =>
+    {
+        using var h = new Harness();
+        h.PluginRunning = true;
+        h.Controller.Refresh();
+        Assert.True(h.Window.SectionShown("offer"));
+
+        Click(h.Window.Find("handover-accept"));
+        Assert.True(h.Settings.PluginHandOver);
+        Assert.False(h.Window.SectionShown("offer"));
+        Assert.True(h.Window.SectionShown("handed-over"));
+    });
+
+    [Fact]
+    public void No_thanks_saves_no_and_the_offer_does_not_come_back() => Sta.Run(() =>
+    {
+        using var h = new Harness();
+        h.PluginRunning = true;
+        h.Controller.Refresh();
+        Click(h.Window.Find("handover-decline"));
+        Assert.False(h.Settings.PluginHandOver);
+        Assert.False(h.Window.SectionShown("offer"));
+
+        h.Controller.Refresh();
+        Assert.False(h.Window.SectionShown("offer"));
+        Assert.False(h.Window.SectionShown("handed-over"));
+        Assert.False(((ToggleButton)h.Window.Find("toggle-" + ToggleKey.HandOver)).IsChecked);
+    });
+
+    [Fact]
+    public void Turning_the_hand_over_switch_off_brings_the_tools_back() => Sta.Run(() =>
+    {
+        using var h = new Harness(new Settings(PluginHandOver: true));
+        h.PluginRunning = true;
+        h.Connect();
+        h.Phase("ReadyCheck");
+        Assert.False(h.Window.SectionShown("ready"));
+        Assert.True(h.Window.SectionShown("handed-over"));
+
+        h.Flip("toggle-" + ToggleKey.HandOver);
+        Assert.False(h.Settings.PluginHandOver);
+        Assert.True(h.Window.SectionShown("ready"));
+        Assert.False(h.Window.SectionShown("handed-over"));
+    });
+
+    [Fact]
+    public void Handing_over_in_a_ready_check_releases_the_raised_window() => Sta.Run(() =>
+    {
+        using var h = new Harness();
+        h.Connect();
+        h.Phase("ReadyCheck");
+        Assert.Equal([FrontAction.Raise], h.Fronts);
+
+        // The plugin is found; the user hands over from the offer: the window steps back and hides again.
+        h.PluginRunning = true;
+        h.Controller.Refresh();
+        Click(h.Window.Find("handover-accept"));
+        Assert.Equal([FrontAction.Raise, FrontAction.ReleaseAndHide], h.Fronts);
+    });
+
+    [Fact]
+    public void A_switch_flipped_while_handed_over_keeps_the_paused_switches_saved() => Sta.Run(() =>
+    {
+        using var h = new Harness(new Settings(AutoAccept: true, BringToFront: true, PluginHandOver: true));
+        h.PluginRunning = true;
+        h.Controller.Refresh();
+        h.Flip("toggle-" + ToggleKey.Labels);
+        Assert.False(h.Settings.ShowLabels);
+        Assert.True(h.Settings.AutoAccept);
+        Assert.True(h.Settings.BringToFront);
+    });
 
     [Fact]
     public void Refresh_draws_the_hub_and_every_hub_change_draws_again() => Sta.Run(() =>

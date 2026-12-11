@@ -63,6 +63,29 @@ public class SettingsTests
     }
 
     [Fact]
+    public void Plugin_hand_over_is_undecided_in_an_old_file_and_roundtrips()
+    {
+        var path = TempFile();
+        try
+        {
+            // A settings file written before this version has no pluginHandOver.
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            File.WriteAllText(path, """{ "autoAccept": true }""");
+            Assert.Null(Settings.Load(path).PluginHandOver);
+
+            new Settings(PluginHandOver: true).Save(path);
+            Assert.Contains("\"pluginHandOver\": true", File.ReadAllText(path));
+            Assert.True(Settings.Load(path).PluginHandOver);
+            new Settings(PluginHandOver: false).Save(path);
+            Assert.False(Settings.Load(path).PluginHandOver);
+        }
+        finally
+        {
+            Directory.Delete(Path.GetDirectoryName(Path.GetDirectoryName(path))!, recursive: true);
+        }
+    }
+
+    [Fact]
     public void Window_and_lobby_tool_settings_roundtrip_and_default()
     {
         var path = TempFile();

@@ -14,6 +14,9 @@ public class LocalizationTests
 
     [Theory]
     [InlineData("zh_CN", "zh-Hans-CN")] [InlineData("zh_TW", "zh-Hant-TW")] [InlineData("en_US", "en-US")] [InlineData("ko_KR", "ko-KR")]
+    // Windows has no recognizer for "zh-MY" or "zh-HK" (no script): Malaysian and Singaporean Chinese clients read
+    // simplified Chinese, Hong Kong clients traditional. A Malaysian client got no labels at all (2026-12-11).
+    [InlineData("zh_MY", "zh-Hans-CN")] [InlineData("zh_SG", "zh-Hans-CN")] [InlineData("zh_HK", "zh-Hant-TW")]
     public void OcrTag_maps_locales(string locale, string tag) => Assert.Equal(tag, Languages.OcrTag(locale));
 
     [Theory]

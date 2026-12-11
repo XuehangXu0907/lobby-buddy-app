@@ -18,8 +18,80 @@ public class WindowViewBuilderTests
         bool full = false, AutoStatus? auto = null, bool ignored = false, SendNote note = SendNote.None, string? detail = null)
         => new(true, preview, lockSeconds, busy, belong, full, auto, ignored, note, detail);
 
-    private static WindowView Build(HubSnapshot hub, Lang lang = Lang.En, Settings? settings = null)
-        => WindowViewBuilder.Build(hub, null, settings ?? new Settings(), lang);
+    private static WindowView Build(HubSnapshot hub, Lang lang = Lang.En, Settings? settings = null, bool pluginRunning = false)
+        => WindowViewBuilder.Build(hub, null, settings ?? new Settings(), lang, pluginRunning: pluginRunning);
+
+    private static readonly HubSnapshot Aram = new(LinkState.Socket, "ChampSelect", LobbyState.None,
+        new ReadyState(false, "None", false), new BenchState(true, [1], false), new Dictionary<int, string>());
+
+    [Fact]
+    public void No_offer_and_no_hand_over_switch_without_the_plugin()
+    {
+        var view = Build(Hub("Lobby", Custom()), settings: new Settings(PluginHandOver: true));
+        Assert.Null(view.Offer);
+        Assert.Null(view.HandedOver);
+        Assert.DoesNotContain(view.Switches, t => t.Key == ToggleKey.HandOver);
+    }
+
+    [Fact]
+    public void Offer_shows_only_while_the_plugin_runs_and_nothing_is_decided()
+    {
+        var offer = Build(Hub(), Lang.ZhHans, new Settings(), pluginRunning: true).Offer;
+        Assert.Equal(new OfferView("开黑助手 Pengu 插件正在客户端里运行", "分队、拒绝、替补席和自动功能它都有。", "交给插件", "不用了"), offer);
+        Assert.Null(Build(Hub(), settings: new Settings(PluginHandOver: false), pluginRunning: true).Offer);
+        Assert.Null(Build(Hub(), settings: new Settings(PluginHandOver: true), pluginRunning: true).Offer);
+        Assert.Null(Build(Hub(), settings: new Settings(), pluginRunning: false).Offer);
+    }
+
+    [Fact]
+    public void Handed_over_hides_the_tools_and_the_four_switches()
+    {
+        var handedOver = new Settings(AutoAccept: true, PluginHandOver: true);
+        foreach (var hub in new[] { Hub("Lobby", Custom()), Hub("ReadyCheck"), Aram, Hub("Lobby") })
+        {
+            var v = Build(hub, settings: handedOver, pluginRunning: true);
+            Assert.Null(v.Lobby);
+            Assert.Null(v.Ready);
+            Assert.Null(v.Bench);
+            Assert.Null(v.IdleText);
+            Assert.Equal("Shuffle, Decline and the bench come from the Lobby Buddy Pengu plugin in the client.", v.HandedOver!.Line);
+            Assert.Equal([ToggleKey.HandOver, ToggleKey.Labels, ToggleKey.Synergy], v.Switches.Select(t => t.Key));
+            Assert.True(v.Switches[0].On);
+            Assert.Equal("Hand over to the Pengu plugin", v.Switches[0].Text);
+        }
+    }
+
+    [Fact]
+    public void Refused_keeps_the_tools_and_shows_the_switch_off()
+    {
+        var v = Build(Hub("Lobby", Custom()), settings: new Settings(PluginHandOver: false), pluginRunning: true);
+        Assert.NotNull(v.Lobby);
+        Assert.Null(v.HandedOver);
+        Assert.Equal([ToggleKey.HandOver, ToggleKey.AutoAccept, ToggleKey.AutoSwitch, ToggleKey.SwitchPrompt,
+            ToggleKey.BringToFront, ToggleKey.Labels, ToggleKey.Synergy], v.Switches.Select(t => t.Key));
+        Assert.False(v.Switches[0].On);
+    }
+
+    [Fact]
+    public void Plugin_gone_brings_everything_back()
+    {
+        var v = Build(Hub("Lobby", Custom()), settings: new Settings(PluginHandOver: true), pluginRunning: false);
+        Assert.NotNull(v.Lobby);
+        Assert.Null(v.HandedOver);
+        Assert.Equal([ToggleKey.AutoAccept, ToggleKey.AutoSwitch, ToggleKey.SwitchPrompt, ToggleKey.BringToFront,
+            ToggleKey.Labels, ToggleKey.Synergy], v.Switches.Select(t => t.Key));
+    }
+
+    [Fact]
+    public void Hint_names_the_switches_the_user_had_on()
+    {
+        Assert.Equal("插件里这些默认是关的，需要的话在客户端右上角的齿轮里打开：自动接受对局、接受后还能拒绝、大乱斗秒换英雄",
+            Build(Hub(), Lang.ZhHans, new Settings(AutoAccept: true, PluginHandOver: true), pluginRunning: true).HandedOver!.Hint);
+        Assert.EndsWith("Auto accept, Auto switch sides, Decline after accept, ARAM free bench swap",
+            Build(Hub(), settings: new Settings(AutoAccept: true, AutoSwitch: true, PluginHandOver: true), pluginRunning: true).HandedOver!.Hint);
+        Assert.EndsWith(": Decline after accept, ARAM free bench swap",
+            Build(Hub(), settings: new Settings(PluginHandOver: true), pluginRunning: true).HandedOver!.Hint);
+    }
 
     [Theory]
     [InlineData(LinkState.Disconnected, null, false, "League client is not running")]

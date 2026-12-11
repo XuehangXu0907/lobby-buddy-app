@@ -15,10 +15,14 @@ public static class Languages
         return Lang.En;
     }
 
+    /// <summary>
+    /// The Windows text-recognition language for a client locale. Chinese needs its script: Windows has no recognizer for
+    /// "zh-MY" or "zh-HK", so Malaysian and Singaporean clients use simplified Chinese and Hong Kong traditional.
+    /// </summary>
     public static string OcrTag(string clientLocale) => clientLocale.Trim().Replace('_', '-') switch
     {
-        "zh-CN" => "zh-Hans-CN",
-        "zh-TW" => "zh-Hant-TW",
+        "zh-CN" or "zh-MY" or "zh-SG" => "zh-Hans-CN",
+        "zh-TW" or "zh-HK" => "zh-Hant-TW",
         var tag => tag,
     };
 

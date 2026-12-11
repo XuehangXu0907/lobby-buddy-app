@@ -7,6 +7,7 @@ using LobbyBuddy.Core.Lcu;
 using LobbyBuddy.Core.Lobby;
 using LobbyBuddy.Core.Localization;
 using LobbyBuddy.Core.Mirror;
+using LobbyBuddy.Core.Plugin;
 using LobbyBuddy.Core.Rates;
 using LobbyBuddy.Ui;
 using LobbyBuddy.Windows.Diagnostics;
@@ -30,6 +31,7 @@ internal sealed class TrayApp : ApplicationContext
     private readonly OverlayWindow _overlay;
     private readonly GameLoop _loop;
     private readonly LobbyHub _hub;
+    private readonly PluginWatch _plugin;
     private readonly ClientLink _link;
     private readonly CancellationTokenSource _linkStop = new();
     private readonly MainWindow _window;
@@ -80,16 +82,28 @@ internal sealed class TrayApp : ApplicationContext
             new DiagnosticsWriter(Path.Combine(dataFolder, "diagnostics")), () => _settings, CurrentLang);
         _status = _loop.Status;
 
-        // The lobby tools run on this (the UI) thread; the link hands the client's events over through _ui.
-        _hub = new LobbyHub(TimeProvider.System, CryptoRandom.Next, () => _settings, CurrentLang, Log.Info);
+        // Whether the Lobby Buddy Pengu plugin runs in the client: checked on connect and every 30 s, only by reading.
+        _plugin = new PluginWatch(new PenguPluginProbe(), TimeProvider.System, Log.Info);
+        // The lobby tools run on this (the UI) thread; the link hands the client's events over through _ui. They act on
+        // the switches the hand-over to the plugin leaves; the saved switches never change.
+        _hub = new LobbyHub(TimeProvider.System, CryptoRandom.Next, () => HandOver.Effective(_settings, _plugin.Running),
+            CurrentLang, Log.Info);
         _hub.Prompt += ShowBelongIn;
         using (var icon = typeof(TrayApp).Assembly.GetManifestResourceStream(IconResource)) _window = new MainWindow(icon);
         // Champion win rates for the bench in ARAM Mayhem: the plugin's daily file, cached in the data folder.
         _rates = new ChampionRatesFeed(Path.Combine(dataFolder, "rates"), TimeProvider.System, log: Log.Info);
-        _windowController = new WindowController(_window, _hub, () => _settings, ChangeSettings, CurrentLang, DataLine, _rates);
+        _windowController = new WindowController(_window, _hub, () => _settings, ChangeSettings, CurrentLang, DataLine, _rates,
+            () => _plugin.Running);
         _link = new ClientLink(LcuConnector.ConnectAsync, TimeProvider.System, _ui, Log.Info);
         _link.EventReceived += _hub.OnEvent;
         _link.StateChanged += _hub.OnLinkState;
+        _link.StateChanged += _plugin.OnLinkState;
+        // The plugin came or went: the paused switches change for the tools, and the window shows the offer or the note.
+        _plugin.Changed += () => PostToUi(() =>
+        {
+            _hub.SettingsChanged();
+            _windowController.Refresh();
+        });
 
         _loop.StatusChanged += status => PostToUi(() =>
         {
@@ -217,7 +231,8 @@ internal sealed class TrayApp : ApplicationContext
 
     private static string SettingsLine(Settings s) =>
         $"settings: labels {s.ShowLabels}, synergy {s.ShowSynergy}, language {s.Language ?? "auto"}, diagnostics {s.Diagnostics}, " +
-        $"auto switch {s.AutoSwitch}, auto accept {s.AutoAccept}, switch prompt {s.SwitchPrompt}, bring to front {s.BringToFront}";
+        $"auto switch {s.AutoSwitch}, auto accept {s.AutoAccept}, switch prompt {s.SwitchPrompt}, bring to front {s.BringToFront}, " +
+        $"hand over {s.PluginHandOver?.ToString() ?? "undecided"}";
 
     /// <summary>Every settings change, from the tray menu or the window: kept, saved, and passed to the lobby tools and the window.</summary>
     private void ChangeSettings(Settings next)
@@ -272,6 +287,7 @@ internal sealed class TrayApp : ApplicationContext
             _stopped = true;
             Log.Info("exiting");
             _linkStop.Cancel();
+            _plugin.Dispose();
             _hub.Dispose();
             _windowController.Dispose();   // saves the window's last position
             _rates.Dispose();

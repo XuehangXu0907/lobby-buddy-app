@@ -88,6 +88,19 @@ public static class Strings
         ["desc.bringToFront"] = "When a match is found and in ARAM champion select, without taking keyboard focus",
         ["desc.labels"] = "Show S/A/B/C above the augment cards in game",
         ["desc.synergy"] = "Next to the label, name the augment a card pairs or clashes with",
+        ["offer.title"] = "The Lobby Buddy Pengu plugin is running in the client",
+        ["offer.body"] = "It has Shuffle, Decline, the bench and the automatic tools too.",
+        ["offer.accept"] = "Hand over to the plugin",
+        ["offer.decline"] = "No thanks",
+        ["handover.note"] = "Shuffle, Decline and the bench come from the Lobby Buddy Pengu plugin in the client.",
+        ["handover.hint"] = "These are off in the plugin by default; turn them on in the gear at the client's top right if you want them: {0}",
+        ["tools.handOver"] = "Hand over to the Pengu plugin",
+        ["desc.handOver"] = "While the plugin runs in the client, Shuffle, Decline, the bench and the automatic tools are left to it",
+        ["plugin.autoAccept"] = "Auto accept",
+        ["plugin.autoSwitch"] = "Auto switch sides",
+        ["plugin.declineAfterAccept"] = "Decline after accept",
+        ["plugin.benchSwap"] = "ARAM free bench swap",
+        ["list.separator"] = ", ",
     };
 
     private static readonly Dictionary<string, string> ZhHans = new()
@@ -173,6 +186,19 @@ public static class Strings
         ["desc.bringToFront"] = "找到对局和大乱斗选英雄时，不抢键盘焦点",
         ["desc.labels"] = "在游戏里的海克斯卡片上方显示 S/A/B/C",
         ["desc.synergy"] = "在标签旁写出和哪个海克斯联动或冲突",
+        ["offer.title"] = "开黑助手 Pengu 插件正在客户端里运行",
+        ["offer.body"] = "分队、拒绝、替补席和自动功能它都有。",
+        ["offer.accept"] = "交给插件",
+        ["offer.decline"] = "不用了",
+        ["handover.note"] = "分队、拒绝和替补席由客户端里的开黑助手 Pengu 插件提供。",
+        ["handover.hint"] = "插件里这些默认是关的，需要的话在客户端右上角的齿轮里打开：{0}",
+        ["tools.handOver"] = "交给 Pengu 插件",
+        ["desc.handOver"] = "插件在客户端里运行时，分队、拒绝、替补席和自动功能交给它",
+        ["plugin.autoAccept"] = "自动接受对局",
+        ["plugin.autoSwitch"] = "自动换边",
+        ["plugin.declineAfterAccept"] = "接受后还能拒绝",
+        ["plugin.benchSwap"] = "大乱斗秒换英雄",
+        ["list.separator"] = "、",
     };
 
     private static readonly Dictionary<string, string> ZhHant = new()
@@ -258,6 +284,19 @@ public static class Strings
         ["desc.bringToFront"] = "找到對局和大亂鬥選英雄時，不搶鍵盤焦點",
         ["desc.labels"] = "在遊戲裡的海克斯卡片上方顯示 S/A/B/C",
         ["desc.synergy"] = "在標籤旁寫出和哪個海克斯聯動或衝突",
+        ["offer.title"] = "開黑助手 Pengu 插件正在客戶端裡執行",
+        ["offer.body"] = "分隊、拒絕、替補席和自動功能它都有。",
+        ["offer.accept"] = "交給插件",
+        ["offer.decline"] = "不用了",
+        ["handover.note"] = "分隊、拒絕和替補席由客戶端裡的開黑助手 Pengu 插件提供。",
+        ["handover.hint"] = "插件裡這些預設是關的，需要的話在客戶端右上角的齒輪裡打開：{0}",
+        ["tools.handOver"] = "交給 Pengu 插件",
+        ["desc.handOver"] = "插件在客戶端裡執行時，分隊、拒絕、替補席和自動功能交給它",
+        ["plugin.autoAccept"] = "自動接受對局",
+        ["plugin.autoSwitch"] = "自動換邊",
+        ["plugin.declineAfterAccept"] = "接受後還能拒絕",
+        ["plugin.benchSwap"] = "大亂鬥秒換英雄",
+        ["list.separator"] = "、",
     };
 
     private static readonly Dictionary<string, string> Ko = new()
@@ -343,6 +382,19 @@ public static class Strings
         ["desc.bringToFront"] = "게임을 찾았을 때와 칼바람 챔피언 선택 때, 키보드 포커스는 가져가지 않아요",
         ["desc.labels"] = "게임 속 증강 카드 위에 S/A/B/C를 표시해요",
         ["desc.synergy"] = "라벨 옆에 함께 쓰면 좋거나 상충하는 증강을 보여 줘요",
+        ["offer.title"] = "Lobby Buddy Pengu 플러그인이 클라이언트에서 실행 중입니다",
+        ["offer.body"] = "팀 섞기, 거절, 벤치와 자동 기능이 플러그인에도 있습니다.",
+        ["offer.accept"] = "플러그인에 맡기기",
+        ["offer.decline"] = "괜찮아요",
+        ["handover.note"] = "팀 섞기, 거절, 벤치는 클라이언트의 Lobby Buddy Pengu 플러그인이 제공합니다.",
+        ["handover.hint"] = "플러그인에서는 기본적으로 꺼져 있습니다. 필요하면 클라이언트 오른쪽 위 톱니바퀴에서 켜세요: {0}",
+        ["tools.handOver"] = "Pengu 플러그인에 맡기기",
+        ["desc.handOver"] = "플러그인이 클라이언트에서 실행 중일 때 팀 섞기, 거절, 벤치와 자동 기능을 맡깁니다",
+        ["plugin.autoAccept"] = "자동 수락",
+        ["plugin.autoSwitch"] = "자동 팀 이동",
+        ["plugin.declineAfterAccept"] = "수락 후에도 거절 가능",
+        ["plugin.benchSwap"] = "칼바람 벤치 즉시 교체",
+        ["list.separator"] = ", ",
     };
 
     public static IReadOnlyList<string> Keys { get; } = En.Keys.ToList();

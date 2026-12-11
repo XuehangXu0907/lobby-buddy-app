@@ -5,6 +5,7 @@ using LobbyBuddy.Core.Engine;
 using LobbyBuddy.Core.Lcu;
 using LobbyBuddy.Core.Lobby;
 using LobbyBuddy.Core.Localization;
+using LobbyBuddy.Core.Plugin;
 using LobbyBuddy.Core.Tests.Lcu;
 using Microsoft.Extensions.Time.Testing;
 using static LobbyBuddy.Core.Tests.Lobby.HistoryData;
@@ -78,7 +79,8 @@ public class LobbyHubTests
         public Harness(Settings? settings = null)
         {
             Settings = settings ?? new Settings();
-            Hub = new LobbyHub(Clock, () => 0, () => Settings, () => Lang.En, Logs.Add, Sgp);
+            // The tools act on the switches the hand-over leaves; PluginRunning is false unless a test sets it.
+            Hub = new LobbyHub(Clock, () => 0, () => HandOver.Effective(Settings, PluginRunning), () => Lang.En, Logs.Add, Sgp);
             Hub.Changed += () => Changes++;
             Hub.Prompt += Prompts.Add;
         }
@@ -88,6 +90,7 @@ public class LobbyHubTests
         // Never the network: the match server fails, so ratings fall back to the fake client's history.
         public FakeSgp Sgp { get; } = FakeSgp.Answering(_ => Status(HttpStatusCode.InternalServerError));
         public Settings Settings { get; set; }
+        public bool PluginRunning { get; set; }
         public LobbyHub Hub { get; }
         public List<string> Logs { get; } = [];
         public List<Side> Prompts { get; } = [];
@@ -368,6 +371,32 @@ public class LobbyHubTests
         h.Clock.Advance(TimeSpan.FromSeconds(4)); // past the longest wait, 3 s
         Assert.DoesNotContain(AcceptPath, Posts(lcu));
         Assert.DoesNotContain(h.Logs, line => line.StartsWith("ready check accept failed", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Handing_over_cancels_a_waiting_auto_accept()
+    {
+        using var h = new Harness(new Settings(AutoAccept: true, PluginHandOver: true));
+        var lcu = h.Connect();
+        h.Phase("ReadyCheck");
+        Assert.True(h.Hub.Snapshot.Ready.AutoAcceptPending);
+
+        h.PluginRunning = true;
+        h.Hub.SettingsChanged();
+        Assert.False(h.Hub.Snapshot.Ready.AutoAcceptPending);
+        h.Clock.Advance(TimeSpan.FromSeconds(4)); // past the longest wait, 3 s
+        Assert.DoesNotContain(AcceptPath, Posts(lcu));
+    }
+
+    [Fact]
+    public void Handing_over_drops_a_waiting_auto_switch()
+    {
+        using var h = new Harness(new Settings(AutoSwitch: true, PluginHandOver: true));
+        var lcu = PendingRetry(h);
+        h.PluginRunning = true;
+        h.Hub.SettingsChanged();
+        h.Clock.Advance(TimeSpan.FromSeconds(10));
+        Assert.Equal([SpectatorPath], Posts(lcu));
     }
 
     [Fact]
