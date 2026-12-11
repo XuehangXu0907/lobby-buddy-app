@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <RootNamespace>LobbyBuddy</RootNamespace>
+    <AssemblyName>LobbyBuddy</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LobbyBuddy.Core\LobbyBuddy.Core.csproj" />
+    <ProjectReference Include="..\LobbyBuddy.Windows\LobbyBuddy.Windows.csproj" />
+    <ProjectReference Include="..\LobbyBuddy.Ui\LobbyBuddy.Ui.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="app.ico" LogicalName="LobbyBuddy.app.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LobbyBuddy.Windows.Tests" />
+  </ItemGroup>
+</Project>

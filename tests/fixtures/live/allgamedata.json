@@ -1,0 +1,30 @@
+{
+  "activePlayer": {
+    "riotId": "Player One#NA1",
+    "riotIdGameName": "Player One",
+    "riotIdTagLine": "NA1",
+    "summonerName": "Player One#NA1"
+  },
+  "allPlayers": [
+    {
+      "championName": "刀锋舞者",
+      "rawChampionName": "game_character_displayname_Irelia",
+      "riotId": "Player One#NA1",
+      "riotIdGameName": "Player One",
+      "riotIdTagLine": "NA1",
+      "summonerName": "Player One#NA1",
+      "team": "ORDER"
+    },
+    {
+      "championName": "Garen",
+      "rawChampionName": "game_character_displayname_Garen",
+      "riotId": "Player Two#NA1",
+      "riotIdGameName": "Player Two",
+      "riotIdTagLine": "NA1",
+      "summonerName": "Player Two#NA1",
+      "team": "CHAOS"
+    }
+  ],
+  "events": { "Events": [] },
+  "gameData": { "gameMode": "KIWI", "gameTime": 12.34 }
+}

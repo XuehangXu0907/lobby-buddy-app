@@ -1,0 +1,2930 @@
+[
+ {
+  "id": 3176,
+  "nameTRA": "   ",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3176"
+ },
+ {
+  "id": 404,
+  "nameTRA": "404 Augment Not Found",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_404"
+ },
+ {
+  "id": 1424,
+  "nameTRA": "???",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1424"
+ },
+ {
+  "id": 366,
+  "nameTRA": "Abstain From Power",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_366"
+ },
+ {
+  "id": 367,
+  "nameTRA": "Abstain From Risk",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_367"
+ },
+ {
+  "id": 365,
+  "nameTRA": "Abstain From Wealth",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_365"
+ },
+ {
+  "id": 1,
+  "nameTRA": "Accelerating Sorcery",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_1"
+ },
+ {
+  "id": 1327,
+  "nameTRA": "Adamant",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1327"
+ },
+ {
+  "id": 1205,
+  "nameTRA": "ADAPt",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1205"
+ },
+ {
+  "id": 2138,
+  "nameTRA": "Adaptive Ward",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_2138"
+ },
+ {
+  "id": 336,
+  "nameTRA": "Aim for the Head",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_336"
+ },
+ {
+  "id": 1141,
+  "nameTRA": "All For You",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1141"
+ },
+ {
+  "id": 361,
+  "nameTRA": "Ally Demon",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_361"
+ },
+ {
+  "id": 362,
+  "nameTRA": "Ally Hunter",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_362"
+ },
+ {
+  "id": 309,
+  "nameTRA": "And My Axe!",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_309"
+ },
+ {
+  "id": 1002,
+  "nameTRA": "Apex Inventor",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1002"
+ },
+ {
+  "id": 3118,
+  "nameTRA": "Arcane Axiom",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3118"
+ },
+ {
+  "id": 2087,
+  "nameTRA": "Archmage",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2087"
+ },
+ {
+  "id": 3049,
+  "nameTRA": "Armored Impact",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3049"
+ },
+ {
+  "id": 405,
+  "nameTRA": "Augment 405",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_405"
+ },
+ {
+  "id": 322,
+  "nameTRA": "Augmented Power",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_322"
+ },
+ {
+  "id": 1004,
+  "nameTRA": "Back To Basics",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1004"
+ },
+ {
+  "id": 5,
+  "nameTRA": "Banner of Command",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_5"
+ },
+ {
+  "id": 3086,
+  "nameTRA": "BEES!!!",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3086"
+ },
+ {
+  "id": 1180,
+  "nameTRA": "Big Brain",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1180"
+ },
+ {
+  "id": 387,
+  "nameTRA": "Big Dragon Energy",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_387"
+ },
+ {
+  "id": 3018,
+  "nameTRA": "Big Shot",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_3018"
+ },
+ {
+  "id": 1329,
+  "nameTRA": "Biggest Snowball Ever",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1329"
+ },
+ {
+  "id": 1006,
+  "nameTRA": "Blade Waltz",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1006"
+ },
+ {
+  "id": 200,
+  "nameTRA": "Blood Brother",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_200"
+ },
+ {
+  "id": 332,
+  "nameTRA": "Blood Mage",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_332"
+ },
+ {
+  "id": 348,
+  "nameTRA": "Bloodrazor",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_348"
+ },
+ {
+  "id": 3051,
+  "nameTRA": "Blue Barrier",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_3051"
+ },
+ {
+  "id": 1007,
+  "nameTRA": "Blunt Force",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1007"
+ },
+ {
+  "id": 321,
+  "nameTRA": "Bodyguard",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_321"
+ },
+ {
+  "id": 2144,
+  "nameTRA": "Bolstered",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_2144"
+ },
+ {
+  "id": 2111,
+  "nameTRA": "BONK!",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2111"
+ },
+ {
+  "id": 2003,
+  "nameTRA": "Bounce of the Poro King",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2003"
+ },
+ {
+  "id": 3048,
+  "nameTRA": "Bouncing Bees",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_3048"
+ },
+ {
+  "id": 3071,
+  "nameTRA": "Brass Blast",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3071"
+ },
+ {
+  "id": 324,
+  "nameTRA": "Bravest of the Brave",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_324"
+ },
+ {
+  "id": 1103,
+  "nameTRA": "Bread And Butter",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1103"
+ },
+ {
+  "id": 1151,
+  "nameTRA": "Bread and Cheese",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1151"
+ },
+ {
+  "id": 151,
+  "nameTRA": "Bread And Cheese",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_151"
+ },
+ {
+  "id": 1150,
+  "nameTRA": "Bread And Jam",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1150"
+ },
+ {
+  "id": 346,
+  "nameTRA": "Bread Sandwich",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_346"
+ },
+ {
+  "id": 8,
+  "nameTRA": "Buckle Up",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_8"
+ },
+ {
+  "id": 1009,
+  "nameTRA": "Buff Buddies",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1009"
+ },
+ {
+  "id": 230,
+  "nameTRA": "Bullet Heaven",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_230"
+ },
+ {
+  "id": 320,
+  "nameTRA": "Calculated Risk",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_320"
+ },
+ {
+  "id": 1011,
+  "nameTRA": "Can't Touch This",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1011"
+ },
+ {
+  "id": 10,
+  "nameTRA": "Cannon Fodder",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_10"
+ },
+ {
+  "id": 12,
+  "nameTRA": "Castle",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_12"
+ },
+ {
+  "id": 1013,
+  "nameTRA": "Celestial Body",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1013"
+ },
+ {
+  "id": 193,
+  "nameTRA": "Center of the Universe",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_193"
+ },
+ {
+  "id": 1397,
+  "nameTRA": "Cerberus",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1397"
+ },
+ {
+  "id": 166,
+  "nameTRA": "Chain Lightning",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_166"
+ },
+ {
+  "id": 2078,
+  "nameTRA": "Chain Reaction",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2078"
+ },
+ {
+  "id": 14,
+  "nameTRA": "Chauffeur",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_14"
+ },
+ {
+  "id": 1313,
+  "nameTRA": "Cheating",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1313"
+ },
+ {
+  "id": 347,
+  "nameTRA": "Chemtech Putrifier",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_347"
+ },
+ {
+  "id": 388,
+  "nameTRA": "Chroma Flux",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_388"
+ },
+ {
+  "id": 1015,
+  "nameTRA": "Circle of Death",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1015"
+ },
+ {
+  "id": 110,
+  "nameTRA": "Clothesline",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_110"
+ },
+ {
+  "id": 1310,
+  "nameTRA": "Clown College",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1310"
+ },
+ {
+  "id": 377,
+  "nameTRA": "Combination Fried Rice",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_377"
+ },
+ {
+  "id": 16,
+  "nameTRA": "Combo Master",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_16"
+ },
+ {
+  "id": 2128,
+  "nameTRA": "Combusting Interest",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2128"
+ },
+ {
+  "id": 372,
+  "nameTRA": "Compulsion For Power",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_372"
+ },
+ {
+  "id": 373,
+  "nameTRA": "Compulsion For Risk",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_373"
+ },
+ {
+  "id": 371,
+  "nameTRA": "Compulsion For Wealth",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_371"
+ },
+ {
+  "id": 17,
+  "nameTRA": "Contract Killer",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_17"
+ },
+ {
+  "id": 1018,
+  "nameTRA": "Courage of the Colossus",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1018"
+ },
+ {
+  "id": 1418,
+  "nameTRA": "Crack Open That Egg",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1418"
+ },
+ {
+  "id": 369,
+  "nameTRA": "Craving For Power",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_369"
+ },
+ {
+  "id": 370,
+  "nameTRA": "Craving For Risk",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_370"
+ },
+ {
+  "id": 368,
+  "nameTRA": "Craving For Wealth",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_368"
+ },
+ {
+  "id": 3088,
+  "nameTRA": "CRIMSON COBALT",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3088"
+ },
+ {
+  "id": 2024,
+  "nameTRA": "Crit 'n Cast",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_2024"
+ },
+ {
+  "id": 1118,
+  "nameTRA": "Critical Healing",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1118"
+ },
+ {
+  "id": 1356,
+  "nameTRA": "Critical Missile",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1356"
+ },
+ {
+  "id": 1328,
+  "nameTRA": "Critical Rhythm",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1328"
+ },
+ {
+  "id": 1323,
+  "nameTRA": "Cruelty",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1323"
+ },
+ {
+  "id": 215,
+  "nameTRA": "Dark Blessing",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_215"
+ },
+ {
+  "id": 1019,
+  "nameTRA": "Dashing",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1019"
+ },
+ {
+  "id": 1020,
+  "nameTRA": "Dawnbringer's Resolve",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1020"
+ },
+ {
+  "id": 396,
+  "nameTRA": "Death Dealer",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_396"
+ },
+ {
+  "id": 217,
+  "nameTRA": "Deathtouch",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_217"
+ },
+ {
+  "id": 21,
+  "nameTRA": "Defensive Maneuvers",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_21"
+ },
+ {
+  "id": 1022,
+  "nameTRA": "Deft",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1022"
+ },
+ {
+  "id": 171,
+  "nameTRA": "Dematerialize",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_171"
+ },
+ {
+  "id": 349,
+  "nameTRA": "Dematerializer",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_349"
+ },
+ {
+  "id": 1023,
+  "nameTRA": "Demon's Dance",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1023"
+ },
+ {
+  "id": 383,
+  "nameTRA": "Demonic Clasp",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_383"
+ },
+ {
+  "id": 218,
+  "nameTRA": "Desecrator",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_218"
+ },
+ {
+  "id": 330,
+  "nameTRA": "Despoil",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_330"
+ },
+ {
+  "id": 2007,
+  "nameTRA": "Devil on Your Shoulder",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2007"
+ },
+ {
+  "id": 24,
+  "nameTRA": "Die Another Day",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_24"
+ },
+ {
+  "id": 2063,
+  "nameTRA": "Dimension Shift",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2063"
+ },
+ {
+  "id": 1025,
+  "nameTRA": "Dive Bomber",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1025"
+ },
+ {
+  "id": 1301,
+  "nameTRA": "Divine Intervention",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1301"
+ },
+ {
+  "id": 7003,
+  "nameTRA": "Do or Die",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_7003"
+ },
+ {
+  "id": 1026,
+  "nameTRA": "Don't Blink",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1026"
+ },
+ {
+  "id": 2131,
+  "nameTRA": "Don't Change the Channel",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_2131"
+ },
+ {
+  "id": 102,
+  "nameTRA": "Don't Chase",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_102"
+ },
+ {
+  "id": 7002,
+  "nameTRA": "Don't Stop Cleavin'",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_7002"
+ },
+ {
+  "id": 1384,
+  "nameTRA": "Donation",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1384"
+ },
+ {
+  "id": 3173,
+  "nameTRA": "DOOM",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3173"
+ },
+ {
+  "id": 219,
+  "nameTRA": "Doomsayer",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_219"
+ },
+ {
+  "id": 7008,
+  "nameTRA": "Doran's Biggest Fan",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_7008"
+ },
+ {
+  "id": 2148,
+  "nameTRA": "Double Strike",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_2148"
+ },
+ {
+  "id": 2010,
+  "nameTRA": "Double Tap",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2010"
+ },
+ {
+  "id": 3036,
+  "nameTRA": "Double Time",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3036"
+ },
+ {
+  "id": 1134,
+  "nameTRA": "Draw Your Sword",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1134"
+ },
+ {
+  "id": 216,
+  "nameTRA": "Dreadbringer",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_216"
+ },
+ {
+  "id": 7004,
+  "nameTRA": "Drink Up",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_7004"
+ },
+ {
+  "id": 2031,
+  "nameTRA": "DropBear",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2031"
+ },
+ {
+  "id": 2006,
+  "nameTRA": "Dropkick",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2006"
+ },
+ {
+  "id": 1414,
+  "nameTRA": "Droppybara",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1414"
+ },
+ {
+  "id": 1225,
+  "nameTRA": "Dual Wield",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1225"
+ },
+ {
+  "id": 394,
+  "nameTRA": "Dust To Diamonds",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_394"
+ },
+ {
+  "id": 1027,
+  "nameTRA": "Earthwake",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1027"
+ },
+ {
+  "id": 2062,
+  "nameTRA": "Echo Cast",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2062"
+ },
+ {
+  "id": 2004,
+  "nameTRA": "Empowered By The Faithful",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2004"
+ },
+ {
+  "id": 1331,
+  "nameTRA": "Empyrean Promise",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1331"
+ },
+ {
+  "id": 2098,
+  "nameTRA": "En Passant",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2098"
+ },
+ {
+  "id": 350,
+  "nameTRA": "Enchanted Flask",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_350"
+ },
+ {
+  "id": 3163,
+  "nameTRA": "Enchanting Butterflies",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3163"
+ },
+ {
+  "id": 2091,
+  "nameTRA": "Endless Decimation",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2091"
+ },
+ {
+  "id": 344,
+  "nameTRA": "Energetic",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_344"
+ },
+ {
+  "id": 315,
+  "nameTRA": "Energetic Caster",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_315"
+ },
+ {
+  "id": 1028,
+  "nameTRA": "Erosion",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1028"
+ },
+ {
+  "id": 1206,
+  "nameTRA": "escAPADe",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1206"
+ },
+ {
+  "id": 1333,
+  "nameTRA": "Escape Plan",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1333"
+ },
+ {
+  "id": 1029,
+  "nameTRA": "Ethereal Weapon",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1029"
+ },
+ {
+  "id": 1030,
+  "nameTRA": "Eureka",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1030"
+ },
+ {
+  "id": 31,
+  "nameTRA": "Evocation",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_31"
+ },
+ {
+  "id": 1032,
+  "nameTRA": "Executioner",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1032"
+ },
+ {
+  "id": 33,
+  "nameTRA": "Extendo-Arm",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_33"
+ },
+ {
+  "id": 34,
+  "nameTRA": "Fallen Aegis",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_34"
+ },
+ {
+  "id": 1220,
+  "nameTRA": "Fan The Hammer",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1220"
+ },
+ {
+  "id": 220,
+  "nameTRA": "Fan the Hammer",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_220"
+ },
+ {
+  "id": 1035,
+  "nameTRA": "Feel the Burn",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1035"
+ },
+ {
+  "id": 1194,
+  "nameTRA": "Fey Magic",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1194"
+ },
+ {
+  "id": 1400,
+  "nameTRA": "Final City Transit",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1400"
+ },
+ {
+  "id": 1344,
+  "nameTRA": "Final Form",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1344"
+ },
+ {
+  "id": 229,
+  "nameTRA": "Fire Sale",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_229"
+ },
+ {
+  "id": 1036,
+  "nameTRA": "Firebrand",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1036"
+ },
+ {
+  "id": 1308,
+  "nameTRA": "FireFox",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1308"
+ },
+ {
+  "id": 308,
+  "nameTRA": "Firefox",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_308"
+ },
+ {
+  "id": 1037,
+  "nameTRA": "First-Aid Kit",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1037"
+ },
+ {
+  "id": 1348,
+  "nameTRA": "Flash 2",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1348"
+ },
+ {
+  "id": 1187,
+  "nameTRA": "Flashbang",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1187"
+ },
+ {
+  "id": 1116,
+  "nameTRA": "Flashy",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1116"
+ },
+ {
+  "id": 3085,
+  "nameTRA": "Flow of Spirit",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_3085"
+ },
+ {
+  "id": 2127,
+  "nameTRA": "Forged By The Master",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_2127"
+ },
+ {
+  "id": 3265,
+  "nameTRA": "Fortified",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_3265"
+ },
+ {
+  "id": 1038,
+  "nameTRA": "From Beginning To End",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1038"
+ },
+ {
+  "id": 38,
+  "nameTRA": "From Beginning to End",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_38"
+ },
+ {
+  "id": 2103,
+  "nameTRA": "From Downtown",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2103"
+ },
+ {
+  "id": 1039,
+  "nameTRA": "Frost Wraith",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1039"
+ },
+ {
+  "id": 40,
+  "nameTRA": "Frozen Foundations",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_40"
+ },
+ {
+  "id": 351,
+  "nameTRA": "Frozen Mallet",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_351"
+ },
+ {
+  "id": 3121,
+  "nameTRA": "Fruitify",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_3121"
+ },
+ {
+  "id": 222,
+  "nameTRA": "Fruits of Your Labor",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_222"
+ },
+ {
+  "id": 213,
+  "nameTRA": "Fully Automated",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_213"
+ },
+ {
+  "id": 340,
+  "nameTRA": "Gain a Prismatic Stat Anvil",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_340"
+ },
+ {
+  "id": 341,
+  "nameTRA": "Gain an Augment slot",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_341"
+ },
+ {
+  "id": 355,
+  "nameTRA": "Gain Stat Anvil",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_355"
+ },
+ {
+  "id": 234,
+  "nameTRA": "Gamba Anvil",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_234"
+ },
+ {
+  "id": 1321,
+  "nameTRA": "Gash",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1321"
+ },
+ {
+  "id": 1322,
+  "nameTRA": "Get Excited!",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1322"
+ },
+ {
+  "id": 3004,
+  "nameTRA": "Get Jinxed",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3004"
+ },
+ {
+  "id": 1195,
+  "nameTRA": "Giant Slayer",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1195"
+ },
+ {
+  "id": 3063,
+  "nameTRA": "Gift of the Drowned",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_3063"
+ },
+ {
+  "id": 1325,
+  "nameTRA": "Glass Cannon",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1325"
+ },
+ {
+  "id": 1335,
+  "nameTRA": "Goldrend",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1335"
+ },
+ {
+  "id": 1041,
+  "nameTRA": "Goliath",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1041"
+ },
+ {
+  "id": 1138,
+  "nameTRA": "Goredrink",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1138"
+ },
+ {
+  "id": 397,
+  "nameTRA": "Got That Dog In Em",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_397"
+ },
+ {
+  "id": 1406,
+  "nameTRA": "Grandma's Chili Oil",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1406"
+ },
+ {
+  "id": 316,
+  "nameTRA": "Grievous Venom",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_316"
+ },
+ {
+  "id": 3149,
+  "nameTRA": "Group Hug",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_3149"
+ },
+ {
+  "id": 1401,
+  "nameTRA": "Growth Spurt",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1401"
+ },
+ {
+  "id": 1042,
+  "nameTRA": "Guilty Pleasure",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1042"
+ },
+ {
+  "id": 334,
+  "nameTRA": "Hallucinate",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_334"
+ },
+ {
+  "id": 1389,
+  "nameTRA": "Hand of Baron",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1389"
+ },
+ {
+  "id": 3052,
+  "nameTRA": "Hands off the Talent",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_3052"
+ },
+ {
+  "id": 7005,
+  "nameTRA": "Haste Makes Waste",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_7005"
+ },
+ {
+  "id": 1341,
+  "nameTRA": "Hat on a Hat",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1341"
+ },
+ {
+  "id": 241,
+  "nameTRA": "Hat Trick",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_241"
+ },
+ {
+  "id": 2001,
+  "nameTRA": "Heads Up Cupcake!",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2001"
+ },
+ {
+  "id": 3170,
+  "nameTRA": "HEAVY",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3170"
+ },
+ {
+  "id": 1181,
+  "nameTRA": "Heavy Hitter",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1181"
+ },
+ {
+  "id": 3132,
+  "nameTRA": "Heavy Is The Crown",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3132"
+ },
+ {
+  "id": 2107,
+  "nameTRA": "Hellbent",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2107"
+ },
+ {
+  "id": 1416,
+  "nameTRA": "Hextech Soul",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1416"
+ },
+ {
+  "id": 2042,
+  "nameTRA": "Hide on Bush",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2042"
+ },
+ {
+  "id": 2095,
+  "nameTRA": "High Roller",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2095"
+ },
+ {
+  "id": 338,
+  "nameTRA": "Hive Mind",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_338"
+ },
+ {
+  "id": 207,
+  "nameTRA": "Hold Very Still",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_207"
+ },
+ {
+  "id": 1198,
+  "nameTRA": "Holy Fire",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1198"
+ },
+ {
+  "id": 1392,
+  "nameTRA": "Holy Snowball",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1392"
+ },
+ {
+  "id": 1105,
+  "nameTRA": "Homeguard",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1105"
+ },
+ {
+  "id": 357,
+  "nameTRA": "Hybrid",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_357"
+ },
+ {
+  "id": 1372,
+  "nameTRA": "I'm a Baby Kitty Where is Mama",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1372"
+ },
+ {
+  "id": 1361,
+  "nameTRA": "Icathia's Fall",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1361"
+ },
+ {
+  "id": 1044,
+  "nameTRA": "Ice Cold",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1044"
+ },
+ {
+  "id": 1149,
+  "nameTRA": "Impassable",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1149"
+ },
+ {
+  "id": 328,
+  "nameTRA": "Infernal Chains",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_328"
+ },
+ {
+  "id": 1045,
+  "nameTRA": "Infernal Conduit",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1045"
+ },
+ {
+  "id": 1046,
+  "nameTRA": "Infernal Soul",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1046"
+ },
+ {
+  "id": 1388,
+  "nameTRA": "Infinite Recursion",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1388"
+ },
+ {
+  "id": 1047,
+  "nameTRA": "It's Critical",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1047"
+ },
+ {
+  "id": 2125,
+  "nameTRA": "It's Go Time",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_2125"
+ },
+ {
+  "id": 1211,
+  "nameTRA": "It's Killing Time",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1211"
+ },
+ {
+  "id": 3123,
+  "nameTRA": "Jeweled Bracelet",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3123"
+ },
+ {
+  "id": 1048,
+  "nameTRA": "Jeweled Gauntlet",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1048"
+ },
+ {
+  "id": 49,
+  "nameTRA": "Juice Box",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_49"
+ },
+ {
+  "id": 242,
+  "nameTRA": "Juice Press",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_242"
+ },
+ {
+  "id": 2016,
+  "nameTRA": "Juiced",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_2016"
+ },
+ {
+  "id": 1050,
+  "nameTRA": "Keystone Conjurer",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1050"
+ },
+ {
+  "id": 2026,
+  "nameTRA": "Kill Secured",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_2026"
+ },
+ {
+  "id": 1337,
+  "nameTRA": "King Me",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1337"
+ },
+ {
+  "id": 359,
+  "nameTRA": "Lamb's Respite",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_359"
+ },
+ {
+  "id": 174,
+  "nameTRA": "Laser Eyes",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_174"
+ },
+ {
+  "id": 1339,
+  "nameTRA": "Laser Heal",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1339"
+ },
+ {
+  "id": 1305,
+  "nameTRA": "Leg Day",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1305"
+ },
+ {
+  "id": 342,
+  "nameTRA": "Level Augments",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_342"
+ },
+ {
+  "id": 3094,
+  "nameTRA": "Lich Brain",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_3094"
+ },
+ {
+  "id": 1051,
+  "nameTRA": "Light 'Em Up!",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1051"
+ },
+ {
+  "id": 51,
+  "nameTRA": "Light 'em Up!",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_51"
+ },
+ {
+  "id": 231,
+  "nameTRA": "Light Warden",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_231"
+ },
+ {
+  "id": 1052,
+  "nameTRA": "Lightning Strikes",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1052"
+ },
+ {
+  "id": 2096,
+  "nameTRA": "Lil' Extra Help",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2096"
+ },
+ {
+  "id": 3134,
+  "nameTRA": "Lonely Warrior",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_3134"
+ },
+ {
+  "id": 1053,
+  "nameTRA": "Mad Scientist",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1053"
+ },
+ {
+  "id": 1133,
+  "nameTRA": "Magic Missile",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1133"
+ },
+ {
+  "id": 345,
+  "nameTRA": "Magical Girl",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_345"
+ },
+ {
+  "id": 1129,
+  "nameTRA": "Marksmage",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1129"
+ },
+ {
+  "id": 1054,
+  "nameTRA": "Master of Duality",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1054"
+ },
+ {
+  "id": 380,
+  "nameTRA": "Mercy",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_380"
+ },
+ {
+  "id": 2133,
+  "nameTRA": "Mercy's Strike",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2133"
+ },
+ {
+  "id": 55,
+  "nameTRA": "Midnight Express",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_55"
+ },
+ {
+  "id": 1314,
+  "nameTRA": "Mighty Shield",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1314"
+ },
+ {
+  "id": 1056,
+  "nameTRA": "Mind to Matter",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1056"
+ },
+ {
+  "id": 1104,
+  "nameTRA": "Minionmancer",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1104"
+ },
+ {
+  "id": 172,
+  "nameTRA": "Mirror Image",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_172"
+ },
+ {
+  "id": 3053,
+  "nameTRA": "Mosh Monster",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_3053"
+ },
+ {
+  "id": 1057,
+  "nameTRA": "Mountain Soul",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1057"
+ },
+ {
+  "id": 2055,
+  "nameTRA": "Multishot",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2055"
+ },
+ {
+  "id": 331,
+  "nameTRA": "Multitool",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_331"
+ },
+ {
+  "id": 3264,
+  "nameTRA": "Mystic Guard",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_3264"
+ },
+ {
+  "id": 1058,
+  "nameTRA": "Mystic Punch",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1058"
+ },
+ {
+  "id": 59,
+  "nameTRA": "Mythical",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_59"
+ },
+ {
+  "id": 2043,
+  "nameTRA": "Nature is Healing",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2043"
+ },
+ {
+  "id": 329,
+  "nameTRA": "Necromancer",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_329"
+ },
+ {
+  "id": 177,
+  "nameTRA": "Nesting Doll",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_177"
+ },
+ {
+  "id": 1326,
+  "nameTRA": "Nightstalking",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1326"
+ },
+ {
+  "id": 3059,
+  "nameTRA": "No Mana, No Problem",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_3059"
+ },
+ {
+  "id": 43,
+  "nameTRA": "Now You See Me",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_43"
+ },
+ {
+  "id": 3,
+  "nameTRA": "Null Augment",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_3"
+ },
+ {
+  "id": 251,
+  "nameTRA": "Numb to Pain",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_251"
+ },
+ {
+  "id": 109,
+  "nameTRA": "Oathsworn",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_109"
+ },
+ {
+  "id": 1060,
+  "nameTRA": "Ocean Soul",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1060"
+ },
+ {
+  "id": 1061,
+  "nameTRA": "Ok Boomerang",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1061"
+ },
+ {
+  "id": 61,
+  "nameTRA": "OK Boomerang",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_61"
+ },
+ {
+  "id": 1332,
+  "nameTRA": "Ominous Pact",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1332"
+ },
+ {
+  "id": 1062,
+  "nameTRA": "Omni Soul",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1062"
+ },
+ {
+  "id": 3060,
+  "nameTRA": "One Hit Wonder",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3060"
+ },
+ {
+  "id": 1208,
+  "nameTRA": "Orbital Laser",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1208"
+ },
+ {
+  "id": 2082,
+  "nameTRA": "Our Healing",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2082"
+ },
+ {
+  "id": 1063,
+  "nameTRA": "Outlaw's Grit",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1063"
+ },
+ {
+  "id": 2119,
+  "nameTRA": "Overextender",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2119"
+ },
+ {
+  "id": 1311,
+  "nameTRA": "Overflow",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1311"
+ },
+ {
+  "id": 2123,
+  "nameTRA": "Overloaded",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2123"
+ },
+ {
+  "id": 12317,
+  "nameTRA": "Pandora's Box",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_12317"
+ },
+ {
+  "id": 335,
+  "nameTRA": "Panic Room",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_335"
+ },
+ {
+  "id": 240,
+  "nameTRA": "Parasitic Mutation",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_240"
+ },
+ {
+  "id": 175,
+  "nameTRA": "Parasitic Relationship",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_175"
+ },
+ {
+  "id": 306,
+  "nameTRA": "Parry",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_306"
+ },
+ {
+  "id": 2137,
+  "nameTRA": "Pat On The Back",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2137"
+ },
+ {
+  "id": 1064,
+  "nameTRA": "Perseverance",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1064"
+ },
+ {
+  "id": 1390,
+  "nameTRA": "Phenomenal Evil",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1390"
+ },
+ {
+  "id": 2135,
+  "nameTRA": "Pin Cushion",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2135"
+ },
+ {
+  "id": 1358,
+  "nameTRA": "Pinball",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1358"
+ },
+ {
+  "id": 1347,
+  "nameTRA": "Poltergeist",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1347"
+ },
+ {
+  "id": 2139,
+  "nameTRA": "Porcupine",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2139"
+ },
+ {
+  "id": 1409,
+  "nameTRA": "Poro Blaster",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1409"
+ },
+ {
+  "id": 2046,
+  "nameTRA": "Poro Stampede",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2046"
+ },
+ {
+  "id": 3171,
+  "nameTRA": "POWER",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3171"
+ },
+ {
+  "id": 2102,
+  "nameTRA": "Pressure Cooker",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2102"
+ },
+ {
+  "id": 224,
+  "nameTRA": "Prismatic Egg",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_224"
+ },
+ {
+  "id": 1421,
+  "nameTRA": "Prom Queen",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1421"
+ },
+ {
+  "id": 1324,
+  "nameTRA": "Protein Shake",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1324"
+ },
+ {
+  "id": 2018,
+  "nameTRA": "Purist - Caster",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_2018"
+ },
+ {
+  "id": 2100,
+  "nameTRA": "Pursuit of Haste",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2100"
+ },
+ {
+  "id": 2116,
+  "nameTRA": "Pursuit of Power",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2116"
+ },
+ {
+  "id": 1066,
+  "nameTRA": "Quantum Computing",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1066"
+ },
+ {
+  "id": 192,
+  "nameTRA": "Quest: Angel of Retribution",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_192"
+ },
+ {
+  "id": 318,
+  "nameTRA": "Quest: Mad Hatter",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_318"
+ },
+ {
+  "id": 333,
+  "nameTRA": "Quest: Rite Of The Forge God",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_333"
+ },
+ {
+  "id": 152,
+  "nameTRA": "Quest: Steel Your Heart",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_152"
+ },
+ {
+  "id": 319,
+  "nameTRA": "Quest: Three Sacred Treasures",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_319"
+ },
+ {
+  "id": 154,
+  "nameTRA": "Quest: Urf's Champion",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_154"
+ },
+ {
+  "id": 156,
+  "nameTRA": "Quest: Wooglet's Witchcap",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_156"
+ },
+ {
+  "id": 2064,
+  "nameTRA": "Quickstep",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2064"
+ },
+ {
+  "id": 67,
+  "nameTRA": "Rabble Rousing",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_67"
+ },
+ {
+  "id": 7014,
+  "nameTRA": "Ragebait",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_7014"
+ },
+ {
+  "id": 391,
+  "nameTRA": "Rags to Riches",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_391"
+ },
+ {
+  "id": 125,
+  "nameTRA": "Raid Boss",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_125"
+ },
+ {
+  "id": 2077,
+  "nameTRA": "Ravenous Bind",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2077"
+ },
+ {
+  "id": 3075,
+  "nameTRA": "Recoil",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3075"
+ },
+ {
+  "id": 1068,
+  "nameTRA": "Recursion",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1068"
+ },
+ {
+  "id": 1391,
+  "nameTRA": "Red Envelopes",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1391"
+ },
+ {
+  "id": 1330,
+  "nameTRA": "ReEnergize",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1330"
+ },
+ {
+  "id": 1067,
+  "nameTRA": "Rejuvenation",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1067"
+ },
+ {
+  "id": 2126,
+  "nameTRA": "Reload",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2126"
+ },
+ {
+  "id": 354,
+  "nameTRA": "Remnant of the Watchers",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_354"
+ },
+ {
+  "id": 364,
+  "nameTRA": "Replace Augment",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_364"
+ },
+ {
+  "id": 1069,
+  "nameTRA": "Repulsor",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1069"
+ },
+ {
+  "id": 165,
+  "nameTRA": "Restart",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_165"
+ },
+ {
+  "id": 1070,
+  "nameTRA": "Restless Restoration",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1070"
+ },
+ {
+  "id": 374,
+  "nameTRA": "Rice and Chicken",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_374"
+ },
+ {
+  "id": 375,
+  "nameTRA": "Rice and Fish",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_375"
+ },
+ {
+  "id": 376,
+  "nameTRA": "Rice and Pork",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_376"
+ },
+ {
+  "id": 343,
+  "nameTRA": "Righteous Fury",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_343"
+ },
+ {
+  "id": 3159,
+  "nameTRA": "RISE",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_3159"
+ },
+ {
+  "id": 2099,
+  "nameTRA": "Rite of Ascension",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2099"
+ },
+ {
+  "id": 303,
+  "nameTRA": "Sacrifice: For Gold",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_303"
+ },
+ {
+  "id": 304,
+  "nameTRA": "Sacrifice: For Prismatic",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_304"
+ },
+ {
+  "id": 302,
+  "nameTRA": "Sacrifice: For Silver",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_302"
+ },
+ {
+  "id": 3039,
+  "nameTRA": "Salvation",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3039"
+ },
+ {
+  "id": 3129,
+  "nameTRA": "Sap Magic",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3129"
+ },
+ {
+  "id": 381,
+  "nameTRA": "Scavenger",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_381"
+ },
+ {
+  "id": 1170,
+  "nameTRA": "Scoped Weapons",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1170"
+ },
+ {
+  "id": 1071,
+  "nameTRA": "Scopier Weapons",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1071"
+ },
+ {
+  "id": 1115,
+  "nameTRA": "Scopiest Weapons",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1115"
+ },
+ {
+  "id": 1072,
+  "nameTRA": "Searing Dawn",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1072"
+ },
+ {
+  "id": 1108,
+  "nameTRA": "Self Destruct",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1108"
+ },
+ {
+  "id": 120,
+  "nameTRA": "Serve Beyond Death",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_120"
+ },
+ {
+  "id": 1073,
+  "nameTRA": "Shadow Runner",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1073"
+ },
+ {
+  "id": 2032,
+  "nameTRA": "Shark Bait",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2032"
+ },
+ {
+  "id": 2034,
+  "nameTRA": "Shark Tempest",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2034"
+ },
+ {
+  "id": 1373,
+  "nameTRA": "Shrink Engine",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1373"
+ },
+ {
+  "id": 1074,
+  "nameTRA": "Shrink Ray",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1074"
+ },
+ {
+  "id": 356,
+  "nameTRA": "Silver Spoon",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_356"
+ },
+ {
+  "id": 2073,
+  "nameTRA": "Siphon",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_2073"
+ },
+ {
+  "id": 1113,
+  "nameTRA": "Skilled Sniper",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1113"
+ },
+ {
+  "id": 1136,
+  "nameTRA": "Slap Around",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1136"
+ },
+ {
+  "id": 307,
+  "nameTRA": "Sleep Dart",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_307"
+ },
+ {
+  "id": 3262,
+  "nameTRA": "Slime Time",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_3262"
+ },
+ {
+  "id": 1250,
+  "nameTRA": "Slow And Steady",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1250"
+ },
+ {
+  "id": 250,
+  "nameTRA": "Slow and Steady",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_250"
+ },
+ {
+  "id": 1075,
+  "nameTRA": "Slow Cooker",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1075"
+ },
+ {
+  "id": 2109,
+  "nameTRA": "Snap Back",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2109"
+ },
+ {
+  "id": 1343,
+  "nameTRA": "Sneakerhead",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1343"
+ },
+ {
+  "id": 176,
+  "nameTRA": "Snowball Fight!",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_176"
+ },
+ {
+  "id": 1342,
+  "nameTRA": "Snowball Roulette",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1342"
+ },
+ {
+  "id": 1334,
+  "nameTRA": "Snowball Upgrade",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1334"
+ },
+ {
+  "id": 2080,
+  "nameTRA": "Snowblast",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2080"
+ },
+ {
+  "id": 2088,
+  "nameTRA": "Snowday",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_2088"
+ },
+ {
+  "id": 1420,
+  "nameTRA": "Sonata",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1420"
+ },
+ {
+  "id": 1076,
+  "nameTRA": "Sonic Boom",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1076"
+ },
+ {
+  "id": 1375,
+  "nameTRA": "Soul Eater",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1375"
+ },
+ {
+  "id": 1077,
+  "nameTRA": "Soul Siphon",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1077"
+ },
+ {
+  "id": 3025,
+  "nameTRA": "Sound Barrier",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_3025"
+ },
+ {
+  "id": 1405,
+  "nameTRA": "Speed Demon",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1405"
+ },
+ {
+  "id": 2072,
+  "nameTRA": "Spell Split",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2072"
+ },
+ {
+  "id": 384,
+  "nameTRA": "Spellcraft",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_384"
+ },
+ {
+  "id": 135,
+  "nameTRA": "Spellwake",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_135"
+ },
+ {
+  "id": 1386,
+  "nameTRA": "Spin Me Right Round",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1386"
+ },
+ {
+  "id": 1214,
+  "nameTRA": "Spin To Win",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1214"
+ },
+ {
+  "id": 2104,
+  "nameTRA": "Spirit Bomb",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2104"
+ },
+ {
+  "id": 326,
+  "nameTRA": "Spirit Infusion",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_326"
+ },
+ {
+  "id": 78,
+  "nameTRA": "Spirit Link",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_78"
+ },
+ {
+  "id": 7013,
+  "nameTRA": "Spirit of the Jungle Main",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_7013"
+ },
+ {
+  "id": 1345,
+  "nameTRA": "Spiritual Purification",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1345"
+ },
+ {
+  "id": 2115,
+  "nameTRA": "Squishy Slappy Grab",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2115"
+ },
+ {
+  "id": 7006,
+  "nameTRA": "Stabby Stabby",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_7006"
+ },
+ {
+  "id": 1204,
+  "nameTRA": "Stackosaurus Rex",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1204"
+ },
+ {
+  "id": 1402,
+  "nameTRA": "Stats on Stats on Stats!",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1402"
+ },
+ {
+  "id": 1403,
+  "nameTRA": "Stats on Stats!",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1403"
+ },
+ {
+  "id": 1404,
+  "nameTRA": "Stats!",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1404"
+ },
+ {
+  "id": 2076,
+  "nameTRA": "Stay Resolute",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_2076"
+ },
+ {
+  "id": 3263,
+  "nameTRA": "Steadfaster Presence",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3263"
+ },
+ {
+  "id": 1152,
+  "nameTRA": "Steel Your Heart",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1152"
+ },
+ {
+  "id": 3131,
+  "nameTRA": "Still Here",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3131"
+ },
+ {
+  "id": 1413,
+  "nameTRA": "Stuck In Here With Me",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1413"
+ },
+ {
+  "id": 223,
+  "nameTRA": "Summoner Revolution",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_223"
+ },
+ {
+  "id": 123,
+  "nameTRA": "Summoner's Roulette",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_123"
+ },
+ {
+  "id": 7015,
+  "nameTRA": "Summoner's Safari",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_7015"
+ },
+ {
+  "id": 2108,
+  "nameTRA": "Support Main",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_2108"
+ },
+ {
+  "id": 2134,
+  "nameTRA": "Surge Field",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2134"
+ },
+ {
+  "id": 1315,
+  "nameTRA": "Swift and Safe",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1315"
+ },
+ {
+  "id": 392,
+  "nameTRA": "Swindler's Orb",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_392"
+ },
+ {
+  "id": 239,
+  "nameTRA": "Symbiotic Mutation",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_239"
+ },
+ {
+  "id": 1079,
+  "nameTRA": "Symphony of War",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1079"
+ },
+ {
+  "id": 3116,
+  "nameTRA": "Take'em Down Down Down",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3116"
+ },
+ {
+  "id": 1353,
+  "nameTRA": "Tank Engine",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1353"
+ },
+ {
+  "id": 1080,
+  "nameTRA": "Tank It Or Leave It",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1080"
+ },
+ {
+  "id": 1081,
+  "nameTRA": "Tap Dancer",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1081"
+ },
+ {
+  "id": 2129,
+  "nameTRA": "Terrain'd",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2129"
+ },
+ {
+  "id": 2065,
+  "nameTRA": "Terror",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2065"
+ },
+ {
+  "id": 3078,
+  "nameTRA": "The Boom and the Bass",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3078"
+ },
+ {
+  "id": 1082,
+  "nameTRA": "The Brutalizer",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1082"
+ },
+ {
+  "id": 7012,
+  "nameTRA": "The Hex Core",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_7012"
+ },
+ {
+  "id": 83,
+  "nameTRA": "Thief's Gloves",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_83"
+ },
+ {
+  "id": 3016,
+  "nameTRA": "Third Times the Harm",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_3016"
+ },
+ {
+  "id": 3172,
+  "nameTRA": "THRASH",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3172"
+ },
+ {
+  "id": 1084,
+  "nameTRA": "Thread the Needle",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1084"
+ },
+ {
+  "id": 3058,
+  "nameTRA": "Tickle Monster",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3058"
+ },
+ {
+  "id": 7010,
+  "nameTRA": "Time Warp: Heartsteel",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_7010"
+ },
+ {
+  "id": 1001,
+  "nameTRA": "Titan's Resolve",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1001"
+ },
+ {
+  "id": 2083,
+  "nameTRA": "Tooth Fairy",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2083"
+ },
+ {
+  "id": 1085,
+  "nameTRA": "Tormentor",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1085"
+ },
+ {
+  "id": 3079,
+  "nameTRA": "Totentanz",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_3079"
+ },
+ {
+  "id": 221,
+  "nameTRA": "Trailblazer",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_221"
+ },
+ {
+  "id": 1243,
+  "nameTRA": "Transmute: Chaos",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1243"
+ },
+ {
+  "id": 1237,
+  "nameTRA": "Transmute: Gold",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1237"
+ },
+ {
+  "id": 1238,
+  "nameTRA": "Transmute: Prismatic",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1238"
+ },
+ {
+  "id": 378,
+  "nameTRA": "Transmute: Silver",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_378"
+ },
+ {
+  "id": 389,
+  "nameTRA": "Trash To Treasure",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_389"
+ },
+ {
+  "id": 236,
+  "nameTRA": "Trickster Demon",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_236"
+ },
+ {
+  "id": 2005,
+  "nameTRA": "Triggered Inferno",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2005"
+ },
+ {
+  "id": 2054,
+  "nameTRA": "Tripleshot",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2054"
+ },
+ {
+  "id": 7011,
+  "nameTRA": "True Eternity",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_7011"
+ },
+ {
+  "id": 1086,
+  "nameTRA": "Trueshot Prodigy",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1086"
+ },
+ {
+  "id": 2136,
+  "nameTRA": "Trusty Weapon",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_2136"
+ },
+ {
+  "id": 1107,
+  "nameTRA": "Twice Thrice",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1107"
+ },
+ {
+  "id": 1415,
+  "nameTRA": "Twin Fire",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1415"
+ },
+ {
+  "id": 1087,
+  "nameTRA": "Typhoon",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1087"
+ },
+ {
+  "id": 2118,
+  "nameTRA": "Ult Bot",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2118"
+ },
+ {
+  "id": 1349,
+  "nameTRA": "Ultimate Awakening",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1349"
+ },
+ {
+  "id": 3055,
+  "nameTRA": "Ultimate Recursion",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_3055"
+ },
+ {
+  "id": 1088,
+  "nameTRA": "Ultimate Revolution",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1088"
+ },
+ {
+  "id": 233,
+  "nameTRA": "Ultimate Roulette",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_233"
+ },
+ {
+  "id": 1112,
+  "nameTRA": "Ultimate Unstoppable",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1112"
+ },
+ {
+  "id": 2141,
+  "nameTRA": "Ultra Hydra",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2141"
+ },
+ {
+  "id": 327,
+  "nameTRA": "Undying Guard",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_327"
+ },
+ {
+  "id": 314,
+  "nameTRA": "Unshackled",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_314"
+ },
+ {
+  "id": 390,
+  "nameTRA": "Unstable Transmutation",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_390"
+ },
+ {
+  "id": 1320,
+  "nameTRA": "Upgrade Collector",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1320"
+ },
+ {
+  "id": 1317,
+  "nameTRA": "Upgrade Cutlass",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1317"
+ },
+ {
+  "id": 2157,
+  "nameTRA": "Upgrade Death's Dance",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_2157"
+ },
+ {
+  "id": 1338,
+  "nameTRA": "Upgrade Hubris",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1338"
+ },
+ {
+  "id": 1319,
+  "nameTRA": "Upgrade Immolate",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1319"
+ },
+ {
+  "id": 1336,
+  "nameTRA": "Upgrade Infinity Edge",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1336"
+ },
+ {
+  "id": 1340,
+  "nameTRA": "Upgrade Mikael's Blessing",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1340"
+ },
+ {
+  "id": 2140,
+  "nameTRA": "Upgrade Ravenous Hydra",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2140"
+ },
+ {
+  "id": 1996,
+  "nameTRA": "Upgrade Sheen",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1996"
+ },
+ {
+  "id": 3150,
+  "nameTRA": "Upgrade Stormsurge",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3150"
+ },
+ {
+  "id": 2143,
+  "nameTRA": "Upgrade Sundered Sky",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2143"
+ },
+ {
+  "id": 1379,
+  "nameTRA": "Upgrade Sword of Blossoming Dawn",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1379"
+ },
+ {
+  "id": 1411,
+  "nameTRA": "Upgrade Thornmail",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1411"
+ },
+ {
+  "id": 1318,
+  "nameTRA": "Upgrade Zhonya's",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1318"
+ },
+ {
+  "id": 7007,
+  "nameTRA": "Upgrade: Deathfire Grasp",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_7007"
+ },
+ {
+  "id": 7009,
+  "nameTRA": "Upgrade: Innervating Locket",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_7009"
+ },
+ {
+  "id": 7001,
+  "nameTRA": "Upgrade: Zz'Rot Portal",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_7001"
+ },
+ {
+  "id": 1154,
+  "nameTRA": "Urf's Champion",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1154"
+ },
+ {
+  "id": 1346,
+  "nameTRA": "Vampirism",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1346"
+ },
+ {
+  "id": 89,
+  "nameTRA": "Vanish",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_89"
+ },
+ {
+  "id": 1034,
+  "nameTRA": "Veil of Warding",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1034"
+ },
+ {
+  "id": 90,
+  "nameTRA": "Vengeance",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_90"
+ },
+ {
+  "id": 91,
+  "nameTRA": "Virtuous Cycle",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_91"
+ },
+ {
+  "id": 2097,
+  "nameTRA": "Void Dash",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2097"
+ },
+ {
+  "id": 2002,
+  "nameTRA": "Void Rift",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_2002"
+ },
+ {
+  "id": 1092,
+  "nameTRA": "Vulnerability",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1092"
+ },
+ {
+  "id": 2132,
+  "nameTRA": "Warlock Juicebox",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2132"
+ },
+ {
+  "id": 93,
+  "nameTRA": "Warmup Routine",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_93"
+ },
+ {
+  "id": 312,
+  "nameTRA": "We'll Be Right Back",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_312"
+ },
+ {
+  "id": 3081,
+  "nameTRA": "Weapon of Destiny",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_3081"
+ },
+ {
+  "id": 1005,
+  "nameTRA": "Wee Woo Wee Woo",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1005"
+ },
+ {
+  "id": 2008,
+  "nameTRA": "Weighted Popoffs",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_2008"
+ },
+ {
+  "id": 379,
+  "nameTRA": "Wild Fire",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_379"
+ },
+ {
+  "id": 94,
+  "nameTRA": "Willing Sacrifice",
+  "rarity": "kGold",
+  "augmentNameId": "Arena_94"
+ },
+ {
+  "id": 1316,
+  "nameTRA": "Wind Beneath Blade",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1316"
+ },
+ {
+  "id": 1095,
+  "nameTRA": "Windspeaker's Blessing",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1095"
+ },
+ {
+  "id": 96,
+  "nameTRA": "Wisdom of Ages",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_96"
+ },
+ {
+  "id": 1097,
+  "nameTRA": "Witchful Thinking",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_1097"
+ },
+ {
+  "id": 1098,
+  "nameTRA": "With Haste",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_1098"
+ },
+ {
+  "id": 358,
+  "nameTRA": "Wolf's Frenzy",
+  "rarity": "kEventChoice",
+  "augmentNameId": "Arena_358"
+ },
+ {
+  "id": 1156,
+  "nameTRA": "Wooglet's Witchcap",
+  "rarity": "kPrismatic",
+  "augmentNameId": "ARAM_1156"
+ },
+ {
+  "id": 2089,
+  "nameTRA": "Yowch, My Coins!",
+  "rarity": "kGold",
+  "augmentNameId": "ARAM_2089"
+ },
+ {
+  "id": 2009,
+  "nameTRA": "Zealot",
+  "rarity": "kSilver",
+  "augmentNameId": "ARAM_2009"
+ },
+ {
+  "id": 99,
+  "nameTRA": "Zhonya's Epiphany",
+  "rarity": "kPrismatic",
+  "augmentNameId": "Arena_99"
+ },
+ {
+  "id": 90001,
+  "nameTRA": "Mystic Punch",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_MysticPunch"
+ },
+ {
+  "id": 90002,
+  "nameTRA": "Dual Wield",
+  "rarity": "kSilver",
+  "augmentNameId": "Arena_DualWield"
+ }
+]

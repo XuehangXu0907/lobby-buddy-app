@@ -1,0 +1,1 @@
+export default {"items":[{"id":39,"alias":"Irelia","tm":1000},{"id":157,"alias":"Yasuo","tm":500}]};

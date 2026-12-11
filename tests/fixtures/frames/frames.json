@@ -1,0 +1,190 @@
+[
+ {
+  "file": "5695819464_1_up.png",
+  "layout": 3,
+  "slots": [
+   {
+    "gold": 0.31669,
+    "content": 3.8256,
+    "border": 173.439
+   },
+   {
+    "gold": 0.00118,
+    "content": 9.6586,
+    "border": 147.597
+   },
+   {
+    "gold": 7e-05,
+    "content": 12.5656,
+    "border": 142.01
+   }
+  ]
+ },
+ {
+  "file": "5695819464_1_close.png",
+  "layout": 3,
+  "slots": [
+   {
+    "gold": 0.0,
+    "content": 1.533,
+    "border": 43.992
+   },
+   {
+    "gold": 5e-05,
+    "content": 1.047,
+    "border": 54.69
+   },
+   {
+    "gold": 0.43152,
+    "content": 3.0354,
+    "border": 187.076
+   }
+  ]
+ },
+ {
+  "file": "5695819464_1_next.png",
+  "layout": 3,
+  "slots": [
+   {
+    "gold": 0.0,
+    "content": 2.2327,
+    "border": 32.48
+   },
+   {
+    "gold": 5e-05,
+    "content": 1.6275,
+    "border": 44.484
+   },
+   {
+    "gold": 0.64623,
+    "content": 2.6049,
+    "border": 195.26
+   }
+  ]
+ },
+ {
+  "file": "5695819464_2_up.png",
+  "layout": 3,
+  "slots": [
+   {
+    "gold": 7e-05,
+    "content": 9.2667,
+    "border": 181.425
+   },
+   {
+    "gold": 0.0,
+    "content": 7.6429,
+    "border": 226.753
+   },
+   {
+    "gold": 0.00026,
+    "content": 10.7617,
+    "border": 182.167
+   }
+  ]
+ },
+ {
+  "file": "5694857207_0_up.png",
+  "layout": 4,
+  "slots": [
+   {
+    "gold": 0.00029,
+    "content": 7.915,
+    "border": 139.566
+   },
+   {
+    "gold": 0.00818,
+    "content": 14.0063,
+    "border": 142.494
+   },
+   {
+    "gold": 0.00164,
+    "content": 11.2392,
+    "border": 142.415
+   },
+   {
+    "gold": 0.0,
+    "content": 11.701,
+    "border": 139.157
+   }
+  ]
+ },
+ {
+  "file": "5694857207_0_close.png",
+  "layout": 4,
+  "slots": [
+   {
+    "gold": 0.0,
+    "content": 1.3511,
+    "border": 33.187
+   },
+   {
+    "gold": 0.0,
+    "content": 2.2309,
+    "border": 36.845
+   },
+   {
+    "gold": 0.44553,
+    "content": 2.8584,
+    "border": 198.797
+   },
+   {
+    "gold": 0.0,
+    "content": 1.0839,
+    "border": 44.096
+   }
+  ]
+ },
+ {
+  "file": "5694857207_0_next.png",
+  "layout": 4,
+  "slots": [
+   {
+    "gold": 0.0,
+    "content": 1.9393,
+    "border": 29.887
+   },
+   {
+    "gold": 0.0,
+    "content": 3.598,
+    "border": 38.01
+   },
+   {
+    "gold": 0.69639,
+    "content": 3.2355,
+    "border": 192.876
+   },
+   {
+    "gold": 0.0,
+    "content": 1.266,
+    "border": 38.433
+   }
+  ]
+ },
+ {
+  "file": "5694857207_1_up.png",
+  "layout": 4,
+  "slots": [
+   {
+    "gold": 2e-05,
+    "content": 9.2547,
+    "border": 138.76
+   },
+   {
+    "gold": 0.00217,
+    "content": 14.914,
+    "border": 185.684
+   },
+   {
+    "gold": 0.00075,
+    "content": 7.9519,
+    "border": 144.533
+   },
+   {
+    "gold": 0.00035,
+    "content": 12.3718,
+    "border": 139.277
+   }
+  ]
+ }
+]

@@ -1,0 +1,9 @@
+bin/
+obj/
+artifacts/
+testdata/
+/eval/
+*.user
+.vs/
+.superpowers/
+TestResults/

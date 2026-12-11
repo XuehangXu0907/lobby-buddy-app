@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LobbyBuddy/LobbyBuddy.csproj" />
+    <Project Path="src/LobbyBuddy.Core/LobbyBuddy.Core.csproj" />
+    <Project Path="src/LobbyBuddy.Windows/LobbyBuddy.Windows.csproj" />
+    <Project Path="src/LobbyBuddy.Ui/LobbyBuddy.Ui.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LobbyBuddy.Core.Tests/LobbyBuddy.Core.Tests.csproj" />
+    <Project Path="tests/LobbyBuddy.Windows.Tests/LobbyBuddy.Windows.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Eval/Eval.csproj" />
+  </Folder>
+</Solution>

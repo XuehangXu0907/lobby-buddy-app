@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The app window, in WPF. A project of its own because WPF and WinForms types share names (Button, Control, Brush,
+    Application...); the tray, the overlay and the rest of LobbyBuddy.Windows stay WinForms.
+    UseWindowsForms as well: ElementHost.EnableModelessKeyboardInterop (WindowsFormsIntegration) lets the window take
+    keyboard input inside the tray's WinForms message loop, and the constructor takes a System.Drawing.Icon.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- WPF code only: the WinForms global usings would make Button, Control or Brush ambiguous. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LobbyBuddy.Core\LobbyBuddy.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LobbyBuddy.Windows.Tests" />
+  </ItemGroup>
+</Project>

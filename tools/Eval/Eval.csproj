@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\LobbyBuddy.Core\LobbyBuddy.Core.csproj" />
+    <ProjectReference Include="..\..\src\LobbyBuddy.Windows\LobbyBuddy.Windows.csproj" />
+  </ItemGroup>
+</Project>
