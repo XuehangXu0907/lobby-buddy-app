@@ -1,9 +1,10 @@
 using LobbyBuddy.Core.Localization;
+using LobbyBuddy.Core.Report;
 
 namespace LobbyBuddy.Core.Ui;
 
 /// <summary>Which switch a <see cref="Toggle"/> stands for.</summary>
-public enum ToggleKey { AutoSwitch, AutoAccept, SwitchPrompt, BringToFront, Labels, Synergy, HandOver }
+public enum ToggleKey { AutoSwitch, AutoAccept, SwitchPrompt, BringToFront, Labels, Synergy, HandOver, BotReport }
 
 /// <summary>One switch: its title, its state and a one-line description under the title.</summary>
 public sealed record Toggle(ToggleKey Key, string Text, bool On, string? Description);
@@ -76,16 +77,26 @@ public sealed record OcrView(string Title, string Body, IReadOnlyList<OcrChoice>
     string InstalledText, bool Busy, string? Note, string Settings);
 
 /// <summary>
+/// What the Tuoz1 Bot card needs: whether a token is saved, the reporter's state, and whether the last pasted text was
+/// refused as a token.
+/// </summary>
+public sealed record BotInput(bool HasToken, ReportState State, bool TokenRefused = false);
+
+/// <summary>The Tuoz1 Bot card: a token box with its label and two buttons, and one status line.</summary>
+public sealed record BotView(string Title, string TokenLabel, string Save, string Delete, bool HasToken, string Status);
+
+/// <summary>
 /// Everything the window shows, as plain text and flags; <paramref name="Lang"/> is the language of the texts.
 /// <paramref name="Minimize"/> and <paramref name="Close"/> name the title bar's icon buttons. <paramref name="IdleText"/>
 /// is set exactly when none of <paramref name="Lobby"/>, <paramref name="Ready"/>, <paramref name="Bench"/> and
 /// <paramref name="HandedOver"/> is. <paramref name="Switches"/> holds every switch, in the order the window shows them.
 /// <paramref name="Offer"/> is set while the Pengu plugin runs and the user has not decided about handing over.
 /// <paramref name="Ocr"/> is set while Windows cannot read the client's language.
+/// <paramref name="Bot"/> is set while the Tuoz1 Bot switch is on.
 /// </summary>
 public sealed record WindowView(string Title, string AppName, string Minimize, string Close,
     string Status, bool Connected,
     string? DataLine, LobbyView? Lobby, ReadyView? Ready, BenchView? Bench, string? IdleText,
     string SwitchesTitle, IReadOnlyList<Toggle> Switches,
     string LanguageLabel, IReadOnlyList<LanguageChoice> Languages, int LanguageIndex, Lang Lang,
-    OfferView? Offer = null, HandedOverView? HandedOver = null, OcrView? Ocr = null);
+    OfferView? Offer = null, HandedOverView? HandedOver = null, OcrView? Ocr = null, BotView? Bot = null);

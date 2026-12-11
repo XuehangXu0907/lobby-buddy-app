@@ -55,7 +55,7 @@ public class WindowViewBuilderTests
             Assert.Null(v.Bench);
             Assert.Null(v.IdleText);
             Assert.Equal("Shuffle, Decline and the bench come from the Lobby Buddy Pengu plugin in the client.", v.HandedOver!.Line);
-            Assert.Equal([ToggleKey.HandOver, ToggleKey.Labels, ToggleKey.Synergy], v.Switches.Select(t => t.Key));
+            Assert.Equal([ToggleKey.HandOver, ToggleKey.Labels, ToggleKey.Synergy, ToggleKey.BotReport], v.Switches.Select(t => t.Key));
             Assert.True(v.Switches[0].On);
             Assert.Equal("Hand over to the Pengu plugin", v.Switches[0].Text);
         }
@@ -68,7 +68,7 @@ public class WindowViewBuilderTests
         Assert.NotNull(v.Lobby);
         Assert.Null(v.HandedOver);
         Assert.Equal([ToggleKey.HandOver, ToggleKey.AutoAccept, ToggleKey.AutoSwitch, ToggleKey.SwitchPrompt,
-            ToggleKey.BringToFront, ToggleKey.Labels, ToggleKey.Synergy], v.Switches.Select(t => t.Key));
+            ToggleKey.BringToFront, ToggleKey.Labels, ToggleKey.Synergy, ToggleKey.BotReport], v.Switches.Select(t => t.Key));
         Assert.False(v.Switches[0].On);
     }
 
@@ -79,7 +79,7 @@ public class WindowViewBuilderTests
         Assert.NotNull(v.Lobby);
         Assert.Null(v.HandedOver);
         Assert.Equal([ToggleKey.AutoAccept, ToggleKey.AutoSwitch, ToggleKey.SwitchPrompt, ToggleKey.BringToFront,
-            ToggleKey.Labels, ToggleKey.Synergy], v.Switches.Select(t => t.Key));
+            ToggleKey.Labels, ToggleKey.Synergy, ToggleKey.BotReport], v.Switches.Select(t => t.Key));
     }
 
     [Fact]
@@ -407,6 +407,7 @@ public class WindowViewBuilderTests
             new Toggle(ToggleKey.BringToFront, "窗口自动到最前面", true, "找到对局和大乱斗选英雄时，不抢键盘焦点"),
             new Toggle(ToggleKey.Labels, "显示标签", false, "在游戏里的海克斯卡片上方显示等级（SSS 到 ZZZ）"),
             new Toggle(ToggleKey.Synergy, "显示联动", true, "在标签旁写出和哪个海克斯联动或冲突"),
+            new Toggle(ToggleKey.BotReport, "赛后把战绩发给 Tuoz1 机器人", false, "让机器人在 Discord 播报你打完的对局，海克斯大乱斗也行"),
         ], v.Switches);
 
         // The same switches in every state.

@@ -9,12 +9,14 @@ using LobbyBuddy.Core.Localization;
 using LobbyBuddy.Core.Mirror;
 using LobbyBuddy.Core.Plugin;
 using LobbyBuddy.Core.Rates;
+using LobbyBuddy.Core.Report;
 using LobbyBuddy.Core.Ui;
 using LobbyBuddy.Ui;
 using LobbyBuddy.Windows.Diagnostics;
 using LobbyBuddy.Windows.League;
 using LobbyBuddy.Windows.Ocr;
 using LobbyBuddy.Windows.Overlay;
+using LobbyBuddy.Windows.Report;
 
 namespace LobbyBuddy.App;
 
@@ -39,6 +41,10 @@ internal sealed class TrayApp : ApplicationContext
     private readonly MainWindow _window;
     private readonly WindowController _windowController;
     private readonly ChampionRatesFeed _rates;
+    // Tuoz1 Bot: the token (encrypted for this Windows user, kept in memory once read) and the game reports.
+    private readonly Tuoz1Client _bot = new();
+    private readonly IBotTokenStore _botTokens;
+    private readonly MatchReporter _reporter;
     private readonly Icon _iconImage = LoadIcon();
     private readonly NotifyIcon _icon;
     private readonly ContextMenuStrip _menu = new();
@@ -97,11 +103,15 @@ internal sealed class TrayApp : ApplicationContext
         using (var icon = typeof(TrayApp).Assembly.GetManifestResourceStream(IconResource)) _window = new MainWindow(icon);
         // Champion win rates for the bench in ARAM Mayhem: the plugin's daily file, cached in the data folder.
         _rates = new ChampionRatesFeed(Path.Combine(dataFolder, "rates"), TimeProvider.System, log: Log.Info);
+        _botTokens = new CachedTokenStore(new BotTokenStore(Path.Combine(dataFolder, "bot-token.bin")));
+        _reporter = new MatchReporter(_bot, TimeProvider.System, () => _settings.BotReport, _botTokens.Load, Log.Info, _ui);
         _windowController = new WindowController(_window, _hub, () => _settings, ChangeSettings, CurrentLang, DataLine, _rates,
-            () => _plugin.Running, CurrentTextRecognition, InstallTextRecognition, OpenLanguageSettings);
+            () => _plugin.Running, CurrentTextRecognition, InstallTextRecognition, OpenLanguageSettings, _reporter, _botTokens);
         _link = new ClientLink(LcuConnector.ConnectAsync, TimeProvider.System, _ui, Log.Info);
         _link.EventReceived += _hub.OnEvent;
         _link.StateChanged += _hub.OnLinkState;
+        _link.EventReceived += _reporter.OnEvent;
+        _link.StateChanged += _reporter.OnLinkState;
         _link.StateChanged += _plugin.OnLinkState;
         // The plugin came or went: the paused switches change for the tools, and the window shows the offer or the note.
         _plugin.Changed += () => PostToUi(() =>
@@ -296,16 +306,18 @@ internal sealed class TrayApp : ApplicationContext
     private static string SettingsLine(Settings s) =>
         $"settings: labels {s.ShowLabels}, synergy {s.ShowSynergy}, language {s.Language ?? "auto"}, diagnostics {s.Diagnostics}, " +
         $"auto switch {s.AutoSwitch}, auto accept {s.AutoAccept}, switch prompt {s.SwitchPrompt}, bring to front {s.BringToFront}, " +
-        $"hand over {s.PluginHandOver?.ToString() ?? "undecided"}";
+        $"hand over {s.PluginHandOver?.ToString() ?? "undecided"}, bot report {s.BotReport}";
 
     /// <summary>Every settings change, from the tray menu or the window: kept, saved, and passed to the lobby tools and the window.</summary>
     private void ChangeSettings(Settings next)
     {
+        var botChanged = next.BotReport != _settings.BotReport;
         _settings = next;
         Log.Info(SettingsLine(next));
         try { next.Save(_settingsPath); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Log.Error("saving settings failed", e); }
         _hub.SettingsChanged();
+        if (botChanged) _reporter.SettingsChanged();
         RefreshTexts();
         _windowController.Refresh();
     }
@@ -354,6 +366,8 @@ internal sealed class TrayApp : ApplicationContext
             _plugin.Dispose();
             _hub.Dispose();
             _windowController.Dispose();   // saves the window's last position
+            _reporter.Dispose();
+            _bot.Dispose();
             _rates.Dispose();
             // WinForms' exit does not close WPF windows.
             _window.AllowClose = true;

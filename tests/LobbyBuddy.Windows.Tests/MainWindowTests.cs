@@ -469,7 +469,8 @@ public class MainWindowTests
         var rows = w.SwitchRows.Children.Cast<FrameworkElement>().ToList();
         Assert.Equal(keys.Length, rows.Count);
         Assert.Equal(
-            [ToggleKey.AutoAccept, ToggleKey.AutoSwitch, ToggleKey.SwitchPrompt, ToggleKey.BringToFront, ToggleKey.Labels, ToggleKey.Synergy],
+            [ToggleKey.AutoAccept, ToggleKey.AutoSwitch, ToggleKey.SwitchPrompt, ToggleKey.BringToFront, ToggleKey.Labels, ToggleKey.Synergy,
+             ToggleKey.BotReport],
             rows.Select(r => keys.Single(k => r.IsAncestorOf(w.Find("toggle-" + k)))));
     });
 

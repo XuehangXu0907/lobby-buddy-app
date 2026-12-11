@@ -64,6 +64,18 @@ If you also use the Lobby Buddy Pengu plugin, the app notices when the plugin ru
 
 **No thanks** keeps everything in the app, and the offer does not come back.
 
+## Discord announcements with Tuoz1 Bot
+
+Tuoz1 Bot is a Discord bot that announces finished League games in a server's channel. Its own Windows client is [Tuoz1 Companion](https://github.com/juaijuii/Tuoz1Companion); the app can send the same post-game report, so you do not need to run both.
+
+1. In Discord, bind your League account with `/bind`, then get your token with `/companion_token` (Chinese Discord: `/绑定` and `/插件令牌`).
+2. Turn on **Send game stats to Tuoz1 Bot after each game** in the window's switches. It is off by default.
+3. Paste the token into the card that appears and click **Save**. The card checks the token with the bot and shows how many accounts you have bound.
+
+After each game that ends while the app runs, the app waits up to 150 seconds for the end-of-game stats and sends the report once. When the bot says you are not in a voice channel, the app sends it again every minute for 30 minutes; when the bot cannot be reached, every minute for 2 hours. The card shows how the last report went. ARAM Mayhem games are sent too; the bot decides what it announces.
+
+Only the post-game report is part of the app. Tuoz1 Companion's other features, such as game-start scouting and the blacklist, are not.
+
 ## Where the numbers come from
 
 Statistics come from [resg.top](https://resg.top) through a daily mirror on GitHub. The app downloads about 7 MB for each changed version, at start or once a day, never during a game. For statistics the app only contacts GitHub; it never asks resg.top (see Privacy for everything it contacts). Where the mirror has no data for a champion, no labels are shown for it. Everything is cached locally. A tier combines how much better or worse than average the augment does on your champion with how well it combines with what you hold, adjusted so that small samples cannot look better than large ones.
@@ -85,13 +97,14 @@ Right after a new patch, a champion may have few games in the newest data. Until
 
 ## Privacy
 
-The app contacts exactly three things:
+The app contacts three things, and a fourth only while you use Tuoz1 Bot:
 
 1. **The GitHub mirror**, for the public statistics files and the champion win-rate table. GitHub sees your IP address and the `LobbyBuddy/<version>` User-Agent; nothing else is sent.
 2. **The League client on this PC**, through its local interface (127.0.0.1, never over the network), for the lobby tools.
 3. **Riot's match-history service**, which the app asks for the lobby members' recent games, as the client itself does, using the client's own sign-in token (and the same User-Agent). The token is never saved or logged. The games give each player a rating that only balances the shuffle; ratings are never shown.
+4. **Tuoz1 Bot** (`api.tuoz1bot.com`), only while its switch is on and a token is saved. The token check sends your Riot ID. Each report sends your account id (puuid), your region, the finished game as the League client gives it (all ten players' Riot IDs, champions and stats), the champion names, and each player's end-of-game healing and shielding numbers and AFK flags. The bot's server uses plain http, so the token and the report cross the network unencrypted, as with Tuoz1 Companion. The token is kept in `bot-token.bin`, encrypted for your Windows account. It is never logged, never written to `settings.json` and never shown again after you save it.
 
-Seeing whether the Pengu plugin runs contacts nothing: it only reads files on this PC. It never contacts resg.top or anything else. Logs never contain chat text, player names or sign-in tokens. Saving diagnostics is off by default; when you turn it on, card screenshots (name strips only) and what was read are saved in a local folder, and nothing is uploaded.
+Seeing whether the Pengu plugin runs contacts nothing: it only reads files on this PC. It never contacts resg.top or anything else. Logs never contain chat text, player names, sign-in tokens or the bot token. Saving diagnostics is off by default; when you turn it on, card screenshots (name strips only) and what was read are saved in a local folder, and nothing is uploaded.
 
 ## Settings and logs
 
@@ -104,6 +117,7 @@ Everything is in `%LOCALAPPDATA%\LobbyBuddy\` (moved from `AugmentAdvisor` on th
 | `mirror\` | the statistics mirror downloaded from GitHub |
 | `resg\` | cached statistics |
 | `rates\` | the last champion win-rate file |
+| `bot-token.bin` | the Tuoz1 Bot token, encrypted for your Windows account; only after you save one |
 | `logs\` | log files (also opened by "Open log folder" in the tray) |
 | `diagnostics\` | only when "Save diagnostics" is on |
 
@@ -126,3 +140,5 @@ This writes a single-file, self-contained `artifacts/publish/LobbyBuddy.exe` and
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+The Tuoz1 Bot report follows the protocol of [Tuoz1 Companion](https://github.com/juaijuii/Tuoz1Companion) (MIT). The app identifies itself to the bot as Lobby Buddy.

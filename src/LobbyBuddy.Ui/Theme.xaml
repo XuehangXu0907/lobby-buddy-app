@@ -212,6 +212,35 @@
       </Trigger>
     </Style.Triggers>
   </Style>
+  <!-- A one-line secret entry (the bot token): masked, same height and edge as the selects. -->
+  <Style x:Key="Secret" TargetType="PasswordBox">
+    <Setter Property="Foreground" Value="{StaticResource Text}"/>
+    <Setter Property="CaretBrush" Value="{StaticResource Text}"/>
+    <Setter Property="Background" Value="{StaticResource Card2}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource Edge}"/>
+    <Setter Property="Height" Value="28"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="PasswordBox">
+          <Border x:Name="Shape" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="1" CornerRadius="6" Padding="8,0">
+            <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" Focusable="False"
+                          HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Shape" Property="BorderBrush" Value="{StaticResource EdgeHover}"/>
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+              <Setter TargetName="Shape" Property="BorderBrush" Value="{StaticResource GreenEdge}"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
   <Style x:Key="BtnPrimarySmall" TargetType="Button" BasedOn="{StaticResource BtnPrimary}">
     <Setter Property="Padding" Value="10,4"/>
     <Setter Property="FontSize" Value="12"/>

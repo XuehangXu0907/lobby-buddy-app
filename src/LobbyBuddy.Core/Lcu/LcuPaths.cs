@@ -12,6 +12,8 @@ public static class LcuPaths
         PlayerPreferences = "/lol-platform-config/v1/namespaces/PlayerPreferences",
         // Read once per champion select for the game mode; never watched or polled.
         GameflowSession = "/lol-gameflow/v1/session",
+        // Read after each game for the Tuoz1 Bot report; never watched or polled.
+        EndOfGameStats = "/lol-end-of-game/v1/eog-stats-block",
         // Not a client path: the link raises it each polling second in the lobby, so the chat is read without the socket.
         ChatPoll = "lobbybuddy:chat-poll";
 

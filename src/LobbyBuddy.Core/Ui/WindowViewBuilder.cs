@@ -5,6 +5,7 @@ using LobbyBuddy.Core.Lobby;
 using LobbyBuddy.Core.Plugin;
 using LobbyBuddy.Core.Localization;
 using LobbyBuddy.Core.Rates;
+using LobbyBuddy.Core.Report;
 
 namespace LobbyBuddy.Core.Ui;
 
@@ -21,8 +22,9 @@ public static class WindowViewBuilder
     /// handed over the duplicate tools and switches give way to one note.
     /// </param>
     /// <param name="textRecognition">The client's text recognition; the install card shows while its language is missing.</param>
+    /// <param name="bot">The Tuoz1 Bot report; its card shows while the switch is on.</param>
     public static WindowView Build(HubSnapshot hub, string? dataLine, Settings settings, Lang lang, ChampionRates? rates = null,
-        bool pluginRunning = false, TextRecognition? textRecognition = null)
+        bool pluginRunning = false, TextRecognition? textRecognition = null, BotInput? bot = null)
     {
         var connected = hub.Link != LinkState.Disconnected;
         var handedOver = HandOver.Active(settings, pluginRunning);
@@ -48,7 +50,31 @@ public static class WindowViewBuilder
                     Strings.T(lang, "offer.accept"), Strings.T(lang, "offer.decline"))
                 : null,
             handedOver ? new HandedOverView(Strings.T(lang, "handover.note"), Hint(settings, lang)) : null,
-            textRecognition is null ? null : BuildOcr(textRecognition, lang));
+            textRecognition is null ? null : BuildOcr(textRecognition, lang),
+            settings.BotReport && bot is not null ? BuildBot(bot, lang) : null);
+    }
+
+    // The status line: a refused paste first (it answers the last click), a missing token, the latest game's report, then
+    // the binding check.
+    private static BotView BuildBot(BotInput bot, Lang lang)
+    {
+        var binding = bot.State.Binding;
+        var status = bot.TokenRefused ? Strings.T(lang, "bot.refused")
+            : !bot.HasToken ? Strings.T(lang, "bot.noToken")
+            : bot.State.Last is ReportStatus.BadToken ? Strings.T(lang, "bot.badToken")
+            : bot.State.Last is { } last ? Strings.T(lang, "report." + last)
+            : binding.Status switch
+            {
+                BindingStatus.Checking => Strings.T(lang, "bot.checking"),
+                BindingStatus.Bound => Strings.T(lang, "bot.bound", binding.Bindings),
+                BindingStatus.NoBindings => Strings.T(lang, "bot.noBindings"),
+                BindingStatus.NotBound => Strings.T(lang, "bot.notBound"),
+                BindingStatus.BadToken => Strings.T(lang, "bot.badToken"),
+                BindingStatus.Unreachable => Strings.T(lang, "bot.unreachable"),
+                _ => Strings.T(lang, "bot.checking"),
+            };
+        return new BotView(Strings.T(lang, "bot.title"), Strings.T(lang, bot.HasToken ? "bot.tokenSaved" : "bot.token"),
+            Strings.T(lang, "bot.save"), Strings.T(lang, "bot.delete"), bot.HasToken, status);
     }
 
     // The install card: only while the client's language is missing and Windows has a recognizer for it.
@@ -89,6 +115,7 @@ public static class WindowViewBuilder
         }
         switches.Add(Switch(lang, ToggleKey.Labels, "tray.showLabels", "desc.labels", settings.ShowLabels));
         switches.Add(Switch(lang, ToggleKey.Synergy, "tray.showSynergy", "desc.synergy", settings.ShowSynergy));
+        switches.Add(Switch(lang, ToggleKey.BotReport, "tools.botReport", "desc.botReport", settings.BotReport));
         return switches;
     }
 

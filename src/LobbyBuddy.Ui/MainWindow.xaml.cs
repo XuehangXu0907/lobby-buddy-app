@@ -64,6 +64,11 @@ public sealed partial class MainWindow : Window
     public event Action<string>? OcrInstallClicked;
 
     public event Action? OcrSettingsClicked;
+
+    /// <summary>The bot card's Save button, with the text in the token box (the box is cleared right after).</summary>
+    public event Action<string>? BotTokenSaved;
+
+    public event Action? BotTokenDeleted;
     public event Action<int>? BenchClicked;
     public event Action<ToggleKey, bool>? ToggleChanged;
     public event Action<string?>? LanguageChosen;
@@ -126,6 +131,19 @@ public sealed partial class MainWindow : Window
         _named["ocr-install"] = OcrInstallButton;
         _named["ocr-settings"] = OcrSettingsButton;
         _named["ocr-note"] = OcrNote;
+        BotSaveButton.Click += (_, _) =>
+        {
+            var text = BotTokenBox.Password;
+            BotTokenBox.Clear();
+            BotTokenSaved?.Invoke(text);
+        };
+        BotDeleteButton.Click += (_, _) => BotTokenDeleted?.Invoke();
+        _named["bot"] = BotCard;
+        _named["bot-token"] = BotTokenBox;
+        _named["bot-token-label"] = BotTokenLabel;
+        _named["bot-save"] = BotSaveButton;
+        _named["bot-delete"] = BotDeleteButton;
+        _named["bot-status"] = BotStatus;
         _named["language"] = LanguageBox;
         _named["minimize"] = MinimizeButton;
         _named["close"] = CloseButton;
@@ -145,6 +163,7 @@ public sealed partial class MainWindow : Window
         SetShown("offer", OfferCard, false);
         SetShown("handed-over", HandedOverCard, false);
         SetShown("ocr", OcrCard, false);
+        SetShown("bot", BotCard, false);
     }
 
     /// <summary>Shows <paramref name="view"/>. Setting switches and the language here raises no events.</summary>
@@ -166,6 +185,7 @@ public sealed partial class MainWindow : Window
             ApplyOffer(view.Offer);
             ApplyHandedOver(view.HandedOver);
             ApplyOcr(view.Ocr);
+            ApplyBot(view.Bot);
             SetShown("idle", IdleCard, view.IdleText is not null);
             IdleText.Text = view.IdleText ?? "";
             SwitchesTitle.Text = view.SwitchesTitle;
@@ -264,6 +284,7 @@ public sealed partial class MainWindow : Window
     /// <summary>
     /// An element by role: "shuffle", "confirm", "cancel", "switch", "decline", "bench-&lt;id&gt;", "bench-own",
     /// "bench-credit", "toggle-&lt;key&gt;", "language", "ocr", "ocr-language", "ocr-install", "ocr-settings", "ocr-note",
+    /// "bot", "bot-token", "bot-token-label", "bot-save", "bot-delete", "bot-status",
     /// "minimize", "close".
     /// </summary>
     internal FrameworkElement Find(string name) =>
@@ -405,6 +426,23 @@ public sealed partial class MainWindow : Window
         var index = picked >= 0 ? picked : ocr.Selected;
         if (OcrLanguageBox.SelectedIndex != index) OcrLanguageBox.SelectedIndex = index;
         ApplyOcrButton();
+    }
+
+    private void ApplyBot(BotView? bot)
+    {
+        SetShown("bot", BotCard, bot is not null);
+        if (bot is null)
+        {
+            BotTokenBox.Clear();
+            return;
+        }
+        BotTitle.Text = bot.Title;
+        BotTokenLabel.Text = bot.TokenLabel;
+        AutomationProperties.SetName(BotTokenBox, bot.TokenLabel);
+        BotSaveButton.Content = bot.Save;
+        BotDeleteButton.Content = bot.Delete;
+        BotDeleteButton.IsEnabled = bot.HasToken;
+        BotStatus.Text = bot.Status;
     }
 
     private OcrChoice? OcrPick()

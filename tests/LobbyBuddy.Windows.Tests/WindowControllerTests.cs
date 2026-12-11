@@ -16,6 +16,7 @@ using LobbyBuddy.Core.Lobby;
 using LobbyBuddy.Core.Plugin;
 using LobbyBuddy.Core.Localization;
 using LobbyBuddy.Core.Rates;
+using LobbyBuddy.Core.Report;
 using LobbyBuddy.Core.Ui;
 using LobbyBuddy.Ui;
 using Microsoft.Extensions.Time.Testing;
@@ -54,6 +55,37 @@ public class WindowControllerTests
             => throw new InvalidOperationException("No network in tests.");
     }
 
+    /// <summary>Tuoz1 Bot: answers every binding check with one binding, after <see cref="Gate"/> when set; never the network.</summary>
+    private sealed class BotServer : HttpMessageHandler
+    {
+        public TaskCompletionSource? Gate { get; set; }
+
+        public int Pings { get; private set; }
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            if (request.RequestUri!.AbsolutePath == BotProtocol.PingPath) Pings++;
+            if (Gate is { } gate) await gate.Task;
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("""{"bindings":[{}]}""", Encoding.UTF8) };
+        }
+    }
+
+    /// <summary>The token store in memory.</summary>
+    private sealed class FakeTokenStore : IBotTokenStore
+    {
+        public string? Token { get; set; }
+
+        public int Saves { get; private set; }
+
+        public string? Load() => Token;
+
+        public void Save(string? token)
+        {
+            Saves++;
+            Token = token;
+        }
+    }
+
     private sealed class Harness : IDisposable
     {
         private readonly NoNetwork _sgp = new();
@@ -65,10 +97,17 @@ public class WindowControllerTests
             // random() is 0.99: a shuffle of four players picks the last of the six splits.
             // As the tray app does: the hub acts on the switches the hand-over leaves.
             Hub = new LobbyHub(Clock, () => 0.99, () => HandOver.Effective(Settings, PluginRunning), () => Lang.En, null, _sgp);
+            Reporter = new MatchReporter(new Tuoz1Client(Bot), Clock, () => Settings.BotReport, Tokens.Load);
             Controller = new WindowController(Window, Hub, () => Settings, Change, () => Lang.En, () => DataLine, Front, Show,
                 () => (Visible, Minimized), rates, () => PluginRunning, () => TextRecognition, Installs.Add,
-                () => SettingsOpened++);
+                () => SettingsOpened++, Reporter, Tokens);
         }
+
+        public BotServer Bot { get; } = new();
+
+        public FakeTokenStore Tokens { get; } = new();
+
+        public MatchReporter Reporter { get; }
 
         public FakeTimeProvider Clock { get; } = new();
 
@@ -154,6 +193,7 @@ public class WindowControllerTests
         public void Dispose()
         {
             Controller.Dispose();
+            Reporter.Dispose();
             Hub.Dispose();
             _sgp.Dispose();
         }
@@ -271,6 +311,102 @@ public class WindowControllerTests
         => new("ko_KR", false, new HashSet<string>(installed ?? []), install ?? OcrInstallState.Idle);
 
     private static int Index(string tag) => OcrLanguages.All.ToList().FindIndex(l => l.Tag == tag);
+
+    private static string BotStatus(Harness h) => ((TextBlock)h.Window.Find("bot-status")).Text;
+
+    private static void SaveToken(Harness h, string text)
+    {
+        ((PasswordBox)h.Window.Find("bot-token")).Password = text;
+        Click(h.Window.Find("bot-save"));
+    }
+
+    [Fact]
+    public void Turning_the_bot_switch_on_shows_the_card() => Sta.Run(() =>
+    {
+        using var h = new Harness();
+        h.Controller.Refresh();
+        Assert.False(h.Window.SectionShown("bot"));
+
+        h.Flip("toggle-BotReport");
+
+        Assert.True(h.Saved[^1].BotReport);
+        Assert.True(h.Window.SectionShown("bot"));
+        Assert.Equal(Strings.T(Lang.En, "bot.noToken"), BotStatus(h));
+    });
+
+    [Fact]
+    public void Saving_a_token_stores_it_trimmed_and_clears_the_box() => Sta.Run(() =>
+    {
+        using var h = new Harness(new Settings(BotReport: true));
+        h.Bot.Gate = new TaskCompletionSource();
+        h.Controller.Refresh();
+
+        SaveToken(h, "  \"abc.def\"\r\n");
+
+        Assert.Equal("abc.def", h.Tokens.Token);
+        Assert.Equal("", ((PasswordBox)h.Window.Find("bot-token")).Password);
+        Assert.Equal(Strings.T(Lang.En, "bot.checking"), BotStatus(h));
+        Assert.Equal(1, h.Bot.Pings);
+
+        h.Bot.Gate.SetResult();
+        WaitFor(() => BotStatus(h) == Strings.T(Lang.En, "bot.bound", 1));
+        Assert.Equal(Strings.T(Lang.En, "bot.tokenSaved"), ((TextBlock)h.Window.Find("bot-token-label")).Text);
+    });
+
+    [Fact]
+    public void A_token_with_inner_spaces_is_refused() => Sta.Run(() =>
+    {
+        using var h = new Harness(new Settings(BotReport: true));
+        h.Controller.Refresh();
+
+        SaveToken(h, "abc def");
+
+        Assert.Null(h.Tokens.Token);
+        Assert.Equal(0, h.Tokens.Saves);
+        Assert.Equal(Strings.T(Lang.En, "bot.refused"), BotStatus(h));
+        Assert.Equal(0, h.Bot.Pings);
+    });
+
+    // A header carries only ASCII: the bot's whole message line or curly quotes would only ever fail to send.
+    [Theory]
+    [InlineData("令牌：abc123")]
+    [InlineData("“abc123”")]
+    public void A_token_with_other_than_ascii_characters_is_refused(string text) => Sta.Run(() =>
+    {
+        using var h = new Harness(new Settings(BotReport: true));
+        h.Controller.Refresh();
+
+        SaveToken(h, text);
+
+        Assert.Equal(0, h.Tokens.Saves);
+        Assert.Equal(Strings.T(Lang.En, "bot.refused"), BotStatus(h));
+        Assert.Equal(0, h.Bot.Pings);
+    });
+
+    [Fact]
+    public void An_empty_token_changes_nothing() => Sta.Run(() =>
+    {
+        using var h = new Harness(new Settings(BotReport: true));
+        h.Controller.Refresh();
+
+        SaveToken(h, "  \"\"  ");
+
+        Assert.Equal(0, h.Tokens.Saves);
+        Assert.Equal(Strings.T(Lang.En, "bot.noToken"), BotStatus(h));
+    });
+
+    [Fact]
+    public void Deleting_the_token_clears_the_store() => Sta.Run(() =>
+    {
+        using var h = new Harness(new Settings(BotReport: true));
+        h.Tokens.Token = "abc";
+        h.Controller.Refresh();
+
+        Click(h.Window.Find("bot-delete"));
+
+        Assert.Null(h.Tokens.Load());
+        Assert.Equal(Strings.T(Lang.En, "bot.noToken"), BotStatus(h));
+    });
 
     [Fact]
     public void Missing_text_recognition_shows_the_card_and_installs_the_pick() => Sta.Run(() =>

@@ -1,3 +1,5 @@
+using System.IO;
+using System.Security.Cryptography;
 using System.Windows;
 using System.Windows.Media;
 using LobbyBuddy.Core.Engine;
@@ -5,6 +7,7 @@ using LobbyBuddy.Core.Lobby;
 using LobbyBuddy.Core.Plugin;
 using LobbyBuddy.Core.Localization;
 using LobbyBuddy.Core.Rates;
+using LobbyBuddy.Core.Report;
 using LobbyBuddy.Core.Ui;
 using LobbyBuddy.Ui;
 using ScreenRect = LobbyBuddy.Core.Screen.Rect;
@@ -26,6 +29,10 @@ internal sealed class WindowController : IDisposable
     private readonly Func<TextRecognition?> _textRecognition;
     private readonly Action<string> _installTextRecognition;
     private readonly Action _openLanguageSettings;
+    private readonly MatchReporter? _reporter;
+    private readonly IBotTokenStore? _tokens;
+    // The last pasted text was refused as a token; cleared by a saved or deleted token.
+    private bool _tokenRefused;
     private readonly Action<Settings> _changeSettings;
     private readonly Func<Lang> _lang;
     private readonly Func<string?> _dataLine;
@@ -45,9 +52,9 @@ internal sealed class WindowController : IDisposable
     public WindowController(MainWindow window, LobbyHub hub, Func<Settings> settings, Action<Settings> changeSettings,
         Func<Lang> lang, Func<string?> dataLine, ChampionRatesFeed? rates = null, Func<bool>? pluginRunning = null,
         Func<TextRecognition?>? textRecognition = null, Action<string>? installTextRecognition = null,
-        Action? openLanguageSettings = null)
+        Action? openLanguageSettings = null, MatchReporter? reporter = null, IBotTokenStore? tokens = null)
         : this(window, hub, settings, changeSettings, lang, dataLine, null, null, null, rates, pluginRunning,
-            textRecognition, installTextRecognition, openLanguageSettings)
+            textRecognition, installTextRecognition, openLanguageSettings, reporter, tokens)
     {
     }
 
@@ -62,6 +69,8 @@ internal sealed class WindowController : IDisposable
     /// <param name="textRecognition">The client's text recognition, for the install card; null: no card.</param>
     /// <param name="installTextRecognition">Installs a recognizer by tag (the window's install button).</param>
     /// <param name="openLanguageSettings">Opens Windows' language settings (the card's settings button).</param>
+    /// <param name="reporter">The Tuoz1 Bot report; with <paramref name="tokens"/> it brings the bot card.</param>
+    /// <param name="tokens">Where the bot token is kept; read on each redraw while the bot switch is on.</param>
     /// <remarks>
     /// Tests pass recorders for <paramref name="front"/> and <paramref name="show"/> and a stand-in for
     /// <paramref name="windowState"/>, so no window is ever shown or activated.
@@ -70,8 +79,10 @@ internal sealed class WindowController : IDisposable
         Func<Lang> lang, Func<string?> dataLine, Action<FrontAction>? front, Action<bool>? show,
         Func<(bool Visible, bool Minimized)>? windowState, ChampionRatesFeed? rates = null, Func<bool>? pluginRunning = null,
         Func<TextRecognition?>? textRecognition = null, Action<string>? installTextRecognition = null,
-        Action? openLanguageSettings = null)
+        Action? openLanguageSettings = null, MatchReporter? reporter = null, IBotTokenStore? tokens = null)
     {
+        _reporter = reporter;
+        _tokens = tokens;
         _textRecognition = textRecognition ?? (() => null);
         _installTextRecognition = installTextRecognition ?? (_ => { });
         _openLanguageSettings = openLanguageSettings ?? (() => { });
@@ -100,10 +111,13 @@ internal sealed class WindowController : IDisposable
         window.LanguageChosen += ChooseLanguage;
         window.OcrInstallClicked += InstallTextRecognition;
         window.OcrSettingsClicked += OpenLanguageSettings;
+        window.BotTokenSaved += SaveToken;
+        window.BotTokenDeleted += DeleteToken;
         window.LocationChanged += OnLocationChanged;
         window.IsVisibleChanged += OnVisibleChanged;
         hub.Changed += Refresh;
         if (rates is not null) rates.Changed += OnRatesChanged;
+        if (reporter is not null) reporter.Changed += Refresh;
         _lockTimer.Tick += OnLockTick;
     }
 
@@ -117,7 +131,11 @@ internal sealed class WindowController : IDisposable
         var settings = _settings();
         var running = _pluginRunning();
         var hub = _hub.Snapshot;
-        var view = WindowViewBuilder.Build(hub, _dataLine(), settings, _lang(), _rates?.Current, running, _textRecognition());
+        var bot = settings.BotReport && _reporter is not null && _tokens is not null
+            ? new BotInput(_tokens.Load() is not null, _reporter.State, _tokenRefused)
+            : null;
+        var view = WindowViewBuilder.Build(hub, _dataLine(), settings, _lang(), _rates?.Current, running, _textRecognition(),
+            bot);
         _window.Apply(view);
         // Only due once a day; the feed ignores the rest.
         if (_rates is not null && hub.Phase == "ChampSelect" && hub.Mayhem) _ = _rates.RefreshAsync(CancellationToken.None);
@@ -134,6 +152,43 @@ internal sealed class WindowController : IDisposable
     }
 
     private void InstallTextRecognition(string tag) => _installTextRecognition(tag);
+
+    private void SaveToken(string text)
+    {
+        if (_reporter is null || _tokens is null) return;
+        var (token, valid) = BotProtocol.CleanToken(text);
+        if (token.Length == 0) return;
+        if (!valid)
+        {
+            _tokenRefused = true;
+            Refresh();
+            return;
+        }
+        StoreToken(token);
+    }
+
+    private void DeleteToken()
+    {
+        if (_reporter is null || _tokens is null) return;
+        StoreToken(null);
+    }
+
+    // Keeps (or deletes) the token, then lets the reporter check it and send a report that waited for it.
+    private void StoreToken(string? token)
+    {
+        try
+        {
+            _tokens!.Save(token);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or CryptographicException)
+        {
+            Log.Warn($"bot token not {(token is null ? "deleted" : "saved")} ({e.GetType().Name})");
+            return;
+        }
+        _tokenRefused = false;
+        _reporter!.TokenChanged();
+        Refresh();
+    }
 
     private void OpenLanguageSettings() => _openLanguageSettings();
 
@@ -198,6 +253,9 @@ internal sealed class WindowController : IDisposable
         _disposed = true;
         _hub.Changed -= Refresh;
         if (_rates is not null) _rates.Changed -= OnRatesChanged;
+        if (_reporter is not null) _reporter.Changed -= Refresh;
+        _window.BotTokenSaved -= SaveToken;
+        _window.BotTokenDeleted -= DeleteToken;
         _window.ShuffleClicked -= Shuffle;
         _window.ConfirmClicked -= Confirm;
         _window.CancelClicked -= Cancel;
@@ -297,6 +355,7 @@ internal sealed class WindowController : IDisposable
             ToggleKey.Labels => s with { ShowLabels = on },
             ToggleKey.Synergy => s with { ShowSynergy = on },
             ToggleKey.HandOver => s with { PluginHandOver = on },
+            ToggleKey.BotReport => s with { BotReport = on },
             _ => s,
         });
     }

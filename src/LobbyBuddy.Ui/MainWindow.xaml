@@ -198,6 +198,23 @@
                 </Border>
               </StackPanel>
             </Border>
+
+            <!-- While the Tuoz1 Bot switch is on: the token (masked, never shown back) and how the reports go. -->
+            <Border x:Name="BotCard" Style="{StaticResource Card}" AutomationProperties.AutomationId="bot">
+              <StackPanel>
+                <TextBlock x:Name="BotTitle" Style="{StaticResource CardTitle}"/>
+                <TextBlock x:Name="BotTokenLabel" Style="{StaticResource Note}" Margin="0,6,0,0"/>
+                <DockPanel Margin="0,8,0,0">
+                  <Button x:Name="BotDeleteButton" DockPanel.Dock="Right" Style="{StaticResource BtnSmall}" Margin="8,0,0,0"
+                          AutomationProperties.AutomationId="bot-delete"/>
+                  <Button x:Name="BotSaveButton" DockPanel.Dock="Right" Style="{StaticResource BtnPrimarySmall}" Margin="8,0,0,0"
+                          AutomationProperties.AutomationId="bot-save"/>
+                  <PasswordBox x:Name="BotTokenBox" Style="{StaticResource Secret}" AutomationProperties.AutomationId="bot-token"/>
+                </DockPanel>
+                <TextBlock x:Name="BotStatus" Style="{StaticResource Note}" Margin="0,8,0,0"
+                           AutomationProperties.AutomationId="bot-status"/>
+              </StackPanel>
+            </Border>
           </StackPanel>
         </ScrollViewer>
       </DockPanel>
