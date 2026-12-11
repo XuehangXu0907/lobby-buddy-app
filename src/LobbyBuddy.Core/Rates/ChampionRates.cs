@@ -8,7 +8,7 @@ namespace LobbyBuddy.Core.Rates;
 public sealed record ChampionRate(double Win, double Pick);
 
 /// <summary>
-/// The champion win-rate table the Lobby Buddy plugin publishes each day from Hexdata: its patch, its date as written,
+/// The champion win-rate table the mirror computes each day from resg.top (the one the plugin shows): its patch, its date as written,
 /// its credit line, and the rates by Riot champion id.
 /// </summary>
 public sealed record ChampionRates(string Patch, string Date, string Credit, IReadOnlyDictionary<int, ChampionRate> Champions)

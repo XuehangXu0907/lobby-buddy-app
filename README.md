@@ -59,7 +59,7 @@ Statistics come from [resg.top](https://resg.top) through a daily mirror on GitH
 
 **Tiers are shown instead of win rates** because Riot's developer policy does not allow showing augment win rates. No augment percentage is shown anywhere in the app.
 
-The champion win rates on the window's bench in ARAM Mayhem come from [Hexdata](https://hexdata.com.cn) through the table the Lobby Buddy Pengu plugin publishes each day, the same numbers the plugin shows; the GitHub mirror carries a copy. The app reads it at most once a day, only in ARAM Mayhem champion select, and keeps the last good copy.
+The champion win rates on the window's bench in ARAM Mayhem come from [resg.top](https://resg.top/): the GitHub mirror computes them each day from its copy of resg.top's statistics (`winrates.json`), the same numbers the Lobby Buddy Pengu plugin shows. The app reads it at most once a day, only in ARAM Mayhem champion select, and keeps the last good copy.
 
 Right after a new patch, a champion may have few games in the newest data. Until it has enough, the app falls back to the previous patch's data. The tray shows which version is used.
 
@@ -79,7 +79,7 @@ The app contacts exactly three things:
 2. **The League client on this PC**, through its local interface (127.0.0.1, never over the network), for the lobby tools.
 3. **Riot's match-history service**, which the app asks for the lobby members' recent games, as the client itself does, using the client's own sign-in token (and the same User-Agent). The token is never saved or logged. The games give each player a rating that only balances the shuffle; ratings are never shown.
 
-It never contacts resg.top, hexdata.com.cn or anything else. Logs never contain chat text, player names or sign-in tokens. Saving diagnostics is off by default; when you turn it on, card screenshots (name strips only) and what was read are saved in a local folder, and nothing is uploaded.
+It never contacts resg.top or anything else. Logs never contain chat text, player names or sign-in tokens. Saving diagnostics is off by default; when you turn it on, card screenshots (name strips only) and what was read are saved in a local folder, and nothing is uploaded.
 
 ## Settings and logs
 

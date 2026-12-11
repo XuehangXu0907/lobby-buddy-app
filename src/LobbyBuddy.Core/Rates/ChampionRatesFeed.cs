@@ -9,13 +9,13 @@ namespace LobbyBuddy.Core.Rates;
 /// Keeps the champion win-rate table: the last good file from the cache at once, and a fresh one from GitHub at most once
 /// per local day (counted from the last successful fetch, across restarts). A failed fetch is tried again after
 /// <see cref="RetryAfter"/>; it never replaces good rates. Only the lobby-buddy-data release on GitHub is contacted, never
-/// Hexdata. Nothing public throws.
+/// resg.top. Nothing public throws.
 /// </summary>
 public sealed class ChampionRatesFeed : IDisposable
 {
     /// <summary>
-    /// The plugin's daily file (Hexdata), which the data repository's daily job copies unchanged into the mirror's release
-    /// (at the user's choice, 2026-12-11), so the app reads it like every mirror file.
+    /// The table the data repository's daily job computes from its resg.top mirror into the mirror's release (resg.top
+    /// since 2026-12-11, Hexdata before), so the app reads it like every mirror file. The credit line comes from the file.
     /// </summary>
     public static readonly Uri Source = new(MirrorSource.BaseUrl, "winrates.json");
 

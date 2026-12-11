@@ -55,6 +55,21 @@ public sealed class ChampionRatesTests : IDisposable
     }
 
     [Fact]
+    public void Parse_reads_the_table_the_mirror_computes_from_resg()
+    {
+        // The layout of lobby-buddy-data's winrates.py since 2026-12-11: one line per field and per champion,
+        // no buildId, plus collectedAt and games. Synthetic numbers.
+        var rows = string.Join(",\n", Enumerable.Range(1, 150).Select(id => $"    \"{id}\": {{\"win\":50.0,\"pick\":6.7}}"));
+        var text = "{\n  \"source\": \"resg.top\",\n  \"credit\": \"数据来源：resg.top\",\n  \"url\": \"https://resg.top/\",\n" +
+                   "  \"patch\": \"16.24\",\n  \"date\": \"2026-12-11\",\n  \"collectedAt\": \"2026-12-11T10:31:50.080Z\",\n" +
+                   "  \"games\": 150000,\n  \"note\": \"synthetic\",\n  \"champions\": {\n" + rows + "\n  }\n}\n";
+        var rates = ChampionRates.Parse(text)!;
+        Assert.Equal(150, rates.Champions.Count);
+        Assert.Equal(new ChampionRate(50.0, 6.7), rates.Champions[150]);
+        Assert.Equal(("16.24", "2026-12-11", "数据来源：resg.top"), (rates.Patch, rates.Date, rates.Credit));
+    }
+
+    [Fact]
     public void Parse_rejects_a_file_with_fewer_than_100_usable_champions()
     {
         Assert.NotNull(ChampionRates.Parse(File(count: 100)));
