@@ -9,9 +9,11 @@ using LobbyBuddy.Core.Localization;
 using LobbyBuddy.Core.Mirror;
 using LobbyBuddy.Core.Plugin;
 using LobbyBuddy.Core.Rates;
+using LobbyBuddy.Core.Ui;
 using LobbyBuddy.Ui;
 using LobbyBuddy.Windows.Diagnostics;
 using LobbyBuddy.Windows.League;
+using LobbyBuddy.Windows.Ocr;
 using LobbyBuddy.Windows.Overlay;
 
 namespace LobbyBuddy.App;
@@ -43,6 +45,9 @@ internal sealed class TrayApp : ApplicationContext
     private readonly Font _openFont;
     private volatile Settings _settings;
     private LoopStatus _status;
+    private OcrInstallState _ocrInstall = OcrInstallState.Idle;
+    private IReadOnlySet<string> _ocrInstalled = new HashSet<string>();
+    private (string Locale, bool Available)? _ocrCheckedFor; // the status _ocrInstalled was read for; null: read again
     private bool _stopped;
 
     private readonly ToolStripMenuItem _open = new();
@@ -93,7 +98,7 @@ internal sealed class TrayApp : ApplicationContext
         // Champion win rates for the bench in ARAM Mayhem: the plugin's daily file, cached in the data folder.
         _rates = new ChampionRatesFeed(Path.Combine(dataFolder, "rates"), TimeProvider.System, log: Log.Info);
         _windowController = new WindowController(_window, _hub, () => _settings, ChangeSettings, CurrentLang, DataLine, _rates,
-            () => _plugin.Running);
+            () => _plugin.Running, CurrentTextRecognition, InstallTextRecognition, OpenLanguageSettings);
         _link = new ClientLink(LcuConnector.ConnectAsync, TimeProvider.System, _ui, Log.Info);
         _link.EventReceived += _hub.OnEvent;
         _link.StateChanged += _hub.OnLinkState;
@@ -138,6 +143,7 @@ internal sealed class TrayApp : ApplicationContext
         // The default item: bold, as Windows draws a tray menu's double-click action.
         _open.Font = _openFont;
         _open.Click += (_, _) => _windowController.ShowFromTray();
+        _ocrLine.Click += (_, _) => _windowController.ShowFromTray(); // enabled only while an install can help
         _showLabels.Click += (_, _) => ChangeSettings(_settings with { ShowLabels = !_settings.ShowLabels });
         _showSynergy.Click += (_, _) => ChangeSettings(_settings with { ShowSynergy = !_settings.ShowSynergy });
         _diagnostics.Click += (_, _) => ChangeSettings(_settings with { Diagnostics = !_settings.Diagnostics });
@@ -191,6 +197,7 @@ internal sealed class TrayApp : ApplicationContext
         SetLine(_championLine, TrayLines.Statistics(lang, s.InGame && s.ChampionLookupDone, s.Champion, s.ChampionVersion, s.ChampionLookupFailed));
         SetLine(_ocrLine, s.OcrTag is not { } tag ? null
             : s.OcrAvailable ? T("tray.ocrOk", LanguageName(tag)) : T("tray.ocrMissing", LanguageName(tag)));
+        _ocrLine.Enabled = s is { OcrTag: not null, OcrAvailable: false, ClientLocale: { } locale } && OcrLanguages.ForClient(locale) is not null;
         SetLine(_fullscreenLine, s.Fullscreen ? T("tray.fullscreen") : null);
 
         var settings = _settings;
@@ -224,6 +231,63 @@ internal sealed class TrayApp : ApplicationContext
     {
         try { return CultureInfo.GetCultureInfo(tag).DisplayName; }
         catch (CultureNotFoundException) { return tag; }
+    }
+
+    /// <summary>
+    /// The install card's input: the client's language, whether Windows reads it, the installed recognizers (read again
+    /// when the language or its state changes and after an install) and the latest install. Null before the client's
+    /// language is known.
+    /// </summary>
+    private TextRecognition? CurrentTextRecognition()
+    {
+        if (_status.ClientLocale is not { } locale) return null;
+        if (_status.OcrAvailable) return new TextRecognition(locale, true, new HashSet<string>(), _ocrInstall);
+        if (_ocrCheckedFor != (locale, false))
+        {
+            _ocrInstalled = TextRecognitionInstall.Installed();
+            _ocrCheckedFor = (locale, false);
+        }
+        return new TextRecognition(locale, false, _ocrInstalled, _ocrInstall);
+    }
+
+    /// <summary>
+    /// The card's install button: Windows asks for administrator rights, then the recognizer installs in the background.
+    /// One install at a time; after a success the game loop checks text recognition again.
+    /// </summary>
+    private async void InstallTextRecognition(string tag)
+    {
+        if (_ocrInstall.Phase == OcrInstallPhase.Installing) return;
+        _ocrInstall = new OcrInstallState(OcrInstallPhase.Installing, tag);
+        _windowController.Refresh();
+        OcrInstallState result;
+        try
+        {
+            result = await TextRecognitionInstall.InstallAsync(tag);
+        }
+        catch (Exception e)
+        {
+            // The type only: a start failure's message can name the program's path, which the log never holds.
+            Log.Warn($"text recognition install {tag} could not start: {e.GetType().Name}");
+            result = new OcrInstallState(OcrInstallPhase.Failed, tag, e.HResult);
+        }
+        if (_stopped) return;
+        Log.Info($"text recognition install {tag}: " + result.Phase switch
+        {
+            OcrInstallPhase.Installed when result.Code != 0 => "installed, Windows restart required",
+            OcrInstallPhase.Installed => "installed",
+            OcrInstallPhase.Cancelled => "cancelled",
+            _ => $"failed 0x{(uint)result.Code:X8}",
+        });
+        _ocrInstall = result;
+        _ocrCheckedFor = null;
+        if (result.Phase == OcrInstallPhase.Installed) _loop.RecheckTextRecognition();
+        _windowController.Refresh();
+    }
+
+    private static void OpenLanguageSettings()
+    {
+        try { Process.Start(new ProcessStartInfo("ms-settings:regionlanguage") { UseShellExecute = true })?.Dispose(); }
+        catch (Exception e) { Log.Error("opening Windows language settings failed", e); }
     }
 
     /// <summary>The window's statistics line: the tray's own data line.</summary>

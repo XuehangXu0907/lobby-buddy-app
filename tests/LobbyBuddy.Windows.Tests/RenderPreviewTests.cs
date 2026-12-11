@@ -33,9 +33,9 @@ public class RenderPreviewTests
             """)!);
         var advice = new CardAdvice?[]
         {
-            new(0, 1058, Badge.S, 82941, new SynergyLine(LineKind.StrongSynergy, 3078), true),
-            new(1, 1329, Badge.C, 13222, null, false),
-            new(2, 1225, Badge.C, 21637, new SynergyLine(LineKind.Conflict, 3078), false),
+            new(0, 1058, Badge.SSS, 82941, new SynergyLine(LineKind.StrongSynergy, 3078), true),
+            new(1, 1329, Badge.D, 13222, null, false),
+            new(2, 1225, Badge.D, 21637, new SynergyLine(LineKind.Conflict, 3078), false),
         };
         var labels = LabelBuilder.Build(Lang.ZhHans, advice, catalog, true);
 

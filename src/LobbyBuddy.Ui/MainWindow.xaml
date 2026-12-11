@@ -70,6 +70,20 @@
               </StackPanel>
             </Border>
 
+            <!-- While Windows cannot read the client's language: install a text recognizer, the client's language first. -->
+            <Border x:Name="OcrCard" Style="{StaticResource Card}">
+              <StackPanel>
+                <TextBlock x:Name="OcrTitle" Style="{StaticResource CardTitle}"/>
+                <TextBlock x:Name="OcrBody" Style="{StaticResource Note}" Margin="0,6,0,0"/>
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                  <ComboBox x:Name="OcrLanguageBox" Style="{StaticResource Select}" MinWidth="160"/>
+                  <Button x:Name="OcrInstallButton" Style="{StaticResource BtnPrimarySmall}" MinWidth="76" Margin="8,0,0,0"/>
+                </StackPanel>
+                <Button x:Name="OcrSettingsButton" Style="{StaticResource BtnSmall}" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+                <TextBlock x:Name="OcrNote" Style="{StaticResource Note}" Margin="0,8,0,0"/>
+              </StackPanel>
+            </Border>
+
             <Border x:Name="LobbyCard" Style="{StaticResource Card}">
               <StackPanel>
                 <DockPanel>

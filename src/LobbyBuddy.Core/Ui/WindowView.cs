@@ -49,15 +49,43 @@ public sealed record OfferView(string Title, string Body, string Accept, string 
 public sealed record HandedOverView(string Line, string Hint);
 
 /// <summary>
+/// Where an install of a text recognizer stands; <see cref="OcrInstallState.Code"/> is the failure's code, or 3010 for an
+/// install that Windows finishes at its next restart.
+/// </summary>
+public enum OcrInstallPhase { None, Installing, Installed, Cancelled, Failed }
+
+public sealed record OcrInstallState(OcrInstallPhase Phase, string? Tag = null, int Code = 0)
+{
+    public static OcrInstallState Idle { get; } = new(OcrInstallPhase.None);
+}
+
+/// <summary>
+/// The client's locale, whether Windows reads its language, the installed recognizer tags and the latest install.
+/// </summary>
+public sealed record TextRecognition(string ClientLocale, bool Available, IReadOnlySet<string> Installed, OcrInstallState Install);
+
+/// <summary>One language in the install list, named in its own script.</summary>
+public sealed record OcrChoice(string Tag, string Text, bool Installed);
+
+/// <summary>
+/// The card shown while Windows cannot read the client's language: <paramref name="Selected"/> is the client's language,
+/// the install button reads <paramref name="InstalledText"/> (and is off) for an installed choice and is off while
+/// <paramref name="Busy"/>; <paramref name="Note"/> says how the latest install went.
+/// </summary>
+public sealed record OcrView(string Title, string Body, IReadOnlyList<OcrChoice> Choices, int Selected, string Install,
+    string InstalledText, bool Busy, string? Note, string Settings);
+
+/// <summary>
 /// Everything the window shows, as plain text and flags; <paramref name="Lang"/> is the language of the texts.
 /// <paramref name="Minimize"/> and <paramref name="Close"/> name the title bar's icon buttons. <paramref name="IdleText"/>
 /// is set exactly when none of <paramref name="Lobby"/>, <paramref name="Ready"/>, <paramref name="Bench"/> and
 /// <paramref name="HandedOver"/> is. <paramref name="Switches"/> holds every switch, in the order the window shows them.
 /// <paramref name="Offer"/> is set while the Pengu plugin runs and the user has not decided about handing over.
+/// <paramref name="Ocr"/> is set while Windows cannot read the client's language.
 /// </summary>
 public sealed record WindowView(string Title, string AppName, string Minimize, string Close,
     string Status, bool Connected,
     string? DataLine, LobbyView? Lobby, ReadyView? Ready, BenchView? Bench, string? IdleText,
     string SwitchesTitle, IReadOnlyList<Toggle> Switches,
     string LanguageLabel, IReadOnlyList<LanguageChoice> Languages, int LanguageIndex, Lang Lang,
-    OfferView? Offer = null, HandedOverView? HandedOver = null);
+    OfferView? Offer = null, HandedOverView? HandedOver = null, OcrView? Ocr = null);

@@ -45,11 +45,8 @@ public static class LabelBuilder
 
     private static string BadgeText(Lang lang, Badge badge) => badge switch
     {
-        Badge.S => "S",
-        Badge.A => "A",
-        Badge.B => "B",
-        Badge.C => "C",
         Badge.FewGames => Strings.T(lang, "label.fewGames"),
-        _ => Strings.T(lang, "label.new"),
+        Badge.New => Strings.T(lang, "label.new"),
+        _ => badge.ToString(), // the ten tiers show their name, SSS to ZZZ
     };
 }

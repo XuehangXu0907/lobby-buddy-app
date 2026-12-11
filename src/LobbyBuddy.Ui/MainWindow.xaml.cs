@@ -49,6 +49,8 @@ public sealed partial class MainWindow : Window
     private readonly Dictionary<int, BenchTile> _tiles = [];
     private readonly Dictionary<int, ImageBrush> _icons = [];
     private IReadOnlyList<LanguageChoice> _languages = [];
+    private OcrView? _ocr;
+    private string? _ocrPick; // the person's pick by tag, kept across redraws; null: the client's language
     private Lang? _lang;
     private string? _appName;
     private bool _quiet;
@@ -57,6 +59,11 @@ public sealed partial class MainWindow : Window
 
     /// <summary>The offer's two buttons: hand the duplicate tools over to the Pengu plugin, or not.</summary>
     public event Action? HandOverClicked, HandOverDeclined;
+
+    /// <summary>The install button, with the picked language's tag; never while installing or for an installed one.</summary>
+    public event Action<string>? OcrInstallClicked;
+
+    public event Action? OcrSettingsClicked;
     public event Action<int>? BenchClicked;
     public event Action<ToggleKey, bool>? ToggleChanged;
     public event Action<string?>? LanguageChosen;
@@ -102,6 +109,23 @@ public sealed partial class MainWindow : Window
         _named["handed-over"] = HandedOverCard;
         _named["handover-accept"] = HandOverAcceptButton;
         _named["handover-decline"] = HandOverDeclineButton;
+        OcrInstallButton.Click += (_, _) =>
+        {
+            if (_ocr is { Busy: false } && OcrPick() is { Installed: false } pick) OcrInstallClicked?.Invoke(pick.Tag);
+        };
+        OcrSettingsButton.Click += (_, _) => OcrSettingsClicked?.Invoke();
+        OcrLanguageBox.SelectionChanged += (_, _) =>
+        {
+            var index = OcrLanguageBox.SelectedIndex;
+            if (_quiet || _ocr is null || index < 0 || index >= _ocr.Choices.Count) return;
+            _ocrPick = _ocr.Choices[index].Tag;
+            ApplyOcrButton();
+        };
+        _named["ocr"] = OcrCard;
+        _named["ocr-language"] = OcrLanguageBox;
+        _named["ocr-install"] = OcrInstallButton;
+        _named["ocr-settings"] = OcrSettingsButton;
+        _named["ocr-note"] = OcrNote;
         _named["language"] = LanguageBox;
         _named["minimize"] = MinimizeButton;
         _named["close"] = CloseButton;
@@ -120,6 +144,7 @@ public sealed partial class MainWindow : Window
         SetShown("idle", IdleCard, false);
         SetShown("offer", OfferCard, false);
         SetShown("handed-over", HandedOverCard, false);
+        SetShown("ocr", OcrCard, false);
     }
 
     /// <summary>Shows <paramref name="view"/>. Setting switches and the language here raises no events.</summary>
@@ -140,6 +165,7 @@ public sealed partial class MainWindow : Window
             ApplyBench(view.Bench);
             ApplyOffer(view.Offer);
             ApplyHandedOver(view.HandedOver);
+            ApplyOcr(view.Ocr);
             SetShown("idle", IdleCard, view.IdleText is not null);
             IdleText.Text = view.IdleText ?? "";
             SwitchesTitle.Text = view.SwitchesTitle;
@@ -237,7 +263,8 @@ public sealed partial class MainWindow : Window
 
     /// <summary>
     /// An element by role: "shuffle", "confirm", "cancel", "switch", "decline", "bench-&lt;id&gt;", "bench-own",
-    /// "bench-credit", "toggle-&lt;key&gt;", "language", "minimize", "close".
+    /// "bench-credit", "toggle-&lt;key&gt;", "language", "ocr", "ocr-language", "ocr-install", "ocr-settings", "ocr-note",
+    /// "minimize", "close".
     /// </summary>
     internal FrameworkElement Find(string name) =>
         _named.TryGetValue(name, out var element) ? element : throw new KeyNotFoundException(name);
@@ -350,6 +377,50 @@ public sealed partial class MainWindow : Window
         OfferBody.Text = offer.Body;
         HandOverAcceptButton.Content = offer.Accept;
         HandOverDeclineButton.Content = offer.Decline;
+    }
+
+    private void ApplyOcr(OcrView? ocr)
+    {
+        var previous = _ocr;
+        _ocr = ocr;
+        SetShown("ocr", OcrCard, ocr is not null);
+        if (ocr is null)
+        {
+            _ocrPick = null;
+            return;
+        }
+        OcrTitle.Text = ocr.Title;
+        OcrBody.Text = ocr.Body;
+        OcrSettingsButton.Content = ocr.Settings;
+        OcrNote.Text = ocr.Note ?? "";
+        OcrNote.Visibility = ocr.Note is null ? Visibility.Collapsed : Visibility.Visible;
+        // An installed language carries a check mark in the list.
+        static string Item(OcrChoice c) => c.Installed ? c.Text + " ✓" : c.Text;
+        if (previous is null || !previous.Choices.Select(Item).SequenceEqual(ocr.Choices.Select(Item)))
+        {
+            OcrLanguageBox.Items.Clear();
+            foreach (var choice in ocr.Choices) OcrLanguageBox.Items.Add(Item(choice));
+        }
+        var picked = ocr.Choices.ToList().FindIndex(c => c.Tag == _ocrPick);
+        var index = picked >= 0 ? picked : ocr.Selected;
+        if (OcrLanguageBox.SelectedIndex != index) OcrLanguageBox.SelectedIndex = index;
+        ApplyOcrButton();
+    }
+
+    private OcrChoice? OcrPick()
+    {
+        if (_ocr is null) return null;
+        var index = OcrLanguageBox.SelectedIndex;
+        return index >= 0 && index < _ocr.Choices.Count ? _ocr.Choices[index] : null;
+    }
+
+    // "Install" for a missing pick; "Installed" and off for an installed one; off while an install runs.
+    private void ApplyOcrButton()
+    {
+        if (_ocr is null) return;
+        var pick = OcrPick();
+        OcrInstallButton.Content = pick?.Installed == true ? _ocr.InstalledText : _ocr.Install;
+        OcrInstallButton.IsEnabled = pick is { Installed: false } && !_ocr.Busy;
     }
 
     private void ApplyHandedOver(HandedOverView? handedOver)

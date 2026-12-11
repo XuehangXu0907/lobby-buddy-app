@@ -64,11 +64,13 @@ public static class LabelRenderer
         }
     }
 
-    /// <summary>The tab: the reference rectangle, widened (centred) for a word badge.</summary>
-    private static RectangleF TabRect(Graphics g, RectangleF reference, LabelTexts label, string family, float s)
+    /// <summary>The tab: the reference rectangle, widened (centred) when the badge text does not fit, a word or SSS.</summary>
+    internal static RectangleF TabRect(Graphics g, RectangleF reference, LabelTexts label, string family, float s)
     {
-        if (label.Badge is not (Badge.FewGames or Badge.New)) return reference;
-        var width = Math.Max(LabelStyle.TabMinWidth * s, TextWidth(g, label.BadgeText, family, LabelStyle.WordSize * s, true) + LabelStyle.WordPad * s);
+        var word = label.Badge is Badge.FewGames or Badge.New;
+        var needed = TextWidth(g, label.BadgeText, family, (word ? LabelStyle.WordSize : LabelStyle.LetterSize) * s, true) + LabelStyle.WordPad * s;
+        if (!word && needed <= reference.Width) return reference;
+        var width = Math.Max(word ? LabelStyle.TabMinWidth * s : reference.Width, needed);
         var centre = reference.X + reference.Width / 2;
         return new RectangleF(centre - width / 2, reference.Y, width, reference.Height);
     }
@@ -93,7 +95,7 @@ public static class LabelRenderer
     internal static float LineFontSize(Graphics g, string text, string family, float scale, float maxTextWidth)
         => FitSize(g, text, family, LabelStyle.LineSize * scale, maxTextWidth, bold: true, LabelStyle.LineMinSize * scale);
 
-    private static float TextWidth(Graphics g, string text, string family, float size, bool bold)
+    internal static float TextWidth(Graphics g, string text, string family, float size, bool bold)
     {
         using var font = new Font(family, size, bold ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Pixel);
         return g.MeasureString(text, font, int.MaxValue, StringFormat.GenericTypographic).Width;

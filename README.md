@@ -8,17 +8,17 @@ A small Windows tray app for **League of Legends ARAM Mayhem**. When the augment
 
 ![Tier labels above three augment cards: S with "Best" and a strong synergy line, C, and C with a clash line](docs/images/cards-en.jpg)
 
-- A label above every card: a tier letter (**S**, **A**, **B** or **C**) and how many games the tier is based on.
+- A label above every card: a tier and how many games it is based on. The ten tiers, **SSS**, **SS**, **S**, **A**, **B**, **C**, **D**, **Z**, **ZZ** and **ZZZ**, rank the card among all augments of your champion: the top 3% are SSS, then 5% SS, 7% S, 15% A, 20% B, 20% C, 15% D, 7% Z, 5% ZZ and the last 3% ZZZ. Synergy with the augments you hold can move a card up or down.
 - The best card is marked with a gold border and a "Best" tag.
 - A second line names the augment you already hold that the card works well with (strong synergy, synergy) or badly with (conflict). With nothing held, it names the card's best partner.
-- A card with too few games shows "few games" instead of a tier and is never marked "Best". An augment that is new in the latest patch shows "new".
+- A card with too few games shows "few games" instead of a tier and is never marked "Best". An augment that is new in the latest patch shows "new". If your champion has fewer than 20 augments with enough games, every card shows "few games".
 - Labels sit above the cards and never cover card names, descriptions, the reroll buttons or the scoreboard's rows. They are only up while the cards are, and they stay steady while TAB is held or a tooltip covers the names.
 
 ## Requirements
 
 - Windows 10 (version 2004 or later) or Windows 11, 64-bit. No administrator rights needed.
 - The game must run in **Borderless** or **Windowed** mode. An overlay cannot draw over exclusive fullscreen: switch it in the game's Video settings (the tray tells you when it is needed).
-- The Windows text-recognition (OCR) language that matches your game client's language. For example, an English client needs English, a Chinese client needs Chinese: simplified Chinese for the Chinese mainland, Malaysian and Singaporean clients, traditional Chinese for the Taiwan and Hong Kong clients. If it is missing, the tray says which one; add it under Settings > Time & language > Language & region (this may need an administrator).
+- The Windows text-recognition (OCR) language that matches your game client's language. For example, an English client needs English, a Chinese client needs Chinese: simplified Chinese for the Chinese mainland, Malaysian and Singaporean clients, traditional Chinese for the Taiwan and Hong Kong clients. If it is missing, the window shows a Text recognition card: pick the language (your client's is selected) and press Install, then accept Windows' administrator prompt. You can also add it yourself under Settings > Time & language > Language & region.
 
 ## Use
 

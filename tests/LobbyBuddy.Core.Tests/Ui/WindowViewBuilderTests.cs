@@ -405,7 +405,7 @@ public class WindowViewBuilderTests
             new Toggle(ToggleKey.AutoSwitch, "自动换边", true, "房间里有人发了分队，就换到自己那边"),
             new Toggle(ToggleKey.SwitchPrompt, "进错队时提醒我", false, "被分到另一边时弹出 Windows 通知"),
             new Toggle(ToggleKey.BringToFront, "窗口自动到最前面", true, "找到对局和大乱斗选英雄时，不抢键盘焦点"),
-            new Toggle(ToggleKey.Labels, "显示标签", false, "在游戏里的海克斯卡片上方显示 S/A/B/C"),
+            new Toggle(ToggleKey.Labels, "显示标签", false, "在游戏里的海克斯卡片上方显示等级（SSS 到 ZZZ）"),
             new Toggle(ToggleKey.Synergy, "显示联动", true, "在标签旁写出和哪个海克斯联动或冲突"),
         ], v.Switches);
 

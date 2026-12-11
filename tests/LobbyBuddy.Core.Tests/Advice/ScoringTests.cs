@@ -6,10 +6,6 @@ namespace LobbyBuddy.Core.Tests.Advice;
 
 public class ScoringTests
 {
-    [Theory] [InlineData(3.0, Tier.S)] [InlineData(2.99, Tier.A)] [InlineData(1.0, Tier.A)] [InlineData(0.99, Tier.B)]
-    [InlineData(-1.99, Tier.B)] [InlineData(-2.0, Tier.C)]
-    public void TierOf_uses_spec_cutoffs(double score, Tier tier) => Assert.Equal(tier, Scoring.TierOf(score));
-
     [Fact] public void ShrunkDelta_pulls_small_samples_to_zero()
         => Assert.Equal(5.0 * 200 / 400, Scoring.ShrunkDelta(new AugmentRow(1, 200, 55, 5)), 9);
 

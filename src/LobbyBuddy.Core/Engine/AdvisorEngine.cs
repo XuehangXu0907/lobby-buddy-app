@@ -25,6 +25,7 @@ public sealed class AdvisorEngine(AugmentCatalog clientCatalog, ITextReader? ocr
     private readonly FramePipeline _pipeline = new(clientCatalog, ocr);
     private GameSession? _session;
     private ChampionData? _data;
+    private TierLines? _lines; // computed once per statistics, beside _data
     private ScreenMap? _map;
 
     public void StartGame(GameSession session, ChampionData? data)
@@ -33,6 +34,7 @@ public sealed class AdvisorEngine(AugmentCatalog clientCatalog, ITextReader? ocr
         {
             _session = session;
             _data = data;
+            _lines = data is null ? null : TierLines.From(data.Stats);
             _pipeline.Reset();
         }
     }
@@ -40,7 +42,11 @@ public sealed class AdvisorEngine(AugmentCatalog clientCatalog, ITextReader? ocr
     /// <summary>Statistics that arrived after the game started (picks are tracked meanwhile).</summary>
     public void SetData(ChampionData? data)
     {
-        lock (_gate) _data = data;
+        lock (_gate)
+        {
+            _data = data;
+            _lines = data is null ? null : TierLines.From(data.Stats);
+        }
     }
 
     /// <summary>Hides the labels and forgets the card history; frames are ignored until the next game.</summary>
@@ -50,6 +56,7 @@ public sealed class AdvisorEngine(AugmentCatalog clientCatalog, ITextReader? ocr
         {
             _session = null;
             _data = null;
+            _lines = null;
             _pipeline.Reset();
             sink.Hide();
         }
@@ -73,7 +80,7 @@ public sealed class AdvisorEngine(AugmentCatalog clientCatalog, ITextReader? ocr
 
             if (result.Visible is { } visible && _data is { } data && ocr is not null)
             {
-                var advice = Advisor.Advise(data.Stats, visible.AugmentIds, session.Held, data.NewAugments, clientCatalog.IsNamed);
+                var advice = Advisor.Advise(data.Stats, _lines, visible.AugmentIds, session.Held, data.NewAugments, clientCatalog.IsNamed);
                 sink.Show(visible.Layout, LabelBuilder.Build(lang(), advice, clientCatalog, showSynergy()));
             }
             else

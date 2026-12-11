@@ -24,8 +24,6 @@ public static class Scoring
         var s = pair.WinRate - (ra.WinRate + rb.WinRate - stats.BaseRate);
         return s * pair.Games / (pair.Games + K);
     }
-
-    public static Tier TierOf(double score) => score >= 3 ? Tier.S : score >= 1 ? Tier.A : score > -2 ? Tier.B : Tier.C;
 }
 
 /// <summary>Pairs keyed by (min, max) augment id.</summary>

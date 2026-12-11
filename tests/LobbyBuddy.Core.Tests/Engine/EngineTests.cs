@@ -36,16 +36,21 @@ public class EngineTests
     internal static StripReader ReaderForUp() =>
         StripReader.For(Up, 3, "Nature is Healing", "Ravenous Bind", "The Boom and the Bass");
 
-    // Invented rows: 2043 S, 2077 C, 3078 S with a strong synergy with the held Back To Basics (1004).
-    internal static ChampionData Data() => new(
-        new ChampionStats(1, "16.24", 50, new Dictionary<int, AugmentRow>
+    // Invented rows: 2043 SSS, 2077 ZZ, 3078 SSS with a strong synergy with the held Back To Basics (1004). Twenty
+    // filler augments at score 0 make a ranked set of 24, enough for tiers.
+    internal static ChampionData Data()
+    {
+        var rows = new Dictionary<int, AugmentRow>
         {
             [1004] = new(1004, 12000, 51, 1),
             [2043] = new(2043, 9000, 55, 5),
             [2077] = new(2077, 4000, 47, -3),
             [3078] = new(3078, 20000, 52.5, 2.5),
-        }, [new PairRow(1004, 3078, 500, 60)]),
-        new HashSet<int>(), "16.24");
+        };
+        for (var i = 0; i < 20; i++) rows[9001 + i] = new AugmentRow(9001 + i, 1000, 50, 0);
+        return new ChampionData(new ChampionStats(1, "16.24", 50, rows, [new PairRow(1004, 3078, 500, 60)]),
+            new HashSet<int>(), "16.24");
+    }
 
     private static GameSession SessionWithBackToBasics()
     {
@@ -60,6 +65,19 @@ public class EngineTests
         EngineTick tick = null!;
         for (var i = 0; i < count; i++, t += Step) tick = engine.OnFrame(frame.View, t);
         return tick;
+    }
+
+    [Fact]
+    public void Statistics_that_arrive_after_the_start_give_tiers()
+    {
+        var sink = new FakeSink();
+        var engine = new AdvisorEngine(Catalog(), ReaderForUp(), sink, () => Lang.En, () => true);
+        engine.StartGame(SessionWithBackToBasics(), null);
+        engine.SetData(Data());
+
+        var t = TimeSpan.Zero;
+        Feed(engine, Up, 7, ref t);
+        Assert.Equal(["SSS", "ZZ", "SSS"], sink.Shows[^1].Labels.Select(l => l!.BadgeText));
     }
 
     [Fact]
@@ -78,7 +96,7 @@ public class EngineTests
         var (layout, labels) = sink.Shows[^1];
         Assert.Equal(3, layout);
         Assert.Equal(3, labels.Count(l => l is not null));
-        Assert.Equal(["S", "C", "S"], labels.Select(l => l!.BadgeText));
+        Assert.Equal(["SSS", "ZZ", "SSS"], labels.Select(l => l!.BadgeText));
         Assert.Equal("Strong synergy Back To Basics", labels[2]!.Line);
         Assert.True(labels[2]!.Recommended);
 

@@ -5,6 +5,7 @@ using LobbyBuddy.Core;
 using LobbyBuddy.Core.Engine;
 using LobbyBuddy.Core.Localization;
 using LobbyBuddy.Windows;
+using LobbyBuddy.Windows.Ocr;
 
 namespace LobbyBuddy;
 
@@ -13,9 +14,16 @@ internal static class Program
     public const string MutexName = @"Local\LobbyBuddy";
     public const string LegacyMutexName = @"Local\AugmentAdvisor";
 
+    /// <summary>The helper's exit code when <paramref name="args"/> ask for the text-recognition install; else null.</summary>
+    internal static int? RunHelperIfAsked(string[] args, Func<string, int> helper)
+        => args is [TextRecognitionInstall.HelperArgument, var tag] ? helper(tag) : null;
+
     [STAThread]
-    private static int Main()
+    private static int Main(string[] args)
     {
+        // The elevated text-recognition install runs before anything else: no window, no tray, no single-instance lock.
+        if (RunHelperIfAsked(args, tag => TextRecognitionInstall.RunHelper(tag)) is { } helperExit) return helperExit;
+
         ApplicationConfiguration.Initialize();
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
         var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);

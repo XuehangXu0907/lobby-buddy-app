@@ -1,8 +1,10 @@
 namespace LobbyBuddy.Core.Advice;
 
-public enum Tier { S, A, B, C }
+/// <summary>Best first; ranked per champion (see <see cref="TierLines"/>).</summary>
+public enum Tier { SSS, SS, S, A, B, C, D, Z, ZZ, ZZZ }
 
-public enum Badge { S, A, B, C, FewGames, New }
+/// <summary>The tiers in <see cref="Tier"/>'s order (so a tier casts to its badge), then the word badges.</summary>
+public enum Badge { SSS, SS, S, A, B, C, D, Z, ZZ, ZZZ, FewGames, New }
 
 public enum LineKind { StrongSynergy, Synergy, Conflict, BestPartner }
 

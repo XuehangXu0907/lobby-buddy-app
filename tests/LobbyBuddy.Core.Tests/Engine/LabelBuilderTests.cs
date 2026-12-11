@@ -18,6 +18,13 @@ public class LabelBuilderTests
         ]
         """)!);
 
+    [Theory]
+    [InlineData(Badge.SSS, "SSS")] [InlineData(Badge.SS, "SS")] [InlineData(Badge.S, "S")] [InlineData(Badge.A, "A")]
+    [InlineData(Badge.B, "B")] [InlineData(Badge.C, "C")] [InlineData(Badge.D, "D")] [InlineData(Badge.Z, "Z")]
+    [InlineData(Badge.ZZ, "ZZ")] [InlineData(Badge.ZZZ, "ZZZ")]
+    public void A_tier_badge_shows_its_name(Badge badge, string text)
+        => Assert.Equal(text, LabelBuilder.Build(Lang.En, [Advice(badge, 500)], ZhCatalog(), true)[0]!.BadgeText);
+
     [Fact]
     public void Builder_uses_words_not_numbers()
     {

@@ -15,15 +15,16 @@ public class WorkedExampleTests
         var s = ResgDecoder.Champion(39, "16.23", Load("39.js"), Load("39.ac.js"));
         Assert.Equal(49.9, s.BaseRate, 1);
 
-        var first = Advisor.Advise(s, [2043, 2077, 3078], held: [1004], new HashSet<int>(), _ => true);
-        Assert.Equal([Badge.C, Badge.C, Badge.S], first.Select(c => c!.Badge));
+        // Ten tiers ranked among Irelia's 140 ranked augments; 2077 sits exactly on the C line.
+        var first = Advisor.Advise(s, TierLines.From(s), [2043, 2077, 3078], held: [1004], new HashSet<int>(), _ => true);
+        Assert.Equal([Badge.D, Badge.C, Badge.SSS], first.Select(c => c!.Badge));
         Assert.True(first[2]!.Recommended);
         Assert.Equal(new SynergyLine(LineKind.BestPartner, 1058), first[2]!.Line);
         Assert.Null(first[0]!.Line);
         Assert.Null(first[1]!.Line);
 
-        var second = Advisor.Advise(s, [1058, 1329, 1225], held: [1004, 3078], new HashSet<int>(), _ => true);
-        Assert.Equal([Badge.S, Badge.C, Badge.C], second.Select(c => c!.Badge));
+        var second = Advisor.Advise(s, TierLines.From(s), [1058, 1329, 1225], held: [1004, 3078], new HashSet<int>(), _ => true);
+        Assert.Equal([Badge.SSS, Badge.D, Badge.D], second.Select(c => c!.Badge));
         Assert.True(second[0]!.Recommended);
         Assert.Equal(new SynergyLine(LineKind.StrongSynergy, 3078), second[0]!.Line);
         Assert.Null(second[1]!.Line);

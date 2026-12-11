@@ -23,6 +23,9 @@ internal sealed class WindowController : IDisposable
     private readonly LobbyHub _hub;
     private readonly Func<Settings> _settings;
     private readonly Func<bool> _pluginRunning;
+    private readonly Func<TextRecognition?> _textRecognition;
+    private readonly Action<string> _installTextRecognition;
+    private readonly Action _openLanguageSettings;
     private readonly Action<Settings> _changeSettings;
     private readonly Func<Lang> _lang;
     private readonly Func<string?> _dataLine;
@@ -40,8 +43,11 @@ internal sealed class WindowController : IDisposable
 
     /// <param name="pluginRunning">Whether the Lobby Buddy Pengu plugin runs in the client; null: never.</param>
     public WindowController(MainWindow window, LobbyHub hub, Func<Settings> settings, Action<Settings> changeSettings,
-        Func<Lang> lang, Func<string?> dataLine, ChampionRatesFeed? rates = null, Func<bool>? pluginRunning = null)
-        : this(window, hub, settings, changeSettings, lang, dataLine, null, null, null, rates, pluginRunning)
+        Func<Lang> lang, Func<string?> dataLine, ChampionRatesFeed? rates = null, Func<bool>? pluginRunning = null,
+        Func<TextRecognition?>? textRecognition = null, Action<string>? installTextRecognition = null,
+        Action? openLanguageSettings = null)
+        : this(window, hub, settings, changeSettings, lang, dataLine, null, null, null, rates, pluginRunning,
+            textRecognition, installTextRecognition, openLanguageSettings)
     {
     }
 
@@ -53,14 +59,22 @@ internal sealed class WindowController : IDisposable
     /// <param name="windowState">Whether the window is visible and whether it is minimised; null: the window's own.</param>
     /// <param name="rates">The champion rate feed; null: the bench shows no rates.</param>
     /// <param name="pluginRunning">Whether the Lobby Buddy Pengu plugin runs in the client; null: never.</param>
+    /// <param name="textRecognition">The client's text recognition, for the install card; null: no card.</param>
+    /// <param name="installTextRecognition">Installs a recognizer by tag (the window's install button).</param>
+    /// <param name="openLanguageSettings">Opens Windows' language settings (the card's settings button).</param>
     /// <remarks>
     /// Tests pass recorders for <paramref name="front"/> and <paramref name="show"/> and a stand-in for
     /// <paramref name="windowState"/>, so no window is ever shown or activated.
     /// </remarks>
     internal WindowController(MainWindow window, LobbyHub hub, Func<Settings> settings, Action<Settings> changeSettings,
         Func<Lang> lang, Func<string?> dataLine, Action<FrontAction>? front, Action<bool>? show,
-        Func<(bool Visible, bool Minimized)>? windowState, ChampionRatesFeed? rates = null, Func<bool>? pluginRunning = null)
+        Func<(bool Visible, bool Minimized)>? windowState, ChampionRatesFeed? rates = null, Func<bool>? pluginRunning = null,
+        Func<TextRecognition?>? textRecognition = null, Action<string>? installTextRecognition = null,
+        Action? openLanguageSettings = null)
     {
+        _textRecognition = textRecognition ?? (() => null);
+        _installTextRecognition = installTextRecognition ?? (_ => { });
+        _openLanguageSettings = openLanguageSettings ?? (() => { });
         _pluginRunning = pluginRunning ?? (() => false);
         _window = window;
         _hub = hub;
@@ -84,6 +98,8 @@ internal sealed class WindowController : IDisposable
         window.BenchClicked += Swap;
         window.ToggleChanged += Toggle;
         window.LanguageChosen += ChooseLanguage;
+        window.OcrInstallClicked += InstallTextRecognition;
+        window.OcrSettingsClicked += OpenLanguageSettings;
         window.LocationChanged += OnLocationChanged;
         window.IsVisibleChanged += OnVisibleChanged;
         hub.Changed += Refresh;
@@ -101,7 +117,7 @@ internal sealed class WindowController : IDisposable
         var settings = _settings();
         var running = _pluginRunning();
         var hub = _hub.Snapshot;
-        var view = WindowViewBuilder.Build(hub, _dataLine(), settings, _lang(), _rates?.Current, running);
+        var view = WindowViewBuilder.Build(hub, _dataLine(), settings, _lang(), _rates?.Current, running, _textRecognition());
         _window.Apply(view);
         // Only due once a day; the feed ignores the rest.
         if (_rates is not null && hub.Phase == "ChampSelect" && hub.Mayhem) _ = _rates.RefreshAsync(CancellationToken.None);
@@ -116,6 +132,10 @@ internal sealed class WindowController : IDisposable
             if (_icons.Add(item.ChampionId)) _ = LoadIconAsync(item.ChampionId);
         }
     }
+
+    private void InstallTextRecognition(string tag) => _installTextRecognition(tag);
+
+    private void OpenLanguageSettings() => _openLanguageSettings();
 
     // New rates: draw them. The feed raises this on the thread that asked (the UI thread in the app); any other thread
     // hands it to the window's.
@@ -188,6 +208,8 @@ internal sealed class WindowController : IDisposable
         _window.BenchClicked -= Swap;
         _window.ToggleChanged -= Toggle;
         _window.LanguageChosen -= ChooseLanguage;
+        _window.OcrInstallClicked -= InstallTextRecognition;
+        _window.OcrSettingsClicked -= OpenLanguageSettings;
         _window.LocationChanged -= OnLocationChanged;
         _window.IsVisibleChanged -= OnVisibleChanged;
         _lockTimer.Dispose();

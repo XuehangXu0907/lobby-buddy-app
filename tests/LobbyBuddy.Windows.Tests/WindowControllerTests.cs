@@ -66,7 +66,8 @@ public class WindowControllerTests
             // As the tray app does: the hub acts on the switches the hand-over leaves.
             Hub = new LobbyHub(Clock, () => 0.99, () => HandOver.Effective(Settings, PluginRunning), () => Lang.En, null, _sgp);
             Controller = new WindowController(Window, Hub, () => Settings, Change, () => Lang.En, () => DataLine, Front, Show,
-                () => (Visible, Minimized), rates, () => PluginRunning);
+                () => (Visible, Minimized), rates, () => PluginRunning, () => TextRecognition, Installs.Add,
+                () => SettingsOpened++);
         }
 
         public FakeTimeProvider Clock { get; } = new();
@@ -83,6 +84,15 @@ public class WindowControllerTests
 
         /// <summary>Whether the Lobby Buddy Pengu plugin runs in the client.</summary>
         public bool PluginRunning { get; set; }
+
+        /// <summary>The client's text recognition as the tray app reports it; null: not known.</summary>
+        public TextRecognition? TextRecognition { get; set; }
+
+        /// <summary>Every text-recognition install the window asked for, by tag; nothing is installed.</summary>
+        public List<string> Installs { get; } = [];
+
+        /// <summary>How often the window asked for Windows' language settings; nothing is opened.</summary>
+        public int SettingsOpened { get; private set; }
 
         /// <summary>Every settings change, in order.</summary>
         public List<Settings> Saved { get; } = [];
@@ -256,6 +266,90 @@ public class WindowControllerTests
         encoder.Save(stream);
         return stream.ToArray();
     }
+
+    private static TextRecognition KoreanMissing(string[]? installed = null, OcrInstallState? install = null)
+        => new("ko_KR", false, new HashSet<string>(installed ?? []), install ?? OcrInstallState.Idle);
+
+    private static int Index(string tag) => OcrLanguages.All.ToList().FindIndex(l => l.Tag == tag);
+
+    [Fact]
+    public void Missing_text_recognition_shows_the_card_and_installs_the_pick() => Sta.Run(() =>
+    {
+        using var h = new Harness();
+        h.TextRecognition = KoreanMissing();
+        h.Controller.Refresh();
+        Assert.True(h.Window.SectionShown("ocr"));
+        var box = (ComboBox)h.Window.Find("ocr-language");
+        Assert.Equal("한국어", box.SelectedItem);
+        Assert.Equal("Install", ((Button)h.Window.Find("ocr-install")).Content);
+
+        box.SelectedIndex = Index("ja-JP");
+        Click(h.Window.Find("ocr-install"));
+        Assert.Equal(["ja-JP"], h.Installs);
+    });
+
+    [Fact]
+    public void No_card_while_the_client_language_is_readable() => Sta.Run(() =>
+    {
+        using var h = new Harness();
+        h.TextRecognition = new TextRecognition("ko_KR", true, new HashSet<string> { "ko-KR" }, OcrInstallState.Idle);
+        h.Controller.Refresh();
+        Assert.False(h.Window.SectionShown("ocr"));
+    });
+
+    [Fact]
+    public void The_pick_survives_a_refresh() => Sta.Run(() =>
+    {
+        using var h = new Harness();
+        h.TextRecognition = KoreanMissing();
+        h.Controller.Refresh();
+        var box = (ComboBox)h.Window.Find("ocr-language");
+        box.SelectedIndex = Index("ja-JP");
+
+        h.TextRecognition = KoreanMissing(install: new OcrInstallState(OcrInstallPhase.Cancelled, "ja-JP"));
+        h.Controller.Refresh();
+        Assert.Equal("日本語", box.SelectedItem);
+    });
+
+    [Fact]
+    public void An_installed_pick_disables_the_button() => Sta.Run(() =>
+    {
+        using var h = new Harness();
+        h.TextRecognition = KoreanMissing(installed: ["ko-KR"], install: new OcrInstallState(OcrInstallPhase.Installed, "ko-KR"));
+        h.Controller.Refresh();
+        var button = (Button)h.Window.Find("ocr-install");
+        Assert.False(button.IsEnabled);
+        Assert.Equal("Installed", button.Content);
+        Assert.Equal("한국어 ✓", ((ComboBox)h.Window.Find("ocr-language")).SelectedItem);
+        Assert.Equal("한국어 is installed.", ((TextBlock)h.Window.Find("ocr-note")).Text);
+
+        ((ComboBox)h.Window.Find("ocr-language")).SelectedIndex = Index("ja-JP");
+        Assert.True(button.IsEnabled);
+        Assert.Equal("Install", button.Content);
+    });
+
+    [Fact]
+    public void A_second_install_while_one_runs_is_ignored() => Sta.Run(() =>
+    {
+        using var h = new Harness();
+        h.TextRecognition = KoreanMissing(install: new OcrInstallState(OcrInstallPhase.Installing, "ko-KR"));
+        h.Controller.Refresh();
+        var button = (Button)h.Window.Find("ocr-install");
+        Assert.False(button.IsEnabled);
+        Click(button);
+        Assert.Empty(h.Installs);
+        Assert.Contains("한국어", ((TextBlock)h.Window.Find("ocr-note")).Text);
+    });
+
+    [Fact]
+    public void The_settings_link_opens_language_settings() => Sta.Run(() =>
+    {
+        using var h = new Harness();
+        h.TextRecognition = KoreanMissing();
+        h.Controller.Refresh();
+        Click(h.Window.Find("ocr-settings"));
+        Assert.Equal(1, h.SettingsOpened);
+    });
 
     [Fact]
     public void Hand_over_from_the_offer_saves_yes_and_shows_the_note() => Sta.Run(() =>

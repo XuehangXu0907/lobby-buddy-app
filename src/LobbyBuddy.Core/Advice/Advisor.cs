@@ -7,8 +7,11 @@ public static class Advisor
     private const double StrongLift = 4;
     private const double LineLift = 2;
 
-    /// <summary>One entry per slot, null where the card id is null. held == null means unknown.</summary>
-    public static IReadOnlyList<CardAdvice?> Advise(ChampionStats stats, IReadOnlyList<int?> cards, IReadOnlyList<int>? held,
+    /// <summary>
+    /// One entry per slot, null where the card id is null. held == null means unknown. Without tier lines (too few ranked
+    /// augments) a card with enough games shows "few games" and is never the best.
+    /// </summary>
+    public static IReadOnlyList<CardAdvice?> Advise(ChampionStats stats, TierLines? lines, IReadOnlyList<int?> cards, IReadOnlyList<int>? held,
         IReadOnlySet<int> newAugments, Func<int, bool> isNamed)
     {
         var pairs = PairIndex.Build(stats);
@@ -24,7 +27,7 @@ public static class Advisor
                 result[slot] = new CardAdvice(slot, id, badge, 0, null, false);
                 continue;
             }
-            if (row.Games < Scoring.MinCardGames)
+            if (row.Games < Scoring.MinCardGames || lines is null)
             {
                 result[slot] = new CardAdvice(slot, id, Badge.FewGames, row.Games, null, false);
                 continue;
@@ -41,7 +44,7 @@ public static class Advisor
 
             var line = LineFor(strongest) ?? BestPartner(stats, pairs, id, isNamed);
             scores[slot] = score;
-            result[slot] = new CardAdvice(slot, id, (Badge)(int)Scoring.TierOf(score), row.Games, line, false);
+            result[slot] = new CardAdvice(slot, id, (Badge)(int)lines.Of(score), row.Games, line, false);
         }
 
         var best = -1;

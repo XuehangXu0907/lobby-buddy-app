@@ -62,6 +62,7 @@ internal sealed class GameLoop
     // Polling thread only.
     private Task _clientRefresh = Task.CompletedTask;
     private DateTime _clientRefreshedAt;
+    private int _recheck; // 1: read the client info again at the next poll without a game
     // Single-flight mirror sync: started and read by the polling thread; the sync task only runs it.
     private Task _mirrorSync = Task.CompletedTask;
     private CancellationTokenSource? _mirrorSyncCts;
@@ -144,7 +145,12 @@ internal sealed class GameLoop
                         break;
                 }
                 // Between games the client info is kept fresh, so the next game starts capture without waiting.
-                if (_watcher.Current is null && DateTime.UtcNow - _clientRefreshedAt >= ClientRefreshInterval) StartClientRefresh(ct);
+                if (_watcher.Current is null && _clientRefresh.IsCompleted
+                    && (Volatile.Read(ref _recheck) == 1 || DateTime.UtcNow - _clientRefreshedAt >= ClientRefreshInterval))
+                {
+                    Interlocked.Exchange(ref _recheck, 0);
+                    StartClientRefresh(ct);
+                }
                 StartMirrorSyncIfDue(ct);
                 failures = 0;
             }
@@ -164,6 +170,12 @@ internal sealed class GameLoop
         }
         EndGame();
     }
+
+    /// <summary>
+    /// Reads the client info again at the next poll without a game, so a text recognizer installed meanwhile is picked up
+    /// (<see cref="Prepare"/> creates a missing one again). Any thread.
+    /// </summary>
+    public void RecheckTextRecognition() => Interlocked.Exchange(ref _recheck, 1);
 
     /// <summary>Reads the client info again in the background unless a refresh is still running (polling thread only).</summary>
     private void StartClientRefresh(CancellationToken ct)

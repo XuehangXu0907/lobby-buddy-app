@@ -20,8 +20,9 @@ public static class WindowViewBuilder
     /// Whether the Lobby Buddy Pengu plugin runs in the client: it brings the hand-over offer and switch, and while
     /// handed over the duplicate tools and switches give way to one note.
     /// </param>
+    /// <param name="textRecognition">The client's text recognition; the install card shows while its language is missing.</param>
     public static WindowView Build(HubSnapshot hub, string? dataLine, Settings settings, Lang lang, ChampionRates? rates = null,
-        bool pluginRunning = false)
+        bool pluginRunning = false, TextRecognition? textRecognition = null)
     {
         var connected = hub.Link != LinkState.Disconnected;
         var handedOver = HandOver.Active(settings, pluginRunning);
@@ -46,7 +47,31 @@ public static class WindowViewBuilder
                 ? new OfferView(Strings.T(lang, "offer.title"), Strings.T(lang, "offer.body"),
                     Strings.T(lang, "offer.accept"), Strings.T(lang, "offer.decline"))
                 : null,
-            handedOver ? new HandedOverView(Strings.T(lang, "handover.note"), Hint(settings, lang)) : null);
+            handedOver ? new HandedOverView(Strings.T(lang, "handover.note"), Hint(settings, lang)) : null,
+            textRecognition is null ? null : BuildOcr(textRecognition, lang));
+    }
+
+    // The install card: only while the client's language is missing and Windows has a recognizer for it.
+    private static OcrView? BuildOcr(TextRecognition ocr, Lang lang)
+    {
+        if (ocr.Available || OcrLanguages.ForClient(ocr.ClientLocale) is not { } tag) return null;
+        var choices = OcrLanguages.All.Select(l => new OcrChoice(l.Tag, l.Name, ocr.Installed.Contains(l.Tag))).ToList();
+        var install = ocr.Install;
+        var name = OcrLanguages.Name(install.Tag ?? tag);
+        string? note = install.Phase switch
+        {
+            OcrInstallPhase.Installing => Strings.T(lang, "ocr.installing", name),
+            OcrInstallPhase.Installed when install.Code == 3010 => Strings.T(lang, "ocr.reboot"),
+            // Windows already sees the new recognizer: the game loop's re-check hides the card. Else the app must restart.
+            OcrInstallPhase.Installed when install.Tag == tag && !ocr.Installed.Contains(tag) => Strings.T(lang, "ocr.restart"),
+            OcrInstallPhase.Installed => Strings.T(lang, "ocr.done", name),
+            OcrInstallPhase.Cancelled => Strings.T(lang, "ocr.cancelled"),
+            OcrInstallPhase.Failed => Strings.T(lang, "ocr.failed", $"0x{(uint)install.Code:X8}"),
+            _ => null,
+        };
+        return new OcrView(Strings.T(lang, "ocr.title"), Strings.T(lang, "ocr.body", OcrLanguages.Name(tag)), choices,
+            choices.FindIndex(c => c.Tag == tag), Strings.T(lang, "ocr.install"), Strings.T(lang, "ocr.installed"),
+            install.Phase == OcrInstallPhase.Installing, note, Strings.T(lang, "ocr.settings"));
     }
 
     // The hand-over switch comes first while the plugin runs; while handed over the four paused switches are left out.
