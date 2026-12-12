@@ -7,7 +7,9 @@ namespace LobbyBuddy.Core.Mirror;
 
 public sealed record MirrorAsset(string Asset, long Size, string Sha256);
 
-public sealed record MirrorVersion(string Version, DateTimeOffset CollectedAt, string Asset, long Size, string Sha256, IReadOnlyList<int> Missing);
+/// <param name="FirstSeenAt">The first mirror run that found this version at resg; absent in manifests written before 2026-12-12.</param>
+public sealed record MirrorVersion(string Version, DateTimeOffset CollectedAt, string Asset, long Size, string Sha256, IReadOnlyList<int> Missing,
+    DateTimeOffset? FirstSeenAt = null);
 
 /// <summary>The mirror's <c>manifest.json</c>, as written by the data repository's daily job.</summary>
 public sealed partial record MirrorManifest(int Schema, DateTimeOffset? CheckedAt, MirrorAsset? VersionsFile, IReadOnlyList<MirrorVersion> Versions)
@@ -29,7 +31,8 @@ public sealed partial record MirrorManifest(int Schema, DateTimeOffset? CheckedA
                 if (!SafeName().IsMatch(version) || version.Contains("..")) throw new FormatException($"unsafe version name '{version}'");
                 var asset = ParseAsset(o);
                 var missing = (o["missing"]?.AsArray() ?? []).Select(m => m!.GetValue<int>()).ToList();
-                versions.Add(new MirrorVersion(version, ParseTime(o["collectedAt"]!.GetValue<string>()), asset.Asset, asset.Size, asset.Sha256, missing));
+                var firstSeen = o["firstSeenAt"] is { } seen ? ParseTime(seen.GetValue<string>()) : (DateTimeOffset?)null;
+                versions.Add(new MirrorVersion(version, ParseTime(o["collectedAt"]!.GetValue<string>()), asset.Asset, asset.Size, asset.Sha256, missing, firstSeen));
             }
             return new MirrorManifest(schema, checkedAt, versionsFile, versions);
         }
@@ -53,6 +56,7 @@ public sealed partial record MirrorManifest(int Schema, DateTimeOffset? CheckedA
                 o["version"] = v.Version;
                 o["collectedAt"] = Format(v.CollectedAt);
                 o["missing"] = new JsonArray(v.Missing.Select(m => (JsonNode)m).ToArray());
+                if (v.FirstSeenAt is { } seen) o["firstSeenAt"] = Format(seen);
                 return (JsonNode)o;
             }).ToArray()),
         };

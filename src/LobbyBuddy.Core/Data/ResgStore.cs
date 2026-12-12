@@ -95,7 +95,7 @@ public sealed partial class ResgStore
     private async Task<ChampionData?> LoadChampionAsync(string alias, List<VersionInfo> versions, CancellationToken ct)
     {
         var newest = versions[0];
-        // The newest version's list decides the id and the games; fall back to the previous one's list for the id.
+        // The newest version's list decides the id; fall back to the previous one's list.
         IReadOnlyList<ChampionTotal>? newestList = null;
         IReadOnlyList<ChampionTotal>? anyList = null;
         foreach (var v in versions.Take(2))
@@ -113,14 +113,14 @@ public sealed partial class ResgStore
         var champion = anyList?.FirstOrDefault(c => string.Equals(c.Alias, alias, StringComparison.OrdinalIgnoreCase));
         if (champion is null) return null;
 
-        var chosenName = VersionChoice.Choose(versions, v => v == newest.Version ? newestList?.FirstOrDefault(c => c.Id == champion.Id)?.Games : null);
+        var chosenName = VersionChoice.Choose(versions, _time.GetUtcNow(), _fetcher.FirstSeen);
         var chosen = versions.First(v => v.Version == chosenName);
 
         ChampionStats? stats;
         try { stats = await LoadStatsAsync(champion.Id, chosen, ct); }
         catch (ResgNotFoundException) when (chosen != newest)
         {
-            // A champion released this version has no files in the previous one: use the newest despite few games.
+            // A champion released this version has no files in the previous one: use the newest before its 7th day.
             chosen = newest;
             stats = await LoadStatsAsync(champion.Id, chosen, ct);
         }

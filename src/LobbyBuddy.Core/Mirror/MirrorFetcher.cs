@@ -30,6 +30,9 @@ public sealed partial class MirrorFetcher(MirrorFolder folder, IResgFetcher? fal
         throw Unanswered(path);
     }
 
+    /// <summary>When the mirror job first found <paramref name="version"/> at resg, from the synced manifest.</summary>
+    public DateTimeOffset? FirstSeen(string version) => folder.Manifest?.Versions.FirstOrDefault(v => v.Version == version)?.FirstSeenAt;
+
     /// <summary>A champion the job found missing at resg is a definite 404; anything else cannot be answered.</summary>
     private Exception Unanswered(string path)
     {

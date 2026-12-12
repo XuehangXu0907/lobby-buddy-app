@@ -84,7 +84,7 @@ Statistics come from [resg.top](https://resg.top) through a daily mirror on GitH
 
 The champion win rates on the window's bench in ARAM Mayhem come from [resg.top](https://resg.top/): the GitHub mirror computes them each day from its copy of resg.top's statistics (`winrates.json`), the same numbers the Lobby Buddy Pengu plugin shows. The app reads it at most once a day, only in ARAM Mayhem champion select, and keeps the last good copy.
 
-Right after a new patch, a champion may have few games in the newest data. Until it has enough, the app falls back to the previous patch's data. The tray shows which version is used.
+A new patch has few games in its first days, so the app keeps using the previous patch's statistics and switches to the new patch on its 7th day. The bench win rates follow the same rule. The tray shows which version is used.
 
 ## What it never does
 

@@ -31,11 +31,15 @@ public sealed class StoreTests : IDisposable
 
     private static string Module(string json) => "export default " + json + ";";
 
-    /// <summary>Two versions; Irelia (39) has <paramref name="newestGames"/> games in 16.24.</summary>
-    private static FakeFetcher Serve(int newestGames = 30000, string collected24 = "2026-12-10T10:35:07.148Z")
+    /// <summary>
+    /// Two versions; Irelia (39) has <paramref name="newestGames"/> games in 16.24. By default 16.23 stopped growing on
+    /// 2026-12-03, so at the test clock (2026-12-10 12:00) 16.24 is on its 7th day or later and is used.
+    /// </summary>
+    private static FakeFetcher Serve(int newestGames = 30000, string collected24 = "2026-12-10T10:35:07.148Z",
+        string collected23 = "2026-12-03T19:06:07.208Z")
     {
         var f = new FakeFetcher();
-        f.Files["api/v1/versions.js"] = Module($"[{{\"version\":\"16.24\",\"collectedAt\":\"{collected24}\"}},{{\"version\":\"16.23\",\"collectedAt\":\"2026-12-08T19:06:07.208Z\"}}]");
+        f.Files["api/v1/versions.js"] = Module($"[{{\"version\":\"16.24\",\"collectedAt\":\"{collected24}\"}},{{\"version\":\"16.23\",\"collectedAt\":\"{collected23}\"}}]");
         f.Files["api/v1/versions/16.24/champions.js"] = Module($"{{\"items\":[{{\"id\":39,\"alias\":\"Irelia\",\"tm\":{newestGames}}},{{\"id\":157,\"alias\":\"Yasuo\",\"tm\":500}}]}}");
         f.Files["api/v1/versions/16.23/champions.js"] = Module("{\"items\":[{\"id\":39,\"alias\":\"Irelia\",\"tm\":40000}]}");
         f.Files["api/v1/versions/16.24/augments.js"] = Module("{\"items\":[{\"id\":1},{\"id\":2},{\"id\":3}]}");
@@ -177,15 +181,25 @@ public sealed class StoreTests : IDisposable
     }
 
     [Fact]
-    public async Task Store_prefers_previous_version_below_20000_games()
+    public async Task Store_uses_the_previous_version_before_the_newest_ones_seventh_day()
     {
-        var f = Serve(newestGames: 3506);
+        var f = Serve(collected23: "2026-12-08T19:06:07.208Z"); // 16.24 is on its 2nd day
         var data = await NewStore(f).ForChampionAsync("Irelia", TestContext.Current.CancellationToken);
         Assert.NotNull(data);
         Assert.Equal("16.23", data.Version);
         Assert.Equal(new HashSet<int> { 3 }, data.NewAugments); // ids only in 16.24
         Assert.Equal(1, Count(f, "api/v1/versions/16.23/champions/39.js"));
         Assert.Equal(0, Count(f, "api/v1/versions/16.24/champions/39.js"));
+    }
+
+    [Fact]
+    public async Task Store_uses_the_newest_version_from_its_seventh_day_even_with_few_games()
+    {
+        var f = Serve(newestGames: 3506, collected23: "2026-12-08T19:06:07.208Z");
+        _time.SetUtcNow(new DateTimeOffset(2026, 12, 14, 19, 6, 7, 208, TimeSpan.Zero));
+        var data = await NewStore(f).ForChampionAsync("Irelia", TestContext.Current.CancellationToken);
+        Assert.NotNull(data);
+        Assert.Equal("16.24", data.Version);
     }
 
     [Fact]
@@ -296,7 +310,7 @@ public sealed class StoreTests : IDisposable
         await NewStore(f).RefreshIndexAsync(true, Ct);
         // 16.24 keeps the collection it points to and the newest older one (offline fallback).
         Assert.Equal(["20261209T000000Z", "20261210T103507Z", "notes"], Names("16.24"));
-        Assert.Equal(["20261208T190607Z"], Names("16.23"));
+        Assert.Equal(["20261203T190607Z"], Names("16.23"));
         Assert.False(Directory.Exists(Path.Combine(_dir, "16.20"))); // no listed version
     }
 

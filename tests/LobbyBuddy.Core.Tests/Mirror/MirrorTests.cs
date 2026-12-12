@@ -96,6 +96,26 @@ public sealed class MirrorTests : IDisposable
 
     // ---- manifest -------------------------------------------------------------------------------------------
 
+    /// <summary>The manifest text with <paramref name="firstSeen"/> set on its first version, as the job writes it.</summary>
+    private static string WithFirstSeen(string manifest, string firstSeen)
+    {
+        var root = System.Text.Json.Nodes.JsonNode.Parse(manifest)!;
+        root["versions"]![0]!["firstSeenAt"] = firstSeen;
+        return root.ToJsonString();
+    }
+
+    [Fact]
+    public void Manifest_keeps_when_a_version_was_first_seen()
+    {
+        var text = ManifestText(Now, VersionsAsset(), ("16.24", Zip("16.24", "a"), []));
+        Assert.Null(MirrorManifest.Parse(text).Versions[0].FirstSeenAt);
+        Assert.DoesNotContain("firstSeenAt", text);
+
+        var seen = MirrorManifest.Parse(WithFirstSeen(text, "2026-12-09T02:07:00Z"));
+        Assert.Equal(new DateTimeOffset(2026, 12, 9, 2, 7, 0, TimeSpan.Zero), seen.Versions[0].FirstSeenAt);
+        Assert.Equal(seen.Versions[0].FirstSeenAt, MirrorManifest.Parse(seen.ToJson()).Versions[0].FirstSeenAt);
+    }
+
     [Fact]
     public void Manifest_round_trips_and_rejects_bad_json()
     {
@@ -640,8 +660,9 @@ public sealed class MirrorTests : IDisposable
     {
         var fixtures = Path.Combine(TestPaths.Fixtures, "resg-synthetic");
         string F(string n) => File.ReadAllText(Path.Combine(fixtures, n));
+        // 16.23 stopped growing on 12-03, so at Now (12-10) 16.24 is past its 7th day and is the one read.
         var versions = new Asset("versions.js", Encoding.UTF8.GetBytes(Module(
-            "[{\"version\":\"16.24\",\"collectedAt\":\"2026-12-10T10:35:07.148Z\"},{\"version\":\"16.23\",\"collectedAt\":\"2026-12-08T19:06:07.208Z\"}]")));
+            "[{\"version\":\"16.24\",\"collectedAt\":\"2026-12-10T10:35:07.148Z\"},{\"version\":\"16.23\",\"collectedAt\":\"2026-12-03T19:06:07.208Z\"}]")));
         Asset Build(string v, string champions, string augments) => new($"resg-{v}.zip", Pack(new Dictionary<string, string>
         {
             [$"api/v1/versions/{v}/champions.js"] = champions,
@@ -660,6 +681,34 @@ public sealed class MirrorTests : IDisposable
         Assert.NotNull(data);
         Assert.Equal("16.24", data.Version);
         Assert.Null(store.Status.Error);
+    }
+
+    [Fact]
+    public async Task Store_counts_a_new_version_from_its_first_sighting_in_the_mirror()
+    {
+        var fixtures = Path.Combine(TestPaths.Fixtures, "resg-synthetic");
+        string F(string n) => File.ReadAllText(Path.Combine(fixtures, n));
+        // By resg's times 16.24 is on its 2nd day (16.23 last grew on 12-08), but the mirror found it on 12-03.
+        var versions = new Asset("versions.js", Encoding.UTF8.GetBytes(Module(
+            "[{\"version\":\"16.24\",\"collectedAt\":\"2026-12-10T10:35:07.148Z\"},{\"version\":\"16.23\",\"collectedAt\":\"2026-12-08T19:06:07.208Z\"}]")));
+        Asset Build(string v) => new($"resg-{v}.zip", Pack(new Dictionary<string, string>
+        {
+            [$"api/v1/versions/{v}/champions.js"] = Module("{\"items\":[{\"id\":39,\"alias\":\"Irelia\",\"tm\":30000}]}"),
+            [$"api/v1/versions/{v}/augments.js"] = F("augments.js"),
+            [$"api/v1/versions/{v}/champions/39.js"] = F("39.js"),
+            [$"api/v1/versions/{v}/champions/39.ac.js"] = F("39.ac.js"),
+        }));
+        var z24 = Build("16.24");
+        var z23 = Build("16.23");
+        var folder = new MirrorFolder(_dir);
+        var manifest = WithFirstSeen(ManifestText(Now, versions, ("16.24", z24, []), ("16.23", z23, [])), "2026-12-03T02:07:00Z");
+        Assert.True((await NewSync(folder, Publish(versions, manifest, z24, z23)).SyncAsync(Ct)).Ok);
+
+        var fetcher = new MirrorFetcher(folder, null, _time);
+        Assert.Equal(new DateTimeOffset(2026, 12, 3, 2, 7, 0, TimeSpan.Zero), fetcher.FirstSeen("16.24"));
+        Assert.Null(fetcher.FirstSeen("16.23"));
+        var data = await new ResgStore(fetcher, Path.Combine(_dir, "store"), _time).ForChampionAsync("Irelia", Ct);
+        Assert.Equal("16.24", data?.Version);
     }
 
     [Fact]
