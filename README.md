@@ -1,10 +1,10 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.9](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.9)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.10](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.10)
 
 Check team stats in your League lobby, pick a champion from the bench and compare ARAM Mayhem augments above the cards in game. Hex Herald runs on its own, without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.9](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.9/HexHerald-2.0.9-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.10](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.10/HexHerald-2.0.10-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## Get started
 
@@ -30,10 +30,10 @@ In this example the right card ranks **A** for your champion, based on **6,193 g
 
 | Stage | What you can do |
 | --- | --- |
-| Lobby and queue | Use the upper-right controls to find and invite players, see the team and preview custom teams before posting them. While waiting, see win rate, KDA and your record as teammates. |
+| Lobby and queue | Use the upper-right controls to find and invite players, see the team and preview custom teams before posting them. While waiting, see win rate, KDA and your record as teammates. Lobby labels hide when you open the Mayhem scoreboard. |
 | Champion select | Compare ally stats, champion win rates and bench options. Click a recognized bench portrait to request one swap. League decides if it succeeds. |
 | Loading screen | See win rate, KDA, score and tier below verified public names on both teams, up to ten players. Labels disappear on entering the map. |
-| Player lookup | Press Ctrl+K and enter the full name and tag. Enable scores to see the eight-axis chart in search, lobby hover cards and teammate details. |
+| Player lookup | Press Ctrl+K or open the League search and invite control. Recent stats and an initial estimate appear as results arrive. Open the eight-axis chart in search, lobby hover cards or teammate details. |
 
 **V3.2** is the default player rating for the lobby, champion select, search, loading screen and team balancing. You can choose which labels to show. It uses up to 200 eligible ARAM Mayhem games from the last 60 days, excluding custom games, early surrenders, duplicates and games under five minutes. With fewer than 40 games or insufficient reference data, **≈** marks a provisional score. Less evidence pulls estimates toward 50. With no usable data the individual stays unrated and team balancing uses 50. The score is a guide for friends, separate from your League rank.
 
@@ -51,6 +51,8 @@ In this example the right card ranks **A** for your champion, based on **6,193 g
 - The receiver gets your rating summary and data to validate registered custom games, including a group alias, game fingerprint, pre-game score, outcome, duration and team kill totals. Friends may recognize an alias. The group does not receive game account IDs, names, login credentials, chat or full scoreboards.
 ## Link Discord reports once
 
+**2.0.10 fixes missing reports in consecutive games.** Each match can be sent while an earlier one waits for voice or a network retry. If you leave the end screen, keep Hex Herald running. It checks for the result for up to 15 minutes. A working 2.0.9 link stays active.
+
 **Tuoz1 verification in 2.0.9** uses the [official companion endpoint](https://github.com/juaijuii/Tuoz1Companion/blob/main/tuoz1_companion.py#L57). If 2.0.8 showed **Not linked**, enter a valid token once. Saved HTTPS bindings stay paused until you click **Resume reports**. Existing Hex Herald device bindings keep their previous settings.
 
 1. Sign in to League and open **Settings → Discord match reports**. Select **Tuoz1 match reports** or **Hex Herald**. Check what will be sent, enter your token and choose **Verify and enable**. For Hex Herald, use `/绑定` in Discord to get a pairing code.
@@ -58,7 +60,9 @@ In this example the right card ranks **A** for your champion, based on **6,193 g
 3. **Pause reports** stops submissions and stays paused after a restart. Choose **Resume reports** on the same account to continue. Pause before switching services. Both can keep a binding but only one sends reports at a time.
 4. **Unlink** asks for confirmation before removing the selected local binding. If your token expires, unlink it and enter a valid replacement. Use the bot's own controls to revoke access on the server.
 
-![Paused Tuoz1 reports with a saved token and the Resume reports button](docs/images/hex-herald-2.0.9-reports-en.png)
+![Example Tuoz1 results showing confirmed playback, a voice retry and a failed analysis](docs/images/hex-herald-2.0.10-reports-en.png)
+
+This example uses simulated data. Report settings show up to three recent matches from this session. Accepted means Tuoz1 received the results. Broadcast means the bot confirmed playback. The app retries once a minute for up to 30 minutes if voice is unavailable, or two hours for network errors. Pausing or quitting clears pending reports.
 
 | Service | Data sent when enabled |
 | --- | --- |

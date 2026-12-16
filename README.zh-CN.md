@@ -1,10 +1,10 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.0.9 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.9)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.0.10 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.10)
 
 在 League 的房间看队友战绩、预览分队，在选人页点备选头像换英雄，进游戏后直接在海克斯卡片上方看推荐。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.0.9 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.9/HexHerald-2.0.9-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.0.10 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.10/HexHerald-2.0.10-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## 第一次使用
 
@@ -30,10 +30,10 @@
 
 | 阶段 | 可以做什么 |
 | --- | --- |
-| 房间和排队 | 在房间右上方查人、邀请、看全队战绩。自定义房间可预览分队，确认后再发名单。排队时看队友胜率、KDA 和「与你同队」的胜负。 |
+| 房间和排队 | 在房间右上方查人、邀请、看全队战绩。自定义房间可预览分队，确认后再发名单。排队时看队友胜率、KDA 和「与你同队」的胜负。 打开海克斯战绩计分板时会自动隐藏房间标签。 |
 | 选人 | 看队友战绩、英雄和备选胜率。点击已识别的备选头像即可尝试换英雄，每次点击只请求一次，结果由 League 决定。 |
 | 加载页 | 在姓名下方看胜率、KDA、评分和马名。最多显示双方十人，只标记已核实的公开身份。进入地图后隐藏。 |
-| 查人 | 按 Ctrl+K 搜索完整的名字和标签。开启评分后，在查人、房间悬停和队友详情里查看八维雷达图。 |
+| 查人 | 在助手按 Ctrl+K，或在 League 里点「查人邀请」。确认名字后先显示近期战绩和暂估分，资料读完后自动更新。查人、房间悬停和队友详情都能查看八维雷达图。 |
 
 **V3.2 评分** 默认用于房间、选人、查人、加载页和分队。可在设置中开关具体标签。评分参考近 60 天内最多 200 场有效海克斯大乱斗匹配，排除自定义、提前投降、重复和不足 5 分钟的对局。少于 40 局或参照不足时，「≈」表示暂估，样本越少越接近 50。完全没有有效资料时个人评分待定，分队按 50 分处理。该分数供朋友组队参考，与官方段位无关。
 
@@ -55,6 +55,8 @@
 - 小组收到本人的评分摘要和已登记内战的核对数据，包括组内代号、对局指纹、赛前评分、胜负、时长及双方击杀汇总。熟人仍可能认出组内代号。小组不会收到游戏账号标识、昵称、登录凭据、聊天或完整结算单。
 ## Discord 播报只需绑定一次
 
+**2.0.10 修复了连续对局漏报。** 上一局等待语音或网络重试时，下一局照常提交。提前回大厅也没关系，保持助手运行，它会继续等待本局战绩，最长 15 分钟。已在 2.0.9 验证过的账号无需重新绑定。
+
 **2.0.9 修复了托子小警察验证失败的问题。** 新版使用[托子官方插件的接口](https://github.com/juaijuii/Tuoz1Companion/blob/main/tuoz1_companion.py#L57)。如果 2.0.8 显示「尚未绑定」，在这里验证一次即可。旧版 HTTPS 绑定会保留并暂停，点一次「恢复播报」才会开始发送。海克斯传令官自有播报的绑定和开关保持原样。
 
 1. 登录 League，打开「设置 → Discord 战绩播报」。选择「Tuoz1 赛后播报」或「海克斯传令官」，核对发送范围后点「验证并开启」。海克斯传令官的配对码由 Discord 中的 `/绑定` 提供。
@@ -62,7 +64,9 @@
 3. **暂停播报** 会停止发送，重启后仍保持暂停。用原账号点 **恢复播报** 即可继续。要切换服务，先暂停当前服务。两个服务可以分别保存令牌，同时只会开启一个。
 4. **解除绑定** 需要再次确认，只移除本机保存的这项绑定。如果令牌已失效，解除后再填新的有效令牌即可。在服务器上撤销授权请使用相应机器人的管理功能。
 
-![托子播报已暂停，绑定仍然保留，点击恢复播报即可继续](docs/images/hex-herald-2.0.9-reports-zh.png)
+![托子最近三局的回执示例，分别显示已播报、等待语音和分析失败](docs/images/hex-herald-2.0.10-reports-zh.png)
+
+上图使用模拟数据。播报设置显示本次运行最近三局的结算时间和状态。「已接收」表示托子已收到战报。「已播报」表示机器人已确认播报。托子没有检测到语音频道时，每分钟重试一次，最长 30 分钟。网络故障时最多重试 2 小时。暂停或退出后清空待发战报。
 
 | 播报服务 | 开启后的发送范围 |
 | --- | --- |
