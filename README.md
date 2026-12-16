@@ -1,10 +1,10 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.7](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.7)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.8](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.8)
 
 Check team stats in your League lobby, pick a champion from the bench and compare ARAM Mayhem augments above the cards in game. Hex Herald runs on its own, without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.7](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.7/HexHerald-2.0.7-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.8](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.8/HexHerald-2.0.8-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## Get started
 
@@ -41,7 +41,7 @@ In this example the right card ranks **A** for your champion, based on **6,193 g
 
 - **Settings → Data and diagnostics → Automatically update and restart the app** is on by default. Hex Herald checks at startup and every six hours. Choose **Check for a new version** to check sooner. Only the helper restarts after verification, even during queue, champion select or a game. Labels may briefly disappear.
 - Starting with 2.0.7, an open window comes to the front once on its original display and leaves keyboard focus where it was. Minimized and tray windows stay that way. Double-click the tray icon to reopen the window or right-click it to exit.
-- Versions 2.0.5 and 2.0.6 can upgrade directly. Older installations may first apply a cached update or ask you to restart. If there is no updater, use the MSI. League Forge users can update the standalone app from Apps. If you used the old Pengu plugin, install the standalone app separately and disable duplicate labels.
+- Versions 2.0.5, 2.0.6 and 2.0.7 can upgrade directly. Older installations may first apply a cached update or ask you to restart. If there is no updater, use the MSI. League Forge users can update the standalone app from Apps. If you used the old Pengu plugin, install the standalone app separately and disable duplicate labels.
 - The updater checks an Ed25519 signature and SHA-256 hashes. The EXE and MSI do not yet have Windows publisher signatures, so Windows may show an unknown publisher warning. Download from this repository's releases.
 
 ## Data and privacy
@@ -49,14 +49,23 @@ In this example the right card ranks **A** for your champion, based on **6,193 g
 - Hex Herald uses the local League client and Riot match history services. Text recognition runs locally. Screenshots are not uploaded. Settings live in `%LOCALAPPDATA%\LobbyBuddy-Rust`. A [resg.top](https://resg.top/) statistics snapshot is bundled. Refresh stats separately from app updates in **Data and diagnostics**.
 - **Group sync is off by default.** You can use **My rating** without joining a group. A host needs a private HTTPS receiver. Use a one-time invitation in Data and diagnostics, review the recipient, domain, account and scope, then authorize. The running app prioritizes post-game sync and checks for gaps every 30 minutes. Switching accounts pauses the original account's uploads. You can pause, revoke or request deletion.
 - The receiver gets your rating summary and data to validate registered custom games, including a group alias, game fingerprint, pre-game score, outcome, duration and team kill totals. Friends may recognize an alias. The group does not receive game account IDs, names, login credentials, chat or full scoreboards.
-### Do I need a Discord report token for every match?
+## Link Discord reports once
 
-**No.** Discord reporting is off by default. Only one service can be active at a time. Successfully enabling the other service clears the previous service's local token.
+**Upgrading from Hex Herald 2.0.7 or earlier? Enter a valid Tuoz1 token once in 2.0.8.** Earlier builds kept that token only for the current session. Existing Hex Herald device bindings are preserved.
 
-| Service | When to enter the token again | Data sent |
-| --- | --- | --- |
-| Tuoz1 | The token lasts for the current app session, including time in the tray. Re-enter a valid token after a full exit, an update restart or switching reports off. | Account identifiers and post-game results for all ten players |
-| Hex Herald | Windows protects the token for the current user across restarts. Turning reports off clears it. | Identifiers and results for your team in matchmaking or all ten players in a custom game |
+1. Sign in to League and open **Settings → Discord match reports**. Select **Tuoz1 match reports** or **Hex Herald**. Check what will be sent, enter your token and choose **Verify and enable**. For Hex Herald, use `/绑定` in Discord to get a pairing code.
+2. Windows encrypts the token on this PC for the current user. Quitting, restarting Windows and updating the app preserve your choice. Reports are tied to the original League account.
+3. **Pause reports** stops submissions and stays paused after a restart. Choose **Resume reports** on the same account to continue. Pause before switching services. Both can keep a binding but only one sends reports at a time.
+4. **Unlink** asks for confirmation before removing the selected local binding. If your token expires, unlink it and enter a valid replacement. Use the bot's own controls to revoke access on the server.
+
+![Paused Tuoz1 reports with a saved token and the Resume reports button](docs/images/hex-herald-2.0.8-reports-en.png)
+
+| Service | Data sent when enabled |
+| --- | --- |
+| Tuoz1 | Account identifiers and post-game results for all ten players |
+| Hex Herald | Identifiers and results for your team in matchmaking or all ten players in a custom game |
+
+Reports are off by default and separate from group sync. Tuoz1 verification sends your current game name and tag to Tuoz1 over HTTPS. Keep tokens, pairing codes and settings files out of GitHub issues.
 
 ## Legacy source and license
 
