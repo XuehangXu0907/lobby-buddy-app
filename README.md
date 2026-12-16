@@ -1,10 +1,10 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.8](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.8)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.9](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.9)
 
 Check team stats in your League lobby, pick a champion from the bench and compare ARAM Mayhem augments above the cards in game. Hex Herald runs on its own, without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.8](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.8/HexHerald-2.0.8-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.9](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.9/HexHerald-2.0.9-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## Get started
 
@@ -51,21 +51,21 @@ In this example the right card ranks **A** for your champion, based on **6,193 g
 - The receiver gets your rating summary and data to validate registered custom games, including a group alias, game fingerprint, pre-game score, outcome, duration and team kill totals. Friends may recognize an alias. The group does not receive game account IDs, names, login credentials, chat or full scoreboards.
 ## Link Discord reports once
 
-**Upgrading from Hex Herald 2.0.7 or earlier? Enter a valid Tuoz1 token once in 2.0.8.** Earlier builds kept that token only for the current session. Existing Hex Herald device bindings are preserved.
+**Tuoz1 verification in 2.0.9** uses the [official companion endpoint](https://github.com/juaijuii/Tuoz1Companion/blob/main/tuoz1_companion.py#L57). If 2.0.8 showed **Not linked**, enter a valid token once. Saved HTTPS bindings stay paused until you click **Resume reports**. Existing Hex Herald device bindings keep their previous settings.
 
 1. Sign in to League and open **Settings → Discord match reports**. Select **Tuoz1 match reports** or **Hex Herald**. Check what will be sent, enter your token and choose **Verify and enable**. For Hex Herald, use `/绑定` in Discord to get a pairing code.
 2. Windows encrypts the token on this PC for the current user. Quitting, restarting Windows and updating the app preserve your choice. Reports are tied to the original League account.
 3. **Pause reports** stops submissions and stays paused after a restart. Choose **Resume reports** on the same account to continue. Pause before switching services. Both can keep a binding but only one sends reports at a time.
 4. **Unlink** asks for confirmation before removing the selected local binding. If your token expires, unlink it and enter a valid replacement. Use the bot's own controls to revoke access on the server.
 
-![Paused Tuoz1 reports with a saved token and the Resume reports button](docs/images/hex-herald-2.0.8-reports-en.png)
+![Paused Tuoz1 reports with a saved token and the Resume reports button](docs/images/hex-herald-2.0.9-reports-en.png)
 
 | Service | Data sent when enabled |
 | --- | --- |
 | Tuoz1 | Account identifiers and post-game results for all ten players |
 | Hex Herald | Identifiers and results for your team in matchmaking or all ten players in a custom game |
 
-Reports are off by default and separate from group sync. Tuoz1 verification sends your current game name and tag to Tuoz1 over HTTPS. Keep tokens, pairing codes and settings files out of GitHub issues.
+Reports are off by default and separate from group sync. Tuoz1 uses unencrypted HTTP for the plugin token, your Riot ID and ten players' match data. These can be intercepted or changed in transit. Hex Herald's own reporting service and group sync continue to use HTTPS. Keep tokens, pairing codes and settings files out of GitHub issues.
 
 ## Legacy source and license
 

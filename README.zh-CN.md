@@ -1,10 +1,10 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.0.8 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.8)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.0.9 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.9)
 
 在 League 的房间看队友战绩、预览分队，在选人页点备选头像换英雄，进游戏后直接在海克斯卡片上方看推荐。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.0.8 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.8/HexHerald-2.0.8-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.0.9 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.9/HexHerald-2.0.9-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## 第一次使用
 
@@ -55,21 +55,21 @@
 - 小组收到本人的评分摘要和已登记内战的核对数据，包括组内代号、对局指纹、赛前评分、胜负、时长及双方击杀汇总。熟人仍可能认出组内代号。小组不会收到游戏账号标识、昵称、登录凭据、聊天或完整结算单。
 ## Discord 播报只需绑定一次
 
-**从 2.0.7 或更早的 Hex Herald 升级时，托子小警察需要再输入一次有效令牌。** 旧版只在运行期间保留托子令牌。已有的海克斯传令官设备绑定会保留。
+**2.0.9 修复了托子小警察验证失败的问题。** 新版使用[托子官方插件的接口](https://github.com/juaijuii/Tuoz1Companion/blob/main/tuoz1_companion.py#L57)。如果 2.0.8 显示「尚未绑定」，在这里验证一次即可。旧版 HTTPS 绑定会保留并暂停，点一次「恢复播报」才会开始发送。海克斯传令官自有播报的绑定和开关保持原样。
 
 1. 登录 League，打开「设置 → Discord 战绩播报」。选择「Tuoz1 赛后播报」或「海克斯传令官」，核对发送范围后点「验证并开启」。海克斯传令官的配对码由 Discord 中的 `/绑定` 提供。
 2. 绑定成功后，Windows 会按当前用户在本机加密保存令牌。完全退出、重启电脑和自动更新后会保留开关状态。换游戏账号后不会套用原账号的授权。
 3. **暂停播报** 会停止发送，重启后仍保持暂停。用原账号点 **恢复播报** 即可继续。要切换服务，先暂停当前服务。两个服务可以分别保存令牌，同时只会开启一个。
 4. **解除绑定** 需要再次确认，只移除本机保存的这项绑定。如果令牌已失效，解除后再填新的有效令牌即可。在服务器上撤销授权请使用相应机器人的管理功能。
 
-![托子播报已暂停，绑定仍然保留，点击恢复播报即可继续](docs/images/hex-herald-2.0.8-reports-zh.png)
+![托子播报已暂停，绑定仍然保留，点击恢复播报即可继续](docs/images/hex-herald-2.0.9-reports-zh.png)
 
 | 播报服务 | 开启后的发送范围 |
 | --- | --- |
 | 托子小警察（Tuoz1） | 十名玩家的账号标识和结算数据 |
 | 海克斯传令官 | 匹配己方五人，内战双方十人的账号标识和结算数据 |
 
-播报默认关闭，与内战同步分别授权。验证托子令牌时会把当前游戏名和标签通过 HTTPS 发送到 Tuoz1 核对。不要把令牌、配对码或本机设置文件发到 GitHub。
+播报默认关闭，与内战同步分别授权。托子通过明文 HTTP 接收插件令牌、当前 Riot ID、十人的账号标识和结算数据，传输内容可能被截取或篡改。海克斯传令官自有播报与朋友同步继续使用 HTTPS。不要把令牌、配对码或本机设置文件发到 GitHub。
 
 ## 旧版源码和许可
 
