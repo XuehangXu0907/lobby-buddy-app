@@ -1,10 +1,10 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.0.16 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.16)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.0.17 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.17)
 
-在 League 的房间看队友战绩、预览分队，在选人页点备选头像换英雄，进游戏后直接在海克斯卡片上方看推荐。无需安装 Pengu Loader。
+在 League 房间看队友战绩、预览分队，在选人页点备选头像换英雄。进游戏后，海克斯卡片上方会显示推荐，打开商店还能查看当前英雄的出装建议。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.0.16 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.16/HexHerald-2.0.16-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.0.17 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.17/HexHerald-2.0.17-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## 第一次使用
 
@@ -29,6 +29,15 @@
 - 玩佛耶戈时，附身和回到本体都会保留已选海克斯，推荐继续按佛耶戈计算。如果附身时才启动助手，且客户端暂时无法提供本局阵容，回到本体后会自动校正。
 - 某张卡没显示时，先把鼠标移开，等刷新动画结束，再检查「设置 → 局内推荐与识别」的语言是否和游戏一致。切走焦点后会继续尝试识别。最小化、独占全屏或画面被遮挡时可能无法显示。
 
+## 在商店看出装推荐
+
+在海克斯大乱斗中打开商店，查看当前英雄的出门装、下一件、备选装备和鞋子。买入、卖出或撤销购买后，推荐会随背包变化。关闭商店后推荐条收起。购买由你手动完成。
+
+推荐使用 [ResG](https://www.resg.top/) 的全站「前 10%」分组，再按英雄和已购装备筛选。局数表示对应路线或单件装备的样本量。这个筛选只影响出装，选人胜率、海克斯推荐和 SIDO 评分沿用原有算法。
+
+- 在「设置 → 局内推荐与识别」开关「商店装备推荐（ResG 前 10%）」。
+- 在「设置 → 数据与诊断」分别查看英雄与海克斯统计、出装数据的版本和日期。新安装默认每天检查，升级保留原设置。点「更新数据」可立即检查。断网时继续使用本地可用的最新数据。
+
 ## 在 League 里操作
 
 | 阶段 | 可以做什么 |
@@ -38,9 +47,9 @@
 | 加载页 | 在姓名下方看胜率、KDA、评分和马名。名字接近卡片两侧时会扩大识别范围。最多显示双方十人，只标记已核实的公开身份。进入地图后隐藏。 |
 | 查人 | 在助手按 Ctrl+K，或在 League 里点「查人邀请」。确认名字后先显示近期战绩和暂估分，资料读完后自动更新。查人、房间悬停和队友详情都能查看八维雷达图。 |
 
-**2.0.16 选人卡片**会一起读取标题，减少 VI（蔚）等短英雄名漏显示胜率的情况。League 已返回完整候选名单时，只在其他卡片均匹配且剩余英雄唯一时补全。很窄的窗口常驻胜率，悬停可看选取率。
+**选人卡片**会一起读取标题，减少 VI（蔚）等短英雄名漏显示胜率的情况。League 已返回完整候选名单时，只在其他卡片均匹配且剩余英雄唯一时补全。很窄的窗口常驻胜率，悬停可看选取率。
 
-**选人胜率**按 League 返回的英雄 ID 查询。队友和备选头像下方的胜率无需悬停，其他人换英雄时，位置没变的标签会保留。助手会核对头像位置，需要识别文字时只读取卡片或队友名称区域。助手使用简体中文且 League 使用马来西亚中文时，173 位英雄的名字和称号会跟随客户端显示。
+**选人胜率**按 League 返回的英雄 ID 查询。2.0.17 修复了多个备选头像同时变暗时部分胜率消失的问题。队友和备选头像下方的胜率无需悬停。其他人换英雄时，位置没变的标签会保留。助手会核对头像位置，需要识别文字时只读取卡片或队友名称区域。助手使用简体中文且 League 使用马来西亚中文时，173 位英雄的名字和称号会跟随客户端显示。
 
 **SIDO 是默认评分**，用于房间、选人、查人、加载页和自动分队。2.0.14 已移除 V3.3，原来使用它的用户会自动转到 SIDO。手动选过 V3.2 的用户保留原选择。升级不改变显示开关。在「设置 → 房间与匹配 → 评分版本」可以切换 SIDO 和 V3.2，切换后请重新生成分队预览。
 
