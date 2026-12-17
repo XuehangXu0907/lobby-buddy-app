@@ -1,10 +1,10 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.0.14 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.14)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.0.15 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.15)
 
 在 League 的房间看队友战绩、预览分队，在选人页点备选头像换英雄，进游戏后直接在海克斯卡片上方看推荐。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.0.14 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.14/HexHerald-2.0.14-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.0.15 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.15/HexHerald-2.0.15-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## 第一次使用
 
@@ -37,6 +37,8 @@
 | 选人 | 看队友战绩、英雄和备选胜率。点击已识别的备选头像即可尝试换英雄，每次点击只请求一次，结果由 League 决定。 |
 | 加载页 | 在姓名下方看胜率、KDA、评分和马名。名字接近卡片两侧时会扩大识别范围。最多显示双方十人，只标记已核实的公开身份。进入地图后隐藏。 |
 | 查人 | 在助手按 Ctrl+K，或在 League 里点「查人邀请」。确认名字后先显示近期战绩和暂估分，资料读完后自动更新。查人、房间悬停和队友详情都能查看八维雷达图。 |
+
+**2.0.15 选人胜率**按 League 返回的英雄 ID 查询。队友和备选头像下方的胜率无需悬停，其他人换英雄时，位置没变的标签会保留。助手会核对头像位置，需要识别文字时只读取卡片或队友名称区域。助手使用简体中文且 League 使用马来西亚中文时，173 位英雄的名字和称号会跟随客户端显示。
 
 **SIDO 是默认评分**，用于房间、选人、查人、加载页和自动分队。2.0.14 已移除 V3.3，原来使用它的用户会自动转到 SIDO。手动选过 V3.2 的用户保留原选择。升级不改变显示开关。在「设置 → 房间与匹配 → 评分版本」可以切换 SIDO 和 V3.2，切换后请重新生成分队预览。
 
