@@ -1,10 +1,10 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.12](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.12)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.13](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.13)
 
 Check team stats in your League lobby, pick a champion from the bench and compare ARAM Mayhem augments above the cards in game. Hex Herald runs on its own, without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.12](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.12/HexHerald-2.0.12-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.13](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.13/HexHerald-2.0.13-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## Get started
 
@@ -38,7 +38,9 @@ In this example the right card ranks **A** for your champion, based on **6,193 g
 | Loading screen | Check win rate, KDA, score and tier under verified public names on both teams. The reader now fits wide names near the edges of a card. Labels disappear on entering the map. |
 | Player lookup | Press Ctrl+K or open the League search and invite control. Recent stats and an initial estimate appear as results arrive. Open the eight-axis chart in search, lobby hover cards or teammate details. |
 
-**V3.2** is the default player rating for the lobby, champion select, search, loading screen and team balancing. You can choose which labels to show. It uses up to 200 eligible ARAM Mayhem games from the last 60 days, excluding custom games, early surrenders, duplicates and games under five minutes. With fewer than 40 games or insufficient reference data, **≈** marks a provisional score. Less evidence pulls estimates toward 50. With no usable data the individual stays unrated and team balancing uses 50. The score is a guide for friends, separate from your League rank.
+**V3.3** is the default player rating for the lobby, champion select, search, loading screen and team balancing. Select V3.2 in **Settings → Lobby and queue → Rating model** to compare. Changing the model clears the previous team preview. Turn off **Score and tier** under **Loading screen** to keep only win rate and KDA. Your display preferences carry over when you update. It uses up to 200 eligible ARAM Mayhem games from the last 60 days, excluding custom games, early surrenders, duplicates and games under five minutes. With fewer than 40 games or insufficient reference data, **≈** marks a provisional score. Less evidence pulls estimates toward 50. With no usable data the individual stays unrated and team balancing uses 50. The score is a guide for friends, separate from your League rank.
+
+V3.3 gives more credit to standout performances. Damage and kills share a bonus. Taking damage earns more credit when you also participate in takedowns or control enemies. All performances are recalibrated against similar games, so individual scores may rise or fall. The same tier thresholds apply.
 
 The eight outer values compare your performance with your teammates, with 50 as the team average. The center score compares performances by champion and role, separately for wins and losses, and reflects the mix of champions you recently played.
 

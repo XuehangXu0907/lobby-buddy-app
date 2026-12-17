@@ -1,10 +1,10 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.0.12 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.12)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.0.13 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.13)
 
 在 League 的房间看队友战绩、预览分队，在选人页点备选头像换英雄，进游戏后直接在海克斯卡片上方看推荐。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.0.12 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.12/HexHerald-2.0.12-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.0.13 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.13/HexHerald-2.0.13-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## 第一次使用
 
@@ -38,7 +38,9 @@
 | 加载页 | 在姓名下方看胜率、KDA、评分和马名。名字接近卡片两侧时会扩大识别范围。最多显示双方十人，只标记已核实的公开身份。进入地图后隐藏。 |
 | 查人 | 在助手按 Ctrl+K，或在 League 里点「查人邀请」。确认名字后先显示近期战绩和暂估分，资料读完后自动更新。查人、房间悬停和队友详情都能查看八维雷达图。 |
 
-**V3.2 评分** 默认用于房间、选人、查人、加载页和分队。可在设置中开关具体标签。评分参考近 60 天内最多 200 场有效海克斯大乱斗匹配，排除自定义、提前投降、重复和不足 5 分钟的对局。少于 40 局或参照不足时，「≈」表示暂估，样本越少越接近 50。完全没有有效资料时个人评分待定，分队按 50 分处理。该分数供朋友组队参考，与官方段位无关。
+**V3.3 评分** 默认用于房间、选人、查人、加载页和分队。在「设置 → 房间与匹配 → 评分版本」可以切换到 V3.2 对照。切换后请重新生成分队预览。关闭「加载页 → 评分和马名」可只显示胜率和 KDA。升级保留已有的显示开关。评分参考近 60 天内最多 200 场有效海克斯大乱斗匹配，排除自定义、提前投降、重复和不足 5 分钟的对局。少于 40 局或参照不足时，「≈」表示暂估，样本越少越接近 50。完全没有有效资料时个人评分待定，分队按 50 分处理。该分数供朋友组队参考，与官方段位无关。
+
+V3.3 给突出的单项表现更多加分。输出和击杀合并计算额外奖励，前排承伤结合参团和控制评估。每局都会参照类似对局重新校准，个人分数可能升也可能降，马名分界保持不变。
 
 雷达图外圈的八项数值以同队平均 50 为参照。中心的综合分会参考同英雄、同职业在胜局和败局中的表现，再结合你近期实际使用的英雄计算。
 
