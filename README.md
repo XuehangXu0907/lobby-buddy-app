@@ -1,10 +1,10 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.11](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.11)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.12](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.12)
 
 Check team stats in your League lobby, pick a champion from the bench and compare ARAM Mayhem augments above the cards in game. Hex Herald runs on its own, without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.11](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.11/HexHerald-2.0.11-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.12](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.12/HexHerald-2.0.12-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## Get started
 
@@ -14,7 +14,7 @@ Check team stats in your League lobby, pick a champion from the bench and compar
 
 Enter `Name#Tag` on the home screen and press Enter to look up a player. The team preview, champion select, augment guide and settings share one **390 × 414** window. Press Esc to go back. Drag an edge to resize. The pin keeps the window on top without resizing it.
 
-![Hex Herald 2.0.11 home screen with player search, augment guide and quick settings](docs/images/hex-herald-2.0.11-home-en.png)
+![Hex Herald home screen with player search, augment guide and quick settings](docs/images/hex-herald-2.0.11-home-en.png)
 
 **Share** copies the latest EXE link, without your account, game history or pairing code. The **Bug** button lets you write a description. Choose **Copy report** to keep it local. Only **Submit publicly** sends your text and app version to the feedback service, which creates a public GitHub issue without requiring you to sign in. Leave out private details and credentials.
 
@@ -35,12 +35,14 @@ In this example the right card ranks **A** for your champion, based on **6,193 g
 | --- | --- |
 | Lobby and queue | Use the upper-right controls to find and invite players, see the team and preview custom teams before posting them. While waiting, see win rate, KDA and your record as teammates. Lobby labels hide when you open the Mayhem scoreboard. |
 | Champion select | Compare ally stats, champion win rates and bench options. Click a recognized bench portrait to request one swap. League decides if it succeeds. |
-| Loading screen | See win rate, KDA, score and tier below verified public names on both teams, up to ten players. Labels disappear on entering the map. |
+| Loading screen | Check win rate, KDA, score and tier under verified public names on both teams. The reader now fits wide names near the edges of a card. Labels disappear on entering the map. |
 | Player lookup | Press Ctrl+K or open the League search and invite control. Recent stats and an initial estimate appear as results arrive. Open the eight-axis chart in search, lobby hover cards or teammate details. |
 
 **V3.2** is the default player rating for the lobby, champion select, search, loading screen and team balancing. You can choose which labels to show. It uses up to 200 eligible ARAM Mayhem games from the last 60 days, excluding custom games, early surrenders, duplicates and games under five minutes. With fewer than 40 games or insufficient reference data, **≈** marks a provisional score. Less evidence pulls estimates toward 50. With no usable data the individual stays unrated and team balancing uses 50. The score is a guide for friends, separate from your League rank.
 
 The eight outer values compare your performance with your teammates, with 50 as the team average. The center score compares performances by champion and role, separately for wins and losses, and reflects the mix of champions you recently played.
+
+For **damage** on a five-player team, dealing 20% of your team’s damage to champions earns 50 points for that game. A 32% share earns 80 points. A share of 40% or more earns 100. The profile averages these individual game scores, halving the weight every 20 games back.
 
 ## Updates and window behavior
 

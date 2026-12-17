@@ -1,10 +1,10 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.0.11 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.11)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.0.12 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.12)
 
 在 League 的房间看队友战绩、预览分队，在选人页点备选头像换英雄，进游戏后直接在海克斯卡片上方看推荐。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.0.11 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.11/HexHerald-2.0.11-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.0.12 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.12/HexHerald-2.0.12-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## 第一次使用
 
@@ -14,7 +14,7 @@
 
 在 **390 × 414** 的小窗里输入 `名字#标签`，按回车查战绩。分队、选人、海克斯图鉴和设置都在这个窗口里打开。按 Esc 返回，拖动边框可以调整大小。图钉只控制置顶。
 
-![海克斯传令官 2.0.11 首页，可直接查玩家、看图鉴和调整常用设置](docs/images/hex-herald-2.0.11-home-zh.png)
+![海克斯传令官 首页，可直接查玩家、看图鉴和调整常用设置](docs/images/hex-herald-2.0.11-home-zh.png)
 
 点 **分享** 复制最新版免安装下载链接，链接里没有账号、战绩或配对码。点 **反馈** 可以先写描述，选「复制反馈」保留在本机。只有点「提交并公开」才会由反馈服务创建公开的 GitHub Issue，无需登录。请勿填写隐私信息或密钥。
 
@@ -35,12 +35,14 @@
 | --- | --- |
 | 房间和排队 | 在房间右上方查人、邀请、看全队战绩。自定义房间可预览分队，确认后再发名单。排队时看队友胜率、KDA 和「与你同队」的胜负。 打开海克斯战绩计分板时会自动隐藏房间标签。 |
 | 选人 | 看队友战绩、英雄和备选胜率。点击已识别的备选头像即可尝试换英雄，每次点击只请求一次，结果由 League 决定。 |
-| 加载页 | 在姓名下方看胜率、KDA、评分和马名。最多显示双方十人，只标记已核实的公开身份。进入地图后隐藏。 |
+| 加载页 | 在姓名下方看胜率、KDA、评分和马名。名字接近卡片两侧时会扩大识别范围。最多显示双方十人，只标记已核实的公开身份。进入地图后隐藏。 |
 | 查人 | 在助手按 Ctrl+K，或在 League 里点「查人邀请」。确认名字后先显示近期战绩和暂估分，资料读完后自动更新。查人、房间悬停和队友详情都能查看八维雷达图。 |
 
 **V3.2 评分** 默认用于房间、选人、查人、加载页和分队。可在设置中开关具体标签。评分参考近 60 天内最多 200 场有效海克斯大乱斗匹配，排除自定义、提前投降、重复和不足 5 分钟的对局。少于 40 局或参照不足时，「≈」表示暂估，样本越少越接近 50。完全没有有效资料时个人评分待定，分队按 50 分处理。该分数供朋友组队参考，与官方段位无关。
 
 雷达图外圈的八项数值以同队平均 50 为参照。中心的综合分会参考同英雄、同职业在胜局和败局中的表现，再结合你近期实际使用的英雄计算。
+
+以五人队的**输出**为例，单局对英雄伤害占全队的 20% 得 50 分，32% 得 80 分，40% 及以上得 100 分。个人详情先按单局计算，再对多局加权，每往前 20 局权重减半。
 
 | 显示分数 | 65 及以上 | 60–64 | 55–59 | 50–54 | 低于 50 |
 | --- | --- | --- | --- | --- | --- |
