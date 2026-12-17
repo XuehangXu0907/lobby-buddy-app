@@ -1,10 +1,10 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.0.10 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.10)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.0.11 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.11)
 
 在 League 的房间看队友战绩、预览分队，在选人页点备选头像换英雄，进游戏后直接在海克斯卡片上方看推荐。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.0.10 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.10/HexHerald-2.0.10-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.0.11 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.11/HexHerald-2.0.11-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## 第一次使用
 
@@ -12,9 +12,11 @@
 2. 登录 League，把游戏设为**无边框**或**窗口**模式。助手会检查 Windows 文字识别语言、WebView2 和 Visual C++ x64。缺少组件时按提示确认下载，Windows 可能要求管理员批准。
 3. 首次安装或从 Lobby Buddy 首次升级后，空闲时会显示三步教程。可以先预览，点「保存并完成」应用设置。以后从齿轮里的「新手教程」重新打开。
 
-![海克斯传令官顶栏，分享在反馈问题左侧](docs/images/hex-herald-2.0.7-header-zh.png)
+在 **390 × 414** 的小窗里输入 `名字#标签`，按回车查战绩。分队、选人、海克斯图鉴和设置都在这个窗口里打开。按 Esc 返回，拖动边框可以调整大小。图钉只控制置顶。
 
-点 **分享** 复制最新版免安装下载链接，链接里没有账号、战绩或配对码。点 **反馈问题** 可以先写描述，选「复制反馈」保留在本机。只有点「提交并公开」才会由反馈服务创建公开的 GitHub Issue，无需登录。请勿填写隐私信息或密钥。
+![海克斯传令官 2.0.11 首页，可直接查玩家、看图鉴和调整常用设置](docs/images/hex-herald-2.0.11-home-zh.png)
+
+点 **分享** 复制最新版免安装下载链接，链接里没有账号、战绩或配对码。点 **反馈** 可以先写描述，选「复制反馈」保留在本机。只有点「提交并公开」才会由反馈服务创建公开的 GitHub Issue，无需登录。请勿填写隐私信息或密钥。
 
 ## 读懂海克斯推荐
 
@@ -24,6 +26,7 @@
 
 - 整组候选识别完成、样本足够时才会标金。评级结合胜率和样本量，小样本的微弱优势会打折。单卡至少需要 30 局，组合至少需要 100 局。
 - 没有持有卡时，上方提示推荐搭配。有持有卡时，青色提示联动，珊瑚红提示冲突。刷新或关闭搭配提示时，下面的评级、局数和推荐保持对齐。
+- 玩佛耶戈时，附身和回到本体都会保留已选海克斯，推荐继续按佛耶戈计算。如果附身时才启动助手，且客户端暂时无法提供本局阵容，回到本体后会自动校正。
 - 某张卡没显示时，先把鼠标移开，等刷新动画结束，再检查「设置 → 局内推荐与识别」的语言是否和游戏一致。切走焦点后会继续尝试识别。最小化、独占全屏或画面被遮挡时可能无法显示。
 
 ## 在 League 里操作
@@ -36,6 +39,8 @@
 | 查人 | 在助手按 Ctrl+K，或在 League 里点「查人邀请」。确认名字后先显示近期战绩和暂估分，资料读完后自动更新。查人、房间悬停和队友详情都能查看八维雷达图。 |
 
 **V3.2 评分** 默认用于房间、选人、查人、加载页和分队。可在设置中开关具体标签。评分参考近 60 天内最多 200 场有效海克斯大乱斗匹配，排除自定义、提前投降、重复和不足 5 分钟的对局。少于 40 局或参照不足时，「≈」表示暂估，样本越少越接近 50。完全没有有效资料时个人评分待定，分队按 50 分处理。该分数供朋友组队参考，与官方段位无关。
+
+雷达图外圈的八项数值以同队平均 50 为参照。中心的综合分会参考同英雄、同职业在胜局和败局中的表现，再结合你近期实际使用的英雄计算。
 
 | 显示分数 | 65 及以上 | 60–64 | 55–59 | 50–54 | 低于 50 |
 | --- | --- | --- | --- | --- | --- |

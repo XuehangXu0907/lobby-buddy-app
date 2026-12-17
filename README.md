@@ -1,10 +1,10 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.10](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.10)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.11](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.11)
 
 Check team stats in your League lobby, pick a champion from the bench and compare ARAM Mayhem augments above the cards in game. Hex Herald runs on its own, without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.10](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.10/HexHerald-2.0.10-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.11](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.11/HexHerald-2.0.11-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## Get started
 
@@ -12,9 +12,11 @@ Check team stats in your League lobby, pick a champion from the bench and compar
 2. Sign in to League and set the game to **Borderless** or **Windowed**. Hex Herald checks for Windows text recognition, WebView2 and the Visual C++ x64 runtime. If a component is missing, confirm the download. Windows may ask for administrator approval.
 3. On a first install or your first upgrade from Lobby Buddy, a three-step guide appears when you are idle. Preview the settings before saving. Reopen **Quick setup** from the gear menu at any time.
 
-![The Hex Herald toolbar with Share next to Report a bug](docs/images/hex-herald-2.0.7-header-en.png)
+Enter `Name#Tag` on the home screen and press Enter to look up a player. The team preview, champion select, augment guide and settings share one **390 × 414** window. Press Esc to go back. Drag an edge to resize. The pin keeps the window on top without resizing it.
 
-**Share** copies the latest EXE link, without your account, game history or pairing code. **Report a bug** lets you write a description. Choose **Copy report** to keep it local. Only **Submit publicly** sends your text and app version to the feedback service, which creates a public GitHub issue without requiring you to sign in. Leave out private details and credentials.
+![Hex Herald 2.0.11 home screen with player search, augment guide and quick settings](docs/images/hex-herald-2.0.11-home-en.png)
+
+**Share** copies the latest EXE link, without your account, game history or pairing code. The **Bug** button lets you write a description. Choose **Copy report** to keep it local. Only **Submit publicly** sends your text and app version to the feedback service, which creates a public GitHub issue without requiring you to sign in. Leave out private details and credentials.
 
 ## Reading the cards
 
@@ -24,6 +26,7 @@ In this example the right card ranks **A** for your champion, based on **6,193 g
 
 - A gold pick appears once the whole offer has been read and enough data is available. The rating takes sample size into account. A small lead from a few games gets less weight. An individual augment needs at least 30 games, a pair at least 100.
 - Before your first pick, the upper row suggests a partner. Once you have augments, look for teal synergy or coral conflict tips. Ratings and game counts stay aligned when you reroll or turn tips off.
+- Viego keeps his augment recommendations and owned augments through possessions. If you start the app during a possession and the client cannot confirm the lineup, the app corrects the champion when Viego returns to his own body.
 - Missing a label? Move the pointer away, wait for the reroll to finish and check the recognition language in Settings. The app keeps trying when focus moves away. Minimizing the game, exclusive fullscreen and obscured cards can prevent recognition.
 
 ## In League
@@ -36,6 +39,8 @@ In this example the right card ranks **A** for your champion, based on **6,193 g
 | Player lookup | Press Ctrl+K or open the League search and invite control. Recent stats and an initial estimate appear as results arrive. Open the eight-axis chart in search, lobby hover cards or teammate details. |
 
 **V3.2** is the default player rating for the lobby, champion select, search, loading screen and team balancing. You can choose which labels to show. It uses up to 200 eligible ARAM Mayhem games from the last 60 days, excluding custom games, early surrenders, duplicates and games under five minutes. With fewer than 40 games or insufficient reference data, **≈** marks a provisional score. Less evidence pulls estimates toward 50. With no usable data the individual stays unrated and team balancing uses 50. The score is a guide for friends, separate from your League rank.
+
+The eight outer values compare your performance with your teammates, with 50 as the team average. The center score compares performances by champion and role, separately for wins and losses, and reflects the mix of champions you recently played.
 
 ## Updates and window behavior
 
