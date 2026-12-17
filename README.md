@@ -1,10 +1,10 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.15](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.15)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.16](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.16)
 
 Check team stats in your League lobby, pick a champion from the bench and compare ARAM Mayhem augments above the cards in game. Hex Herald runs on its own, without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.15](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.15/HexHerald-2.0.15-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.16](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.16/HexHerald-2.0.16-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## Get started
 
@@ -38,7 +38,9 @@ In this example the right card ranks **A** for your champion, based on **6,193 g
 | Loading screen | Check win rate, KDA, score and tier under verified public names on both teams. The reader now fits wide names near the edges of a card. Labels disappear on entering the map. |
 | Player lookup | Press Ctrl+K or open the League search and invite control. Recent stats and an initial estimate appear as results arrive. Open the eight-axis chart in search, lobby hover cards or teammate details. |
 
-**Champion select in 2.0.15** uses the champion IDs from League to look up win rates. Ally and bench labels appear without hovering and stay in place when another player swaps. Hex Herald checks portrait positions and reads card or teammate names only where needed. With the app set to Simplified Chinese and League set to Chinese (Malaysia), the app uses the local names and titles of all 173 champions.
+**Champion select in 2.0.16** reads card titles together to catch short names such as VI. If League confirms the full pool, Hex Herald can fill a single missing name by matching the other cards. On very narrow windows, hover for pick rate.
+
+**Champion select** uses the champion IDs from League to look up win rates. Ally and bench labels appear without hovering and stay in place when another player swaps. Hex Herald checks portrait positions and reads card or teammate names only where needed. With the app set to Simplified Chinese and League set to Chinese (Malaysia), the app uses the local names and titles of all 173 champions.
 
 **SIDO is the default rating** for lobbies, champion select, player search, loading cards and team balancing. Version 2.0.14 retires V3.3 and moves its users to SIDO. If you chose V3.2, your selection stays in place. Display settings are preserved. To switch, go to **Settings → Lobby and queue → Rating model** and generate a fresh team preview.
 
