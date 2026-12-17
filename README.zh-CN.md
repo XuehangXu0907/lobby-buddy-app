@@ -1,10 +1,10 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.0.13 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.13)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.0.14 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.14)
 
 在 League 的房间看队友战绩、预览分队，在选人页点备选头像换英雄，进游戏后直接在海克斯卡片上方看推荐。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.0.13 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.13/HexHerald-2.0.13-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.0.14 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.14/HexHerald-2.0.14-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## 第一次使用
 
@@ -38,11 +38,13 @@
 | 加载页 | 在姓名下方看胜率、KDA、评分和马名。名字接近卡片两侧时会扩大识别范围。最多显示双方十人，只标记已核实的公开身份。进入地图后隐藏。 |
 | 查人 | 在助手按 Ctrl+K，或在 League 里点「查人邀请」。确认名字后先显示近期战绩和暂估分，资料读完后自动更新。查人、房间悬停和队友详情都能查看八维雷达图。 |
 
-**V3.3 评分** 默认用于房间、选人、查人、加载页和分队。在「设置 → 房间与匹配 → 评分版本」可以切换到 V3.2 对照。切换后请重新生成分队预览。关闭「加载页 → 评分和马名」可只显示胜率和 KDA。升级保留已有的显示开关。评分参考近 60 天内最多 200 场有效海克斯大乱斗匹配，排除自定义、提前投降、重复和不足 5 分钟的对局。少于 40 局或参照不足时，「≈」表示暂估，样本越少越接近 50。完全没有有效资料时个人评分待定，分队按 50 分处理。该分数供朋友组队参考，与官方段位无关。
+**SIDO 是默认评分**，用于房间、选人、查人、加载页和自动分队。2.0.14 已移除 V3.3，原来使用它的用户会自动转到 SIDO。手动选过 V3.2 的用户保留原选择。升级不改变显示开关。在「设置 → 房间与匹配 → 评分版本」可以切换 SIDO 和 V3.2，切换后请重新生成分队预览。
 
-V3.3 给突出的单项表现更多加分。输出和击杀合并计算额外奖励，前排承伤结合参团和控制评估。每局都会参照类似对局重新校准，个人分数可能升也可能降，马名分界保持不变。
+打开「查人 → 我的评分」可查看个人表现（60%）、队友表现（20%）和对手压制（20%）。助手根据每分钟对英雄伤害和经济在本机计算，胜率和 KDA 不另加分。权重由 Hex Herald 设定，固定搭档可能影响估计结果。
 
-雷达图外圈的八项数值以同队平均 50 为参照。中心的综合分会参考同英雄、同职业在胜局和败局中的表现，再结合你近期实际使用的英雄计算。
+SIDO 使用近 60 天内最多 200 场有效海克斯大乱斗匹配中的完整十人结算，排除自定义、提前投降、重复和不足 5 分钟的对局。完整记录不足 40 场或战绩未读全时，「≈」表示暂估。没有可用数据的玩家评分待定，分队按 50 分计算。朋友同步的数据范围保持不变。
+
+雷达图外圈的八项数值以同队平均 50 为参照，中心显示所选模型的综合分。马名分界不变。关闭「加载页 → 评分和马名」可只显示胜率和 KDA。
 
 以五人队的**输出**为例，单局对英雄伤害占全队的 20% 得 50 分，32% 得 80 分，40% 及以上得 100 分。个人详情先按单局计算，再对多局加权，每往前 20 局权重减半。
 
