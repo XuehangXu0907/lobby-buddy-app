@@ -1,10 +1,10 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.17](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.17)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.18](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.18)
 
 Check team stats in the League lobby and click a bench portrait to request a swap. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.17](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.17/HexHerald-2.0.17-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.18](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.18/HexHerald-2.0.18-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## Get started
 
@@ -44,10 +44,12 @@ The app uses the site-wide **top 10%** filter on [ResG](https://www.resg.top/) b
 | --- | --- |
 | Lobby and queue | Use the upper-right controls to find and invite players, see the team and preview custom teams before posting them. While waiting, see win rate, KDA and your record as teammates. Lobby labels hide when you open the Mayhem scoreboard. |
 | Champion select | Compare ally stats, champion win rates and bench options. Click a recognized bench portrait to request one swap. League decides if it succeeds. |
-| Loading screen | Check win rate, KDA, score and tier under verified public names on both teams. The reader now fits wide names near the edges of a card. Labels disappear on entering the map. |
+| Loading screen | Each card is matched to a verified public player on either team. The first results show the match count, win rate and KDA. Scores and tiers appear when the full history arrives. Unverified cards keep their original titles. Labels disappear on entering the map. |
 | Player lookup | Press Ctrl+K or open the League search and invite control. Recent stats and an initial estimate appear as results arrive. Open the eight-axis chart in search, lobby hover cards or teammate details. |
 
 **Hex Herald** reads card titles together to catch short names such as VI. If League confirms the full pool, Hex Herald can fill a single missing name by matching the other cards. On very narrow windows, hover for pick rate.
+
+**Loading screen fix in 2.0.18**　When the roster arrives in batches, Hex Herald checks both the name and profile icon. Comparing small areas of color helps it recognize icons that lose detail when resized. Wide names still get a wider scan.
 
 **Champion select** uses the champion IDs from League to look up win rates. Version 2.0.17 fixes missing win rates when several bench portraits dim at once. Ally and bench labels appear without hovering and stay in place when another player swaps. Hex Herald checks portrait positions and reads card or teammate names only where needed. With the app set to Simplified Chinese and League set to Chinese (Malaysia), the app uses the local names and titles of all 173 champions.
 
