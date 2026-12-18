@@ -1,10 +1,10 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.18](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.18)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.19](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.19)
 
 Check team stats in the League lobby and click a bench portrait to request a swap. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.18](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.18/HexHerald-2.0.18-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.19](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.19/HexHerald-2.0.19-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## Get started
 
@@ -31,9 +31,9 @@ In this example the right card ranks **A** for your champion, based on **6,193 g
 
 ## Item suggestions in the shop
 
-Open the shop in ARAM Mayhem to see starter items, what to build next, alternatives and boots. Suggestions follow your inventory when you buy, sell or undo a purchase. Closing the shop hides the strip. You control all purchases.
+**New in 2.0.19** · Open the ARAM Mayhem shop with an empty inventory in the first 90 seconds to compare three starter bundles. After your first purchase, the same slim strip shows three four-item builds followed by three boot choices on the right. Teal checks track what you own, including sales and undos. Closing the shop hides the strip. You make all purchases.
 
-The app uses the site-wide **top 10%** filter on [ResG](https://www.resg.top/) before matching your champion and purchases. The game count is the sample size for that build path or item. This filter only affects shop suggestions. Champion win rates, augment recommendations and SIDO ratings keep their existing calculations.
+Hex Herald ranks builds by win rate and sample size for your champion in the site-wide **top 10%** group on [ResG](https://www.resg.top/). The strip shows game counts only. Each set appears once in its highest-ranked purchase order. Starters and four-item builds require at least 30 games. When fewer than three boots meet that threshold, gray counts mark smaller samples. This filter leaves champion win rates, augment recommendations and SIDO ratings unchanged.
 
 - Toggle **Shop suggestions (ResG top 10%)** in **Settings → In-game tips and recognition**.
 - **Settings → Data and diagnostics** shows separate versions and dates for champion and augment stats and for item suggestions. New installations check daily. Upgrades preserve your setting. Select **Update** to check now. Offline, the app uses the newest valid local data.

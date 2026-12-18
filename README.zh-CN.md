@@ -1,10 +1,10 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.0.18 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.18)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.0.19 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.19)
 
 在 League 房间看队友战绩、预览分队，在选人页点备选头像换英雄。进游戏后，海克斯卡片上方会显示推荐，打开商店还能查看当前英雄的出装建议。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.0.18 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.18/HexHerald-2.0.18-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.0.19 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.19/HexHerald-2.0.19-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## 第一次使用
 
@@ -31,9 +31,9 @@
 
 ## 在商店看出装推荐
 
-在海克斯大乱斗中打开商店，查看当前英雄的出门装、下一件、备选装备和鞋子。买入、卖出或撤销购买后，推荐会随背包变化。关闭商店后推荐条收起。购买由你手动完成。
+**2.0.19** 将出装推荐收进商店上方的一行。开局 90 秒内背包为空时，先看三组出门装。买入第一件装备后，左侧同时列出三套四件装，最右侧列出三双鞋。青色勾表示已买，出售和撤销时同步更新。关店后推荐条收起，购买由你手动完成。
 
-推荐使用 [ResG](https://www.resg.top/) 的全站「前 10%」分组，再按英雄和已购装备筛选。局数表示对应路线或单件装备的样本量。这个筛选只影响出装，选人胜率、海克斯推荐和 SIDO 评分沿用原有算法。
+助手从 [ResG](https://www.resg.top/) 全站**前 10%** 的对局中筛出当前英雄，结合胜率与场数排序，界面只显示参考场数。四件套按实际购买顺序排列，相同四件只保留排名最高的顺序。出门装和四件套至少需 30 局。达标的鞋子不足三双时，灰色数字表示样本少于 30 局。选人胜率、海克斯推荐和 SIDO 评分不受影响。
 
 - 在「设置 → 局内推荐与识别」开关「商店装备推荐（ResG 前 10%）」。
 - 在「设置 → 数据与诊断」分别查看英雄与海克斯统计、出装数据的版本和日期。新安装默认每天检查，升级保留原设置。点「更新数据」可立即检查。断网时继续使用本地可用的最新数据。
