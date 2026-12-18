@@ -1,10 +1,10 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.20](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.20)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.1.0](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.1.0)
 
 Check team stats in the League lobby and click a bench portrait to request a swap. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.20](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.20/HexHerald-2.0.20-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.1.0](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.1.0/HexHerald-2.1.0-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## Get started
 
@@ -18,11 +18,23 @@ Enter `Name#Tag` on the home screen and press Enter to look up a player. The tea
 
 **Share** copies the latest EXE link, without your account, game history or pairing code. The **Bug** button lets you write a description. Choose **Copy report** to keep it local. Only **Submit publicly** sends your text and app version to the feedback service, which creates a public GitHub issue without requiring you to sign in. Leave out private details and credentials.
 
+## Checking labels in League
+
+Select the connection status at the top left, or open **Settings → Data and diagnostics → Environment and display**. Check your Windows version, League connection, window size, scaling and OCR language. Select **Check again**, return to League for a few seconds, then check the results in Hex Herald.
+
+Lobby ratings, champion select, loading stats, augment tips and shop suggestions are checked separately. Only labels matched on the foreground screen count as verified. Each row shows the latest check this session and verified vs expected labels. Loading stats and ratings are counted separately. Players without available public stats are excluded. Open the shop or an augment offer to check that screen.
+
+For a partial or unverified result, uncover League and try borderless mode in game. **Copy diagnostics** copies the environment and results locally. It excludes player data, images and tokens. Nothing is sent automatically.
+
 ## Reading the cards
 
 ![Three aligned grades with a Steel Your Heart pairing above the gold A rating on the right](docs/images/hex-herald-2.0.7-augments-en.png)
 
 In this example the right card ranks **A** for your champion, based on **6,193 games**. The gold star marks the top pick in this offer. The row above it suggests **Steel Your Heart** as a partner. The numbers illustrate the layout.
+
+**Augment details in 2.1.0**　Choose a champion in the guide, then hover an augment icon, name or game count to see its effects, win rate, pick share and sample size. The guide also shows available pair or conflict tips. Move away or press Esc to dismiss.
+
+The guide includes 240 local descriptions. For example, Clown College lists its death explosion, Deceive and Backstab separately. Pick share counts all augment selections for the chosen champion.
 
 - A gold pick appears once the whole offer has been read and enough data is available. The rating takes sample size into account. A small lead from a few games gets less weight. An individual augment needs at least 30 games, a pair at least 100.
 - Before your first pick, the upper row suggests a partner. Once you have augments, look for teal synergy or coral conflict tips. Ratings and game counts stay aligned when you reroll or turn tips off.
@@ -42,10 +54,11 @@ Hex Herald ranks builds by win rate and sample size for your champion in the sit
 
 | Stage | What you can do |
 | --- | --- |
-| Lobby and queue | Use the upper-right controls to find and invite players, see the team and preview custom teams before posting them. While waiting, see win rate, KDA and your record as teammates. Lobby labels hide when you open the Mayhem scoreboard. |
+| Lobby and queue | Find and invite players or check party stats in a regular lobby. See win rate, KDA and your record together in queue. Lobby labels hide when you open the Mayhem scoreboard. |
+| Custom lobby | Open **Split Teams** to preview or save a lineup. **Confirm & send** posts it to chat. Once teams are posted, you can switch sides or use **Send reminder** with the preview closed. Only teammates who still need to move are named. |
 | Champion select | Compare ally stats, champion win rates and bench options. Click a recognized bench portrait to request one swap. League decides if it succeeds. |
 | Loading screen | Each card is matched to a verified public player on either team. The first results show the match count, win rate and KDA. Scores and tiers appear when the full history arrives. Unverified cards keep their original titles. Labels disappear on entering the map. |
-| Player lookup | Press Ctrl+K or open the League search and invite control. Recent stats and an initial estimate appear as results arrive. Open the eight-axis chart in search, lobby hover cards or teammate details. |
+| Player lookup | Press Ctrl+K or choose **Find & invite** in a regular League lobby. Recent stats and an initial estimate appear as results arrive. Open the eight-axis chart in search, lobby hover cards or teammate details. |
 
 **Hex Herald** reads card titles together to catch short names such as VI. If League confirms the full pool, Hex Herald can fill a single missing name by matching the other cards. On very narrow windows, hover for pick rate.
 
