@@ -1,10 +1,10 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.19](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.19)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.0.20](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.0.20)
 
 Check team stats in the League lobby and click a bench portrait to request a swap. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.19](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.19/HexHerald-2.0.19-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.0.20](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.0.20/HexHerald-2.0.20-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## Get started
 
@@ -49,7 +49,7 @@ Hex Herald ranks builds by win rate and sample size for your champion in the sit
 
 **Hex Herald** reads card titles together to catch short names such as VI. If League confirms the full pool, Hex Herald can fill a single missing name by matching the other cards. On very narrow windows, hover for pick rate.
 
-**Loading screen fix in 2.0.18**　When the roster arrives in batches, Hex Herald checks both the name and profile icon. Comparing small areas of color helps it recognize icons that lose detail when resized. Wide names still get a wider scan.
+**Loading cards in 2.0.20**　Hex Herald checks skin artwork, profile icons and summoner spells locally before reading names. This helps with Korean, Vietnamese, long names and mixed scripts. Verified cards can load their stats while other cards retry. Players with hidden or duplicate names or conflicting information keep the original title.
 
 **Champion select** uses the champion IDs from League to look up win rates. Version 2.0.17 fixes missing win rates when several bench portraits dim at once. Ally and bench labels appear without hovering and stay in place when another player swaps. Hex Herald checks portrait positions and reads card or teammate names only where needed. With the app set to Simplified Chinese and League set to Chinese (Malaysia), the app uses the local names and titles of all 173 champions.
 
