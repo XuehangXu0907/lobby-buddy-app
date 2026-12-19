@@ -1,10 +1,10 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.1.1](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.1.1)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.1.2](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.1.2)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.1.1](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.1.1/HexHerald-2.1.1-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.1.2](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.1.2/HexHerald-2.1.2-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## Get started
 
@@ -17,6 +17,12 @@ Enter `Name#Tag` on the home screen and press Enter to look up a player. The tea
 ![Hex Herald home screen with player search, augment guide and quick settings](docs/images/hex-herald-2.0.11-home-en.png)
 
 **Share** copies the latest EXE link, without your account, game history or pairing code. The **Bug** button lets you write a description. Choose **Copy report** to keep it local. Only **Submit publicly** sends your text and app version to the feedback service, which creates a public GitHub issue without requiring you to sign in. Leave out private details and credentials.
+
+## Find a setting
+
+Open the gear menu. The first screen has six switches for auto-accept, the League overlay, player scores and team averages, loading screen stats, augment recommendations and item recommendations. Scroll to **Language and window** to change the app language or keep scrolling for all 25 settings.
+
+Press **Ctrl+F** in Settings and type a term such as \`swap\`, \`boots\` or \`OCR\`. If a switch needs another option enabled, you can turn it on in the same results. Press **Esc** to clear the search and return to your previous position. Press it again to go back.
 
 ## Checking labels in League
 
@@ -47,7 +53,7 @@ The guide includes 240 local descriptions. For example, Clown College lists its 
 
 Hex Herald ranks builds by win rate and sample size for your champion in the site-wide **top 10%** group on [ResG](https://www.resg.top/). The strip shows game counts only. Each set appears once in its highest-ranked purchase order. Starters and four-item builds require at least 30 games. When fewer than three boots meet that threshold, gray counts mark smaller samples. This filter leaves champion win rates, augment recommendations and SIDO ratings unchanged.
 
-- Toggle **Shop suggestions (ResG top 10%)** in **Settings → In-game tips and recognition**.
+- Turn **Item recommendations** on or off under **Settings → Quick settings**.
 - **Settings → Data and diagnostics** shows separate versions and dates for champion and augment stats and for item suggestions. New installations check daily. Upgrades preserve your setting. Select **Update** to check now. Offline, the app uses the newest valid local data.
 
 ## In League
@@ -66,13 +72,13 @@ Hex Herald ranks builds by win rate and sample size for your champion in the sit
 
 **Champion select** uses the champion IDs from League to look up win rates. Version 2.0.17 fixes missing win rates when several bench portraits dim at once. Ally and bench labels appear without hovering and stay in place when another player swaps. Hex Herald checks portrait positions and reads card or teammate names only where needed. With the app set to Simplified Chinese and League set to Chinese (Malaysia), the app uses the local names and titles of all 173 champions.
 
-**SIDO is the default rating** for lobbies, champion select, player search, loading cards and team balancing. Version 2.0.14 retires V3.3 and moves its users to SIDO. If you chose V3.2, your selection stays in place. Display settings are preserved. To switch, go to **Settings → Lobby and queue → Rating model** and generate a fresh team preview.
+**SIDO is the default rating** for lobbies, champion select, player search, loading cards and team balancing. Version 2.0.14 retires V3.3 and moves its users to SIDO. If you chose V3.2, your selection stays in place. Display settings are preserved. To switch, go to **Settings → Lobby and teams → Rating model** and generate a fresh team preview.
 
 Under **Find players → My rating**, you can see personal performance (60%), allied performance (20%) and opponent suppression (20%). Hex Herald estimates these components locally from damage to champions and gold per minute. Win rate and KDA earn no extra points. The weights are specific to Hex Herald. Regular teammates can affect the estimates.
 
 SIDO uses complete ten-player scoreboards from up to 200 eligible ARAM Mayhem matches over the last 60 days. Custom games, early surrenders, duplicates and games under five minutes are excluded. With fewer than 40 complete games or a partial history, **≈** marks an estimate. Players with no usable data stay unrated and count as 50 for balancing. Group sync has not changed.
 
-The eight outer values on the radar compare your performance with your teammates, with 50 as the team average. The center uses the selected rating model. Tier thresholds stay the same. Turn off **Score and tier** under **Loading screen** to keep just win rate and KDA.
+The eight outer values on the radar compare your performance with your teammates, with 50 as the team average. The center uses the selected rating model. Tier thresholds stay the same. Turn off **Loading scores and tiers** under **Champion select and loading** to keep just win rate and KDA.
 
 For **damage** on a five-player team, dealing 20% of your team’s damage to champions earns 50 points for that game. A 32% share earns 80 points. A share of 40% or more earns 100. The profile averages these individual game scores, halving the weight every 20 games back.
 
