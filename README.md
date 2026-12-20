@@ -1,10 +1,10 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.1.9](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.1.9)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.1.10](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.1.10)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.1.9](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.1.9/HexHerald-2.1.9-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.1.10](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.1.10/HexHerald-2.1.10-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## Get started
 
@@ -20,7 +20,12 @@ Enter `Name#Tag` on the home screen and press Enter to look up a player. The tea
 
 ## Find a setting
 
-Open the gear menu. The first screen has six switches for auto-accept, the League overlay, player scores and team averages, loading screen stats, augment recommendations and item recommendations. Scroll to **Language and window** to change the app language or keep scrolling for all 25 settings.
+Open the gear menu for **Quick settings**. The eight switches cover auto-accept, the League overlay, player scores and team averages, loading screen stats, augment recommendations, item recommendations, and the two startup options. Scroll down for **Language and window** and all other settings.
+
+- **Start with Windows** launches Hex Herald when you sign in to your Windows account.
+- **Start in the system tray** hides the window on launch. Double-click the tray icon or open Hex Herald again to bring it back. **Close to tray** controls what happens when you close the window.
+
+Enable both for a quiet launch at sign-in. Both default to off for a new installation. Upgrades consolidate recognized, enabled Lobby Buddy and Hex Herald startup entries for the current user. Entries disabled by Windows stay disabled. To re-enable them, open **Windows Settings → Apps → Startup**. Automatic updates preserve the current window state.
 
 Press **Ctrl+F** in Settings and type a term such as \`swap\`, \`boots\` or \`OCR\`. If a switch needs another option enabled, you can turn it on in the same results. Press **Esc** to clear the search and return to your previous position. Press it again to go back.
 

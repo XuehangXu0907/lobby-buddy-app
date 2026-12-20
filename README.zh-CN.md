@@ -1,10 +1,10 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.1.9 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.1.9)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.1.10 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.1.10)
 
 在 League 组队房间的顶栏查战绩、邀请玩家，在自定义房间预览分队、提醒换边。进游戏后，海克斯卡片上方会显示推荐，打开商店还能查看当前英雄的出装建议。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.1.9 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.1.9/HexHerald-2.1.9-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.1.10 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.1.10/HexHerald-2.1.10-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## 第一次使用
 
@@ -20,7 +20,12 @@
 
 ## 快速找到设置
 
-点右上角齿轮，第一屏就能调整自动接受对局、League 界面显示、玩家评分与队伍均分、加载页战绩、海克斯推荐和商店出装推荐。向下滚动到「语言与窗口」可切换界面语言。全部 25 项设置都能通过滚动查看。
+点右上角齿轮，在「常用设置」可调整自动接受对局、League 界面显示、玩家评分与队伍均分、加载页战绩、海克斯推荐、商店出装推荐和两项启动设置。向下滚动可切换语言或查看其他选项。
+
+- **开机自启**　登录当前 Windows 账户后自动运行助手。
+- **启动后最小化到托盘**　启动时隐藏主窗口。双击托盘图标或再次打开助手即可恢复。「关闭后留在托盘」单独控制点击关闭按钮时的行为。
+
+想随 Windows 静默启动，两个开关一起打开即可。全新安装默认都关闭。升级时会把当前用户已启用、能核实属于 Lobby Buddy 或 Hex Herald 的启动项合并成一个入口。Windows 已禁用的项目保持禁用，可在「Windows 设置 → 应用 → 启动」重新启用。自动更新重启时沿用更新前的窗口状态。
 
 在设置页按 **Ctrl+F** 或点搜索框，输入「换边」「备选」「出装」或「OCR」。如果目标开关是灰色的，搜索结果会一起列出需要先开启的选项。例如搜「马名」时，可以直接在结果里开启「加载页战绩」。按 **Esc** 清空搜索并回到原位置，再按一次返回。
 
