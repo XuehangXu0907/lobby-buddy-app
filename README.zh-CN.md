@@ -1,10 +1,10 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.1.6 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.1.6)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.1.7 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.1.7)
 
 在 League 组队房间的顶栏查战绩、邀请玩家，在自定义房间预览分队、提醒换边。进游戏后，海克斯卡片上方会显示推荐，打开商店还能查看当前英雄的出装建议。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.1.6 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.1.6/HexHerald-2.1.6-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.1.7 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.1.7/HexHerald-2.1.7-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## 第一次使用
 
@@ -60,7 +60,7 @@
 
 | 阶段 | 可以做什么 |
 | --- | --- |
-| 组队和排队 | 在组队房间顶栏输入 `名字#标签`，按回车或点「查战绩」。核实玩家和房间后就能点右侧的「邀请」，不必等战绩加载完。回车只查询。全队战绩仍可在助手里查看。组队和排队时，旗帜上方左侧显示胜率，中间显示评分，右侧显示 KDA。 |
+| 组队和排队 | 在组队房间顶栏输入 `名字#标签`，按回车或点「查战绩」。核实玩家和房间后就能点右侧的「邀请」，不必等战绩加载完。回车只查询。全队战绩仍可在助手里查看。战绩条位于头像徽章上方，左侧显示胜率，中间显示评分，右侧显示 KDA。 |
 | 自定义房间 | 顶栏并排显示「分队」和「提醒换边」。可以预览或保存名单，点「确认并发送」才发到聊天。两队名单都发出后，助手和顶栏的「分队」共用 20 秒冷却，期间仍可换边。「提醒换边」单独冷却 5 秒，括号里显示还需换边的其他队友人数。 |
 | 自定义房间战绩 | 两队的评分、KDA 和定位分列对齐。昵称换行时会合并两行核对，无法确认身份时留空。 |
 | 选人 | 看队友战绩、英雄和备选胜率。点击已识别的备选头像即可尝试换英雄，每次点击只请求一次，结果由 League 决定。 |
@@ -71,9 +71,9 @@
 
 每位玩家的完整战绩摘要在 3 分钟内直接复用，之后先显示再核对，本次运行最多保留 30 分钟。每局结束后自动检查本局战绩，遇到结算延迟会在后台补查约 15 分钟。自定义对局不计入实力评分。
 
-鼠标移到玩家名或战绩上即可查看详情。和队友有共同战绩时，第二行会显示「与你同队」的胜负场次。下图使用模拟数据。
+鼠标移到玩家名或战绩上即可查看详情。有共同战绩时，第二行左侧显示「与你同队」，右侧显示胜负场数，中间留给 League 的「…」菜单。下图使用模拟数据。
 
-![组队旗帜上方的评分和共同战绩示例](docs/images/hex-herald-2.1.5-party-zh.png)
+![组队旗帜上的评分和共同战绩示例](docs/images/hex-herald-2.1.7-party-zh.png)
 
 **选人卡片**会一起读取标题，减少 VI（蔚）等短英雄名漏显示胜率的情况。League 已返回完整候选名单时，只在其他卡片均匹配且剩余英雄唯一时补全。很窄的窗口常驻胜率，悬停可看选取率。
 

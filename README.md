@@ -1,10 +1,10 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.1.6](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.1.6)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.1.7](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.1.7)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.1.6](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.1.6/HexHerald-2.1.6-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.1.7](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.1.7/HexHerald-2.1.7-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## Get started
 
@@ -60,7 +60,7 @@ Hex Herald ranks builds by win rate and sample size for your champion in the sit
 
 | Stage | What you can do |
 | --- | --- |
-| Lobby and queue | Enter `Name#Tag` on the party toolbar and press Enter or click **Look up**. Click **Invite** to send an invitation once the player and room are verified, even while stats are loading. Full team stats stay in the app. The top of each party banner shows win rate on the left, rating in the center and KDA on the right. |
+| Lobby and queue | Enter `Name#Tag` on the party toolbar and press Enter or click **Look up**. Click **Invite** to send an invitation once the player and room are verified, even while stats are loading. Full team stats stay in the app. The stats sit just above each player’s crest, with win rate on the left, rating in the center and KDA on the right. |
 | Custom lobby | **Split Teams** and **Send reminder** sit side by side. Preview or save a lineup, then choose **Confirm & send** to post it to chat. Once both teams are posted, the app and toolbar share a 20-second cooldown. You can still switch sides. Reminders have a separate 5-second cooldown and name only teammates who still need to move. |
 | Player stats in custom lobbies | Scores, KDA and roles line up across both teams. Names that wrap to a second line are read together. Ambiguous matches stay blank. |
 | Champion select | Compare ally stats, champion win rates and bench options. Click a recognized bench portrait to request one swap. League decides if it succeeds. |
@@ -71,9 +71,9 @@ Hex Herald ranks builds by win rate and sample size for your champion in the sit
 
 The app reuses verified profiles for three minutes. It can show a previous result while refreshing for up to 30 minutes in the same session. After a match, it checks for the game in your history and retries for up to 15 minutes if League is slow to post the result. Custom games stay out of the rating.
 
-Hover over a player’s name or stats for details. When you have played together, the second line shows your shared wins and losses. The example below uses simulated data.
+Hover over a player’s name or stats for details. When you have played together, the second row shows your shared wins and losses and leaves the middle clear for the League menu. The example below uses simulated data.
 
-![Party banner statistics with and without a shared match history](docs/images/hex-herald-2.1.5-party-en.png)
+![Party banner statistics with and without a shared match history](docs/images/hex-herald-2.1.7-party-en.png)
 
 **Hex Herald** reads card titles together to catch short names such as VI. If League confirms the full pool, Hex Herald can fill a single missing name by matching the other cards. On very narrow windows, hover for pick rate.
 
