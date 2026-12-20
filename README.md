@@ -1,10 +1,10 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.1.8](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.1.8)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.1.9](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.1.9)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.1.8](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.1.8/HexHerald-2.1.8-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.1.9](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.1.9/HexHerald-2.1.9-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## Get started
 
@@ -43,6 +43,7 @@ In this example the right card ranks **A** for your champion, based on **6,193 g
 The guide includes 240 local descriptions. For example, Clown College lists its death explosion, Deceive and Backstab separately. Pick share counts all augment selections for the chosen champion.
 
 - A gold pick appears once the whole offer has been read and enough data is available. The rating takes sample size into account. A small lead from a few games gets less weight. An individual augment needs at least 30 games, a pair at least 100.
+- **Reroll tips** keep your best offer and mark one weaker slot **Reroll** only when the full set is identified, the button is available and enough same-rarity alternatives look stronger. No reroll is suggested if the best card is A or higher. The choice stays with you.
 - Before your first pick, the upper row suggests a partner. Once you have augments, look for teal synergy or coral conflict tips. Ratings and game counts stay aligned when you reroll or turn tips off.
 - Viego keeps his augment recommendations and owned augments through possessions. If you start the app during a possession and the client cannot confirm the lineup, the app corrects the champion when Viego returns to his own body.
 - Missing a label? Move the pointer away, wait for the reroll to finish and check the recognition language in Settings. The app keeps trying when focus moves away. Minimizing the game, exclusive fullscreen and obscured cards can prevent recognition.
@@ -52,6 +53,8 @@ The guide includes 240 local descriptions. For example, Clown College lists its 
 **New in 2.0.19** · Open the ARAM Mayhem shop with an empty inventory in the first 90 seconds to compare three starter bundles. After your first purchase, the same slim strip shows three four-item builds followed by three boot choices on the right. Teal checks track what you own, including sales and undos. Closing the shop hides the strip. You make all purchases.
 
 Hex Herald ranks builds by win rate and sample size for your champion in the site-wide **top 10%** group on [ResG](https://www.resg.top/). The strip shows game counts only. Each set appears once in its highest-ranked purchase order. Starters and four-item builds require at least 30 games. When fewer than three boots meet that threshold, gray counts mark smaller samples. This filter leaves champion win rates, augment recommendations and SIDO ratings unchanged.
+
+**Builds for your augments** gives extra weight to recorded sets that fit your chosen augments, inventory and the visible enemy lineup. Teal outlines mark matching items. With Steel Your Heart, look for Heartsteel. Back to Basics lowers the priority of unpurchased items that rely on your ultimate. Counts still describe the original paths, pooled across augments. You can switch build and reroll tips separately in **Settings → In-game tips and recognition**.
 
 - Turn **Item recommendations** on or off under **Settings → Quick settings**.
 - **Settings → Data and diagnostics** shows separate versions and dates for champion and augment stats and for item suggestions. New installations check daily. Upgrades preserve your setting. Select **Update** to check now. Offline, the app uses the newest valid local data.
@@ -85,7 +88,9 @@ Hover over a player’s name or stats for details. When you have played together
 
 **SIDO is the default rating** for lobbies, champion select, player search, loading cards and team balancing. Version 2.0.14 retires V3.3 and moves its users to SIDO. If you chose V3.2, your selection stays in place. Display settings are preserved. To switch, go to **Settings → Lobby and teams → Rating model** and generate a fresh team preview.
 
-Under **Find players → My rating**, you can see personal performance (60%), allied performance (20%) and opponent suppression (20%). Hex Herald estimates these components locally from damage to champions and gold per minute. Win rate and KDA earn no extra points. The weights are specific to Hex Herald. Regular teammates can affect the estimates.
+Under **Find player → My rating**, you can see personal performance (60%), allied performance (20%) and opponent suppression (20%). Hex Herald estimates these components locally from damage to champions and gold per minute. Win rate and KDA earn no extra points. The weights are specific to Hex Herald. Regular teammates can affect the estimates.
+
+**Rating trend** shows up to ten recent SIDO changes. Select a dot to compare the scores before and after that match and see each component’s weighted contribution. At 60 complete matches, switch to the long view for intervals starting at game 40. Earlier scores are reconstructed on this PC from the current sample and can differ from what you originally saw. No sharing is required.
 
 SIDO uses complete ten-player scoreboards from up to 200 eligible ARAM Mayhem matches over the last 60 days. Custom games, early surrenders, duplicates and games under five minutes are excluded. With fewer than 40 complete games or a partial history, **≈** marks an estimate. Players with no usable data stay unrated and count as 50 for balancing. Group sync has not changed.
 
