@@ -1,10 +1,10 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.1.10](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.1.10)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.1.11](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.1.11)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.1.10](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.1.10/HexHerald-2.1.10-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.1.11](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.1.11/HexHerald-2.1.11-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## Get started
 
@@ -79,7 +79,9 @@ Hex Herald ranks builds by win rate and sample size for your champion in the sit
 
 **Player stats** · Hex Herald reads public player information from League first. When icons uniquely identify the party banners, it skips text recognition. A returning teammate’s stats can appear while a new player’s history is loading.
 
-The app reuses verified profiles for three minutes. It can show a previous result while refreshing for up to 30 minutes in the same session. After a match, it checks for the game in your history and retries for up to 15 minutes if League is slow to post the result. Custom games stay out of the rating.
+**Custom team splits** · Hex Herald starts preparing teams as soon as the lobby has two verified players. With current ratings, switching sides needs no new history reads and a new arrival needs just one player's history. The final roster is checked again before posting to chat. If the ratings or roster changed, generate a fresh preview.
+
+The app reuses verified profiles for three minutes. It may show an older result during a refresh for up to 30 minutes in the same session. Team splits never use that fallback. After each game, Hex Herald checks the match ID and retries for up to 15 minutes if League is slow to post the result. Checks can continue into your next game. A new eligible game replaces the oldest at the 200-game limit. The last two custom games only affect teammate rotation.
 
 Hover over a player’s name or stats for details. When you have played together, the second row shows your shared wins and losses and leaves the middle clear for the League menu. The example below uses simulated data.
 
