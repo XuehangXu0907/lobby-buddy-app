@@ -1,10 +1,22 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.1.11](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.1.11)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.4](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.4)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.1.11](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.1.11/HexHerald-2.1.11-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.4](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.4/HexHerald-2.2.4-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+
+## Review a match
+
+Open **Review** on the top bar to revisit up to 20 recent ARAM Mayhem games, including custom 5v5s. The first view shows your five players. **All 10** adds the other side, with each player still compared only with their own teammates.
+
+Select a score for its breakdown. The review uses SIDO’s weights for **Personal (60 points)**, **Teamwork (20)** and **Pressure (20)**. Damage and gold per minute measure personal output. Participation and support measure teamwork. Crowd control and building damage measure pressure. Only that game's scoreboard counts. Winning gives no bonus, and the result leaves long-term SIDO ratings and team splits unchanged.
+
+## Find games you played together
+
+- Open **My matches**, look up a Riot ID or select a teammate's portrait. Each row shows the result, KDA, augments and items. **Shared matches** lets you find games as allies or opponents.
+- Select a match, then an underlined player name to follow a verified public Riot ID. Use the path at the top or press Esc to go back. History loads in batches, up to 1,000 games from the last 60 days when available from League.
+- **Tonight** tracks eligible customs with a verified pre-game lineup and result. Team splits show how reliable the available data is. You can also review past SIDO predictions, save frequent contacts, compare bench picks and explore your augment results by champion. The shop can highlight the next item based on your inventory, gold and augments.
 
 ## Get started
 
@@ -81,7 +93,7 @@ Hex Herald ranks builds by win rate and sample size for your champion in the sit
 
 **Custom team splits** · Hex Herald starts preparing teams as soon as the lobby has two verified players. With current ratings, switching sides needs no new history reads and a new arrival needs just one player's history. The final roster is checked again before posting to chat. If the ratings or roster changed, generate a fresh preview.
 
-The app reuses verified profiles for three minutes. It may show an older result during a refresh for up to 30 minutes in the same session. Team splits never use that fallback. After each game, Hex Herald checks the match ID and retries for up to 15 minutes if League is slow to post the result. Checks can continue into your next game. A new eligible game replaces the oldest at the 200-game limit. The last two custom games only affect teammate rotation.
+The app reuses verified profiles for three minutes. While refreshing, it can show a verified summary up to 30 minutes old, even after a restart on the same account. Team splits never use that fallback. After each game, Hex Herald checks the match ID and retries for up to 15 minutes if League is slow to post the result. Checks can continue into your next game. A new eligible game replaces the oldest at the 200-game limit. Team splitting uses the two most recent customs for teammate rotation. Custom matches do not count toward long-term skill.
 
 Hover over a player’s name or stats for details. When you have played together, the second row shows your shared wins and losses and leaves the middle clear for the League menu. The example below uses simulated data.
 
@@ -114,6 +126,7 @@ For **damage** on a five-player team, dealing 20% of your team’s damage to cha
 
 ## Data and privacy
 
+- Windows encrypts the local profile cache, favorites and personal records separately for each account. Exporting anonymous diagnostics creates a local file. You decide whether to share it.
 - Hex Herald uses the local League client and Riot match history services. Text recognition runs locally. Screenshots are not uploaded. Settings live in `%LOCALAPPDATA%\LobbyBuddy-Rust`. A [resg.top](https://resg.top/) statistics snapshot is bundled. Refresh stats separately from app updates in **Data and diagnostics**.
 - **Group sync is off by default.** You can use **My rating** without joining a group. A host needs a private HTTPS receiver. Use a one-time invitation in Data and diagnostics, review the recipient, domain, account and scope, then authorize. The running app prioritizes post-game sync and checks for gaps every 30 minutes. Switching accounts pauses the original account's uploads. You can pause, revoke or request deletion.
 - The receiver gets your rating summary and data to validate registered custom games, including a group alias, game fingerprint, pre-game score, outcome, duration and team kill totals. Friends may recognize an alias. The group does not receive game account IDs, names, login credentials, chat or full scoreboards.
