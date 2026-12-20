@@ -1,10 +1,10 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.1.7](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.1.7)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.1.8](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.1.8)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.1.7](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.1.7/HexHerald-2.1.7-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.1.8](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.1.8/HexHerald-2.1.8-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## Get started
 
@@ -66,6 +66,8 @@ Hex Herald ranks builds by win rate and sample size for your champion in the sit
 | Champion select | Compare ally stats, champion win rates and bench options. Click a recognized bench portrait to request one swap. League decides if it succeeds. |
 | Loading screen | Each card is matched to a verified public player on either team. The first results show the match count, win rate and KDA. Scores and tiers appear when the full history arrives. Unverified cards keep their original titles. Labels disappear on entering the map. |
 | Player lookup | Press Ctrl+K in the app or use the Riot ID field in a regular League lobby. Enter only looks up the player. Edit the ID to clear the previous result. Open the eight-axis chart in search, lobby hover cards or teammate details. |
+
+**Toolbar position** · The party toolbar sits to the left of League’s copy button. In custom lobbies, the toolbar expands to the left of the Invite button. Updating moves only toolbars that use the default position. Drag the six-dot grip to move a toolbar, or right-click it to reset that lobby type.
 
 **Player stats** · Hex Herald reads public player information from League first. When icons uniquely identify the party banners, it skips text recognition. A returning teammate’s stats can appear while a new player’s history is loading.
 
