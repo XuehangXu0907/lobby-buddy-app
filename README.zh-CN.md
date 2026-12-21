@@ -1,16 +1,20 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.2.4 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.4)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.2.5 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.5)
 
 在 League 组队房间的顶栏查战绩、邀请玩家，在自定义房间预览分队、提醒换边。进游戏后，海克斯卡片上方会显示推荐，打开商店还能查看当前英雄的出装建议。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.2.4 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.4/HexHerald-2.2.4-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.2.5 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.5/HexHerald-2.2.5-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## 看一局里谁贡献了什么
 
 在顶栏点 **复盘**，可翻看最近 20 场符合条件的海克斯大乱斗匹配和自定义内战。默认显示我方五人。切换到 **双方 10 人**，每名玩家仍只和本队队友比较。
 
-点分数看明细。单局沿用 SIDO 的贡献权重，**个人 60 分**看每分钟对英雄伤害和金币，**协作 20 分**看参团和支援，**施压 20 分**看控制和建筑伤害。只用本局结算，赢了没有额外加分。复盘分不影响长期 SIDO 评分和自动分队。
+点玩家分数可查看**个人、协作、施压**各贡献了多少分。鼠标移到具体数据上，还能看到它的权重和对总分的影响。
+
+**2.2.5** 从个人 60%、协作 20%、施压 20% 的基础权重开始计算。积极参团并保护队友或控制对手时，伤害和经济的合计权重最低可降至 30%。参团率高也能获得更多权重。多项突出时只取效果最好的一种调整，所有英雄按相同规则计分。若 League 没有返回对队友的治疗和护盾，保护项显示「—」。自身回血不计入队友保护。
+
+只用本局结算，赢了没有额外加分。复盘分不影响长期 SIDO 评分和自动分队。
 
 ## 找一起玩过的对局
 

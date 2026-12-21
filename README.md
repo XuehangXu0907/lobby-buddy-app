@@ -1,16 +1,20 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.4](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.4)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.5](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.5)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.4](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.4/HexHerald-2.2.4-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.5](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.5/HexHerald-2.2.5-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
 ## Review a match
 
 Open **Review** on the top bar to revisit up to 20 recent ARAM Mayhem games, including custom 5v5s. The first view shows your five players. **All 10** adds the other side, with each player still compared only with their own teammates.
 
-Select a score for its breakdown. The review uses SIDO’s weights for **Personal (60 points)**, **Teamwork (20)** and **Pressure (20)**. Damage and gold per minute measure personal output. Participation and support measure teamwork. Crowd control and building damage measure pressure. Only that game's scoreboard counts. Winning gives no bonus, and the result leaves long-term SIDO ratings and team splits unchanged.
+Select a player’s score to see how much **Personal**, **Teamwork** and **Pressure** contributed. Hover over a stat to see its weight and impact on the score.
+
+In **2.2.5**, the starting weights are 60% for Personal, 20% for Teamwork and 20% for Pressure. When you consistently join fights and protect allies or control opponents, damage and gold can account for as little as 30% of your score. High participation can also earn more weight. The review uses the strongest single adjustment for your performance, with the same rules for every champion. If League omits healing and shielding given to teammates, the review shows a dash for protection. Healing yourself does not count toward that stat.
+
+Only this match counts. Winning gives no bonus. The review leaves long-term SIDO ratings and automatic team splits unchanged.
 
 ## Find games you played together
 
