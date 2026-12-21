@@ -1,10 +1,14 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.5](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.5)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.6](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.6)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.5](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.5/HexHerald-2.2.5-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.6](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.6/HexHerald-2.2.6-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+
+## What changed in 2.2.6
+
+**SIDO+** now accounts for how your champions can contribute to fights. See [how the four components work](#sido-plus) or change the model in Settings.
 
 ## Review a match
 
@@ -12,9 +16,9 @@ Open **Review** on the top bar to revisit up to 20 recent ARAM Mayhem games, inc
 
 Select a player’s score to see how much **Personal**, **Teamwork** and **Pressure** contributed. Hover over a stat to see its weight and impact on the score.
 
-In **2.2.5**, the starting weights are 60% for Personal, 20% for Teamwork and 20% for Pressure. When you consistently join fights and protect allies or control opponents, damage and gold can account for as little as 30% of your score. High participation can also earn more weight. The review uses the strongest single adjustment for your performance, with the same rules for every champion. If League omits healing and shielding given to teammates, the review shows a dash for protection. Healing yourself does not count toward that stat.
+The starting weights are 50% Personal, 35% Teamwork and 15% Pressure. The review can give more weight to tanking, protecting allies, crowd control or fight participation when those are your strengths. Select a player to see how damage per 1,000 gold and protection affect the score. Missing ally healing and shielding appear as **—**. Self-healing does not count as ally protection.
 
-Only this match counts. Winning gives no bonus. The review leaves long-term SIDO ratings and automatic team splits unchanged.
+Each team is evaluated separately using this match alone. Winning gives no bonus. The review total does not feed into the long-term rating or team balancing.
 
 ## Find games you played together
 
@@ -109,13 +113,17 @@ Hover over a player’s name or stats for details. When you have played together
 
 **Champion select** uses the champion IDs from League to look up win rates. Version 2.0.17 fixes missing win rates when several bench portraits dim at once. Ally and bench labels appear without hovering and stay in place when another player swaps. Hex Herald checks portrait positions and reads card or teammate names only where needed. With the app set to Simplified Chinese and League set to Chinese (Malaysia), the app uses the local names and titles of all 173 champions.
 
-**SIDO is the default rating** for lobbies, champion select, player search, loading cards and team balancing. Version 2.0.14 retires V3.3 and moves its users to SIDO. If you chose V3.2, your selection stays in place. Display settings are preserved. To switch, go to **Settings → Lobby and teams → Rating model** and generate a fresh team preview.
+<a id="sido-plus"></a>
 
-Under **Find player → My rating**, you can see personal performance (60%), allied performance (20%) and opponent suppression (20%). Hex Herald estimates these components locally from damage to champions and gold per minute. Win rate and KDA earn no extra points. The weights are specific to Hex Herald. Regular teammates can affect the estimates.
+**SIDO+ is the default rating in 2.2.6** for lobbies, champion select, player search, loading cards and automatic team balancing. Saved SIDO and retired V3.3 settings move to SIDO+. V3.2 and visibility settings are preserved. To use original SIDO or V3.2, go to **Settings → Lobby and teams → Rating model** and generate a fresh team preview. Your selection survives a restart.
 
-**Rating trend** shows up to ten recent SIDO changes. Select a dot to compare the scores before and after that match and see each component’s weighted contribution. At 60 complete matches, switch to the long view for intervals starting at game 40. Earlier scores are reconstructed on this PC from the current sample and can differ from what you originally saw. No sharing is required.
+Under **Find player → My rating**, see your score and four weighted contributions. Personal performance counts for 40–50%, teamwork for 10–20%, allied performance for 20% and opponent suppression for 20%. When the same games qualify for both models, you can also compare your original SIDO score.
 
-SIDO uses complete ten-player scoreboards from up to 200 eligible ARAM Mayhem matches over the last 60 days. Custom games, early surrenders, duplicates and games under five minutes are excluded. With fewer than 40 complete games or a partial history, **≈** marks an estimate. Players with no usable data stay unrated and count as 50 for balancing. Group sync has not changed.
+Fight participation and structure damage account for 8% and 2% of the total. Other players on the same champion in your sample determine how much weight goes to effective tanking and protection (up to 6% combined) and control (up to 4%). Unused weight stays with personal performance. Win rate and KDA earn no extra points. These weights are specific to Hex Herald. Regular teammates can affect the estimates.
+
+**Rating trend** shows up to ten recent SIDO+ changes. Select a dot to compare the scores before and after that match and see each component’s weighted contribution. At 60 complete matches, switch to the long view for intervals starting at game 40. Earlier scores are reconstructed on this PC from the current sample and can differ from what you originally saw. No sharing is required.
+
+SIDO+ uses complete ten-player scoreboards from up to 200 eligible ARAM Mayhem matches over the last 60 days. Custom games, early surrenders, duplicates and games under five minutes are excluded. With fewer than 40 complete games or a partial history, **≈** marks an estimate. Players with no usable data stay unrated and count as 50 for balancing. Group sync has not changed. The local custom-game validation record keeps the original SIDO calculation so past results remain comparable.
 
 The eight outer values on the radar compare your performance with your teammates, with 50 as the team average. The center uses the selected rating model. Tier thresholds stay the same. Turn off **Loading scores and tiers** under **Champion select and loading** to keep just win rate and KDA.
 
