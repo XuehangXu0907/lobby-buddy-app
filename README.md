@@ -1,14 +1,14 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.7](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.7)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.8](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.8)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.7](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.7/HexHerald-2.2.7-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.8](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.8/HexHerald-2.2.8-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## What changed in 2.2.7
+## What changed in 2.2.8
 
-Buttons respond right away even when League is slow to answer. If a new version cannot start, Hex Herald [goes back to the last one that worked](#updates-and-window-behavior). Ratings and team balancing work as in 2.2.6.
+Hex Herald can save its suggested builds as a League item set, so you can [buy them inside the game shop](#builds-in-the-game-shop). The switch is off by default. Ratings and team balancing work as in 2.2.7.
 
 ## Review a match
 
@@ -84,6 +84,14 @@ Hex Herald ranks builds by win rate and sample size for your champion in the sit
 - Turn **Item recommendations** on or off under **Settings → Quick settings**.
 - **Settings → Data and diagnostics** shows separate versions and dates for champion and augment stats and for item suggestions. New installations check daily. Upgrades preserve your setting. Select **Update** to check now. Offline, the app uses the newest valid local data.
 
+### Builds in the game shop
+
+**New in 2.2.8, off by default** · Turn on **Settings → In-game tips and recognition → Add builds to the game shop**. When you pick an ARAM Mayhem champion, Hex Herald saves one starter, up to three four-item builds and boots as the League item set **Hex Herald**. Open that set in the game shop and click an icon to buy.
+
+- The set is written before the game, so it does not change with your augments or purchases. The strip next to the shop still shows the next item.
+- Hex Herald only adds, updates or removes its own set. Before it is added for the first time, your list is copied to `item-sets.backup.json` on this PC. Turning the switch off removes the set.
+- Can't find the set in the game shop? Let us know with **Report a bug**.
+
 ## In League
 
 | Stage | What you can do |
@@ -140,6 +148,7 @@ For **damage** on a five-player team, dealing 20% of your team’s damage to cha
 
 ## Data and privacy
 
+- **Add builds to the game shop** changes the item set list in your League account, and only the one set named Hex Herald. The backup of your list stays on this PC and has no account number in it.
 - Windows encrypts the local profile cache, favorites and personal records separately for each account. Exporting anonymous diagnostics creates a local file. You decide whether to share it.
 - Hex Herald uses the local League client and Riot match history services. Text recognition runs locally. Screenshots are not uploaded. Settings live in `%LOCALAPPDATA%\LobbyBuddy-Rust`. A [resg.top](https://resg.top/) statistics snapshot is bundled. Refresh stats separately from app updates in **Data and diagnostics**.
 - **Group sync is off by default.** You can use **My rating** without joining a group. A host needs a private HTTPS receiver. Use a one-time invitation in Data and diagnostics, review the recipient, domain, account and scope, then authorize. The running app prioritizes post-game sync and checks for gaps every 30 minutes. Switching accounts pauses the original account's uploads. You can pause, revoke or request deletion.

@@ -1,14 +1,14 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.2.7 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.7)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.2.8 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.8)
 
 在 League 组队房间的顶栏查战绩、邀请玩家，在自定义房间预览分队、提醒换边。进游戏后，海克斯卡片上方会显示推荐，打开商店还能查看当前英雄的出装建议。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.2.7 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.7/HexHerald-2.2.7-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.2.8 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.8/HexHerald-2.2.8-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## 2.2.7 更新
+## 2.2.8 更新
 
-League 反应慢时，点助手的按钮也会马上生效。新版打不开时，会[自动换回上一个能用的版本](#升级和窗口)。评分和分队规则与 2.2.6 相同。
+推荐出装可以存成 League 出装方案，[直接在游戏商店里点图标购买](#在游戏商店里直接买)。开关默认关闭。评分和分队规则与 2.2.7 相同。
 
 ## 看一局里谁贡献了什么
 
@@ -84,6 +84,14 @@ League 反应慢时，点助手的按钮也会马上生效。新版打不开时�
 - 在「设置 → 常用设置」打开或关闭「商店出装推荐」。
 - 在「设置 → 数据与诊断」分别查看英雄与海克斯统计、出装数据的版本和日期。新安装默认每天检查，升级保留原设置。点「更新数据」可立即检查。断网时继续使用本地可用的最新数据。
 
+### 在游戏商店里直接买
+
+**2.2.8 新增，默认关闭。** 打开「设置 → 局内推荐与识别 → 推荐出装写入游戏商店」。大乱斗选好英雄后，助手会把一组出门装、最多三套四件套和鞋子存成 League 出装方案（Item Sets）「海克斯传令官」。进游戏打开商店，选中这套方案，点图标就能买。
+
+- 方案在开局前写好，不会随海克斯或已购装备变化。局内的下一件仍看商店旁的推荐条。
+- 助手只新增、更新或删除自己的这一套，其他方案不变。首次加入前，会把原来的列表备份到本机的 `item-sets.backup.json`。关闭开关就会删除这一套。
+- 如果在游戏商店里找不到这套方案，请点「反馈」告诉我们。
+
 ## 在 League 里操作
 
 | 阶段 | 可以做什么 |
@@ -144,6 +152,7 @@ SIDO+ 使用近 60 天内最多 200 场有效海克斯大乱斗匹配中的完�
 
 ## 数据与隐私
 
+- 开启「推荐出装写入游戏商店」后，助手会改动 League 账号里的出装方案列表，只涉及名为「海克斯传令官」的一套。原列表的备份只存在本机，不含账号编号。
 - 战绩摘要缓存、好友收藏和个人记录按账号分开，由 Windows 在本机加密保存。导出匿名诊断只会生成本地文件，不会自动上传。
 - 助手通过本机 League 客户端和 Riot 战绩服务获取可用资料。文字识别在本机完成，游戏截图不会上传。设置保存在 `%LOCALAPPDATA%\LobbyBuddy-Rust`。内置 [resg.top](https://resg.top/) 统计快照，可从「数据与诊断」更新统计。统计更新和程序更新各自独立。
 - **内战同步默认关闭。** 查看「我的评分」无需加入小组。房主需自备私有 HTTPS 接收服务。朋友在「数据与诊断」用一次性邀请码加入，核对接收人、域名、账号和分享范围后授权。助手运行时赛后优先同步，每 30 分钟查漏。切换账号会暂停原账号的提交，可以暂停、撤销或申请删除。
