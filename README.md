@@ -1,14 +1,14 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.6](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.6)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.7](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.7)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.6](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.6/HexHerald-2.2.6-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.7](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.7/HexHerald-2.2.7-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## What changed in 2.2.6
+## What changed in 2.2.7
 
-**SIDO+** now accounts for how your champions can contribute to fights. See [how the four components work](#sido-plus) or change the model in Settings.
+Buttons respond right away even when League is slow to answer. If a new version cannot start, Hex Herald [goes back to the last one that worked](#updates-and-window-behavior). Ratings and team balancing work as in 2.2.6.
 
 ## Review a match
 
@@ -115,7 +115,7 @@ Hover over a player’s name or stats for details. When you have played together
 
 <a id="sido-plus"></a>
 
-**SIDO+ is the default rating in 2.2.6** for lobbies, champion select, player search, loading cards and automatic team balancing. Saved SIDO and retired V3.3 settings move to SIDO+. V3.2 and visibility settings are preserved. To use original SIDO or V3.2, go to **Settings → Lobby and teams → Rating model** and generate a fresh team preview. Your selection survives a restart.
+**SIDO+ has been the default rating since 2.2.6** for lobbies, champion select, player search, loading cards and automatic team balancing. Saved SIDO and retired V3.3 settings move to SIDO+. V3.2 and visibility settings are preserved. To use original SIDO or V3.2, go to **Settings → Lobby and teams → Rating model** and generate a fresh team preview. Your selection survives a restart.
 
 Under **Find player → My rating**, see your score and four weighted contributions. Personal performance counts for 40–50%, teamwork for 10–20%, allied performance for 20% and opponent suppression for 20%. When the same games qualify for both models, you can also compare your original SIDO score.
 
@@ -134,6 +134,8 @@ For **damage** on a five-player team, dealing 20% of your team’s damage to cha
 - **Settings → Data and diagnostics → Automatically update and restart the app** is on by default. Hex Herald checks at startup and every six hours. Choose **Check for a new version** to check sooner. Only the helper restarts after verification, even during queue, champion select or a game. Labels may briefly disappear.
 - Starting with 2.0.7, an open window comes to the front once on its original display and leaves keyboard focus where it was. Minimized and tray windows stay that way. Double-click the tray icon to reopen the window or right-click it to exit.
 - Versions 2.0.5, 2.0.6 and 2.0.7 can upgrade directly. Older installations may first apply a cached update or ask you to restart. If there is no updater, use the MSI. League Forge users can update the standalone app from Apps. If you used the old Pengu plugin, install the standalone app separately and disable duplicate labels.
+- After an update, only the current and previous versions stay on your PC. Older program files are deleted. Settings, authorizations and cached match history are kept.
+- From 2.2.7 on, a new version that fails to start three times in a row is replaced by the last one that worked. Hex Herald tells you and skips the failed version until a newer one is out.
 - The updater checks an Ed25519 signature and SHA-256 hashes. The EXE and MSI do not yet have Windows publisher signatures, so Windows may show an unknown publisher warning. Download from this repository's releases.
 
 ## Data and privacy

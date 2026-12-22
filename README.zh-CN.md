@@ -1,14 +1,14 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.2.6 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.6)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.2.7 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.7)
 
 在 League 组队房间的顶栏查战绩、邀请玩家，在自定义房间预览分队、提醒换边。进游戏后，海克斯卡片上方会显示推荐，打开商店还能查看当前英雄的出装建议。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.2.6 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.6/HexHerald-2.2.6-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.2.7 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.7/HexHerald-2.2.7-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## 2.2.6 更新
+## 2.2.7 更新
 
-**SIDO+** 会根据英雄特点调整协作权重。点这里查看[四项评分怎么算](#sido-plus)，也可以在设置里选择其他评分版本。
+League 反应慢时，点助手的按钮也会马上生效。新版打不开时，会[自动换回上一个能用的版本](#升级和窗口)。评分和分队规则与 2.2.6 相同。
 
 ## 看一局里谁贡献了什么
 
@@ -115,7 +115,7 @@
 
 <a id="sido-plus"></a>
 
-**2.2.6 默认使用 SIDO+**，用于房间、选人、查人、加载页和自动分队。升级时，旧版保存的 SIDO 和已退役的 V3.3 会转到 SIDO+。已选 V3.2 的用户保留原选择。显示开关不变。在「设置 → 房间与分队 → 评分版本」可切回原版 SIDO 或 V3.2，重启后仍会保留。切换后请重新生成分队预览。
+**从 2.2.6 起默认使用 SIDO+**，用于房间、选人、查人、加载页和自动分队。升级时，旧版保存的 SIDO 和已退役的 V3.3 会转到 SIDO+。已选 V3.2 的用户保留原选择。显示开关不变。在「设置 → 房间与分队 → 评分版本」可切回原版 SIDO 或 V3.2，重启后仍会保留。切换后请重新生成分队预览。
 
 打开「查玩家 → 我的评分」可查看个人表现（40%～50%）、团队协作（10%～20%）、队友表现（20%）和对手压制（20%）。两版使用相同完整样本时，还能看到原版 SIDO 评分和分差。
 
@@ -137,6 +137,8 @@ SIDO+ 使用近 60 天内最多 200 场有效海克斯大乱斗匹配中的完�
 
 - 「设置 → 数据与诊断 → 自动更新并重启助手」默认开启。启动时及运行期间每 6 小时检查一次，也可点「检查新版」。验证通过后仅重启助手，排队、选人和对局期间也会更新，标签可能短暂消失。
 - 从 2.0.7 起，原来开着的窗口会回到原屏幕前面一次，键盘焦点留在正在使用的应用。已最小化或收起到托盘的窗口保持原样。找不到窗口时双击托盘图标，退出请右键选择「退出」。
+- 更新成功后只保留当前版本和上一个版本，更早的程序文件会自动删除。设置、授权和战绩缓存不受影响。
+- 从 2.2.7 起，如果新版连续 3 次启动都没能正常运行，助手会换回上一个能用的版本并提示，之后跳过出问题的版本，等更新的版本再升级。
 - 2.0.5、2.0.6 和 2.0.7 可直接升级。更早版本可能先应用已缓存的版本，或提示退出重开。没有更新入口时可直接安装 MSI。League Forge 用户可从「应用」更新独立版。旧版 Pengu 插件需要另装独立版，请关闭重复显示的选项。
 - 自动更新校验 Ed25519 签名和 SHA-256。MSI 和 EXE 尚未使用 Windows 发布者证书签名，系统可能提示发布者未知。请从本仓库的正式发布页下载。
 
