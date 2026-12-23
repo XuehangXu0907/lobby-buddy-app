@@ -1,14 +1,14 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.2.10 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.10)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.2.11 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.11)
 
 在 League 组队房间的顶栏查战绩、邀请玩家，在自定义房间预览分队、提醒换边。进游戏后，海克斯卡片上方会显示推荐，打开商店还能查看当前英雄的出装建议。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.2.10 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.10/HexHerald-2.2.10-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.2.11 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.11/HexHerald-2.2.11-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## 2.2.10 更新
+## 2.2.11 更新
 
-赛后播报不再漏局。关掉 League、换账号，助手重启或更新后，没报完的局都会[接着报](#discord-播报只需绑定一次)。发给托子小警察的数据改走加密连接。评分和分队规则与 2.2.9 相同。
+升级后第一次打开助手，会有一个窗口介绍[内战排行榜](#内战排行榜)，并一步步带着加入。「分享」回到了顶栏，点一下就复制下载链接。中文界面里残留的英文也改掉了。评分和分队规则与 2.2.10 相同。
 
 ## 看一局里谁贡献了什么
 
@@ -32,6 +32,10 @@
 
 点「加入内战排行榜」，可以和大家的内战合在一起排名，你没参加的局也算。用这个助手的人都能加入，不用邀请码。上传前会先用一页说明谁会收到什么。
 
+**从 2.2.11 起，升级后会介绍一次。** 第一次打开助手、空闲时会弹出下面的窗口，再一步步带着加入。点「稍后再说」就不再弹，以后可以从顶栏的「内战榜」加入。已经加入或主动退出的人不会看到。全新安装先看新手教程，下次启动再介绍。
+
+![升级后介绍内战排行榜的窗口，点「下一步」查看谁能看到什么](docs/images/hex-herald-2.2.11-join-zh.png)
+
 - **排行是公开的。** 你近 90 天和以后的合格内战会计入[公开的排行](https://herald.hexherald-ranklist.workers.dev/board)，包括十个人的游戏名和战绩，没用助手的人也在内。加入前请先告诉一起打的朋友。
 - 你现在的评分和每局内战开打前的评分只给组长看，用来检验评分准不准。
 - 在「排行榜设置」里随时可以暂停、退出或删除。组长可以让某个人不公开，也可以移除成员。
@@ -45,9 +49,11 @@
 
 在 **390 × 414** 的小窗里输入 `名字#标签`，按回车查战绩。分队、选人、海克斯图鉴和设置都在这个窗口里打开。按 Esc 返回，拖动边框可以调整大小。图钉只控制置顶。
 
-![海克斯传令官 首页，可直接查玩家、看图鉴和调整常用设置](docs/images/hex-herald-2.0.11-home-zh.png)
+![海克斯传令官 首页，可以查玩家、看上一局和内战名次、调整常用开关](docs/images/hex-herald-2.2.11-home-zh.png)
 
-在「设置 → 帮助与反馈」点 **分享助手** 复制最新版免安装下载链接，链接里没有账号、战绩或配对码。点 **反馈问题** 可以先写描述，选「复制反馈」保留在本机。只有点「提交并公开」才会由反馈服务创建公开的 GitHub Issue，无需登录。请勿填写隐私信息或密钥。
+图中使用模拟数据。
+
+点顶栏的 **分享** 复制最新版免安装下载链接，链接里没有账号、战绩或配对码。在「设置 → 帮助与反馈」点 **反馈问题** 可以先写描述，选「复制反馈」保留在本机。只有点「提交并公开」才会由反馈服务创建公开的 GitHub Issue，无需登录。请勿填写隐私信息或密钥。
 
 ## 快速找到设置
 

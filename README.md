@@ -1,14 +1,14 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.10](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.10)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.11](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.11)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.10](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.10/HexHerald-2.2.10-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.11](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.11/HexHerald-2.2.11-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## What changed in 2.2.10
+## What changed in 2.2.11
 
-Match reports no longer get lost. If you close League, switch accounts, or restart or update the app, matches that were not sent yet [go out later](#link-discord-reports-once). Data for Tuoz1 now travels over an encrypted connection. Ratings and team balancing work as in 2.2.9.
+After the update, a short introduction explains the [customs leaderboard](#customs-leaderboard) and leads you through joining. **Share** is back in the top bar and copies the download link with one click. A few texts that always stayed English now follow the language of the app. Ratings and team balancing work as in 2.2.10.
 
 ## Review a match
 
@@ -32,6 +32,10 @@ Each team is evaluated separately using this match alone. Winning gives no bonus
 
 **Join the leaderboard** to rank your games together with everybody's, including games you did not play. Everybody who uses Hex Herald can join without an invitation. Before anything is sent, one page shows who receives what.
 
+**From 2.2.11 on, Hex Herald introduces it once.** The first time you open the app after the update, the window below appears when you are idle and leads you through joining. Choose **Not now** and it does not come back. You can still join from **Ranks** in the top bar. Members and people who left do not see it. After a new installation, the setup guide comes first and the introduction at the next start.
+
+![The window that introduces the leaderboard. Next shows who can see what](docs/images/hex-herald-2.2.11-join-en.png)
+
 - **It is public.** Your eligible customs of the last 90 days and later ones appear on the [public ranking](https://herald.hexherald-ranklist.workers.dev/board) with the game names and results of all ten players, also of players without Hex Herald. Tell the people you play with before you join.
 - Your current rating and your rating before each custom game go only to the organizer, who uses them to check how accurate the ratings are.
 - Pause, leave or delete at any time under **Leaderboard settings**. The organizer can hide a player or remove a member.
@@ -45,9 +49,11 @@ Each team is evaluated separately using this match alone. Winning gives no bonus
 
 Enter `Name#Tag` on the home screen and press Enter to look up a player. The team preview, champion select, augment guide and settings share one **390 × 414** window. Press Esc to go back. Drag an edge to resize. The pin keeps the window on top without resizing it.
 
-![Hex Herald home screen with player search, augment guide and quick settings](docs/images/hex-herald-2.0.11-home-en.png)
+![Hex Herald home screen with player search, the last game, your place in the leaderboard and quick settings](docs/images/hex-herald-2.2.11-home-en.png)
 
-Under **Settings → Help and feedback**, **Share the app** copies the latest EXE link, without your account, game history or pairing code. **Report a bug** lets you write a description. Choose **Copy report** to keep it local. Only **Submit publicly** sends your text and app version to the feedback service, which creates a public GitHub issue without requiring you to sign in. Leave out private details and credentials.
+The picture uses simulated data.
+
+**Share** in the top bar copies the latest EXE link, without your account, game history or pairing code. Under **Settings → Help and feedback**, **Report a bug** lets you write a description. Choose **Copy report** to keep it local. Only **Submit publicly** sends your text and app version to the feedback service, which creates a public GitHub issue without requiring you to sign in. Leave out private details and credentials.
 
 ## Find a setting
 
