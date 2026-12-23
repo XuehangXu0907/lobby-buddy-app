@@ -1,14 +1,14 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.13](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.13)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.14](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.14)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.13](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.13/HexHerald-2.2.13-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.14](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.14/HexHerald-2.2.14-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## What changed in 2.2.13
+## What changed in 2.2.14
 
-[SIDO+](#sido-plus) is now the only rating. The **Rating model** setting is gone, and anyone who had chosen SIDO or V3.2 gets SIDO+ after the update. In the [review of a match](#review-a-match), damage taken, ally healing and shielding, and crowd control can each count for 5 points less. Damage to champions gets that share. Reports to the Hex Herald bot now carry the review scores, so Discord shows the same score as **Review**. The SIDO+ formula and team balancing are unchanged.
+[Reports to the Hex Herald bot](#link-discord-reports-once) now carry everybody's game name: your five players in matchmaking and all ten in a custom game, also players who never linked an account. Until now only people who had linked their account in the server had a name, and the others were shown as champions. Only the name in front of the # is sent. Players who hide their profile are still shown as champions, and the bot deletes names after 30 days. Existing links keep working.
 
 ## Review a match
 
@@ -196,7 +196,7 @@ You can return to the lobby. Hex Herald waits up to 15 minutes for verified resu
 | Service | Data sent when enabled |
 | --- | --- |
 | Tuoz1 | Your account, match ID and allied lineup at game start. Account IDs and results for all ten players after the match. |
-| Hex Herald | Identifiers, results and review scores for your team in matchmaking or all ten players in a custom game |
+| Hex Herald | Identifiers, game names, results and review scores for your team in matchmaking or all ten players in a custom game. Names come without the tag, players who hide their profile have none, and the bot deletes names after 30 days. |
 
 Reports are off by default and separate from the customs leaderboard. Both report services and the leaderboard use HTTPS. Tuoz1 receives the plugin token, your Riot ID, match ID, allied lineup and ten players' results. Keep tokens, pairing codes and settings files out of GitHub issues.
 

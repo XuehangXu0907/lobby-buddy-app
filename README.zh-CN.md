@@ -1,14 +1,14 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.2.13 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.13)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.2.14 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.14)
 
 在 League 组队房间的顶栏查战绩、邀请玩家，在自定义房间预览分队、提醒换边。进游戏后，海克斯卡片上方会显示推荐，打开商店还能查看当前英雄的出装建议。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.2.13 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.13/HexHerald-2.2.13-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.2.14 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.14/HexHerald-2.2.14-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## 2.2.13 更新
+## 2.2.14 更新
 
-评分统一用 [SIDO+](#sido-plus)，「评分版本」选项去掉了，之前选了 SIDO 或 V3.2 的更新后自动换成 SIDO+。[单局复盘分](#看一局里谁贡献了什么)里，承伤、队友治疗护盾和控制的上限各降 5 个百分点，让给对英雄伤害。发给海克斯传令官机器人的战报会带上复盘分，Discord 里的分数和助手的复盘一样。SIDO+ 的算法和分队方法没有变。
+发给海克斯传令官机器人的[战报](#discord-播报只需绑定一次)会带上每个人的游戏名：匹配是己方五人，内战是双方十人，没绑定的朋友和路人也在内。以前只有在群里绑定过账号的人有名字，其他人显示英雄名。只发 # 前面的名字，隐藏了资料的人仍显示英雄名，机器人保存 30 天后删除。已经绑定的不用重新绑定。
 
 ## 看一局里谁贡献了什么
 
@@ -200,7 +200,7 @@ SIDO+ 使用近 60 天内最多 200 场有效海克斯大乱斗匹配中的完�
 | 播报服务 | 开启后的发送范围 |
 | --- | --- |
 | 托子小警察（Tuoz1） | 开局时发送本人账号、对局编号和同队阵容。赛后发送十人的账号标识和结算数据。 |
-| 海克斯传令官 | 匹配己方五人，内战双方十人的账号标识、结算数据和复盘分 |
+| 海克斯传令官 | 匹配己方五人，内战双方十人的账号标识、游戏名、结算数据和复盘分。游戏名不带 # 后面的编号，隐藏资料的玩家不带名字，机器人保存 30 天后删除。 |
 
 播报默认关闭，与内战排行榜分别授权。两种播报和内战排行榜都走加密连接（HTTPS）。托子会收到插件令牌、当前 Riot ID、对局编号、同队阵容，以及赛后十人的账号标识和结算数据。不要把令牌、配对码或本机设置文件发到 GitHub。
 
