@@ -1,14 +1,14 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.11](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.11)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.12](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.12)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.11](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.11/HexHerald-2.2.11-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.12](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.12/HexHerald-2.2.12-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## What changed in 2.2.11
+## What changed in 2.2.12
 
-After the update, a short introduction explains the [customs leaderboard](#customs-leaderboard) and leads you through joining. **Share** is back in the top bar and copies the download link with one click. A few texts that always stayed English now follow the language of the app. Ratings and team balancing work as in 2.2.10.
+Hex Herald and Tuoz1 can now [announce your matches at the same time](#link-discord-reports-once). Each bot has its own switch, each gets every match, and a problem with one does not stop the other. **Share** now copies the link to the latest release page, where friends choose the EXE or the installer. Ratings and team balancing work as in 2.2.11.
 
 ## Review a match
 
@@ -53,7 +53,7 @@ Enter `Name#Tag` on the home screen and press Enter to look up a player. The tea
 
 The picture uses simulated data.
 
-**Share** in the top bar copies the latest EXE link, without your account, game history or pairing code. Under **Settings → Help and feedback**, **Report a bug** lets you write a description. Choose **Copy report** to keep it local. Only **Submit publicly** sends your text and app version to the feedback service, which creates a public GitHub issue without requiring you to sign in. Leave out private details and credentials.
+**Share** in the top bar copies the link to the latest release page, where friends choose the EXE or the installer. The link carries no account, game history or pairing code. Under **Settings → Help and feedback**, **Report a bug** lets you write a description. Choose **Copy report** to keep it local. Only **Submit publicly** sends your text and app version to the feedback service, which creates a public GitHub issue without requiring you to sign in. Leave out private details and credentials.
 
 ## Find a setting
 
@@ -174,22 +174,24 @@ For **damage** on a five-player team, dealing 20% of your team’s damage to cha
 
 ## Link Discord reports once
 
-**Game start and post-match reports share one Tuoz1 switch.** If your link is active, you do not need to enter the token again. Hex Herald checks your account, current match and team before sending the start notification. Tuoz1 decides whether to open predictions. You can see its reply in Settings. Pausing reports stops both notifications.
+**From 2.2.12 on, Hex Herald and Tuoz1 can both be on.** Each bot has its own row and switch in Settings, and each gets every match. If one cannot be reached or its token expires, the other goes on. If both bots are in the same Discord server, each match is announced twice. Turn one off if you want to hear only the other.
+
+**Game start and post-match reports share one Tuoz1 switch.** If your link is active, you do not need to enter the token again. Hex Herald checks your account, current match and team before sending the start notification. Tuoz1 decides whether to open predictions. You can see its reply in Settings. Turning Tuoz1 off stops both notifications.
 
 From 2.2.10 on, data for Tuoz1 goes only to the encrypted address `https://api.tuoz1bot.com`. If it cannot be reached, Hex Herald waits and never falls back to plain HTTP. Existing links keep working without a new verification.
 
-1. Sign in to League and open **Settings → Discord match reports**. Select **Tuoz1 match reports** or **Hex Herald**. Check what will be sent, enter your token and choose **Verify and enable**. For Hex Herald, use `/绑定` in Discord to get a pairing code.
+1. Sign in to League and open **Settings → Discord match reports**. In the row of the bot you want, choose **Link bot**. Check what will be sent, paste the pairing code or plugin token and choose **Verify and enable**. For Hex Herald, use `/绑定` in Discord to get a pairing code.
 2. Windows encrypts the token on this PC for the current user. Quitting, restarting Windows and updating the app preserve your choice. Reports are tied to the original League account.
-3. **Pause reports** stops submissions and stays paused after a restart. Choose **Resume reports** on the same account to continue. Pause before switching services. Both can keep a binding but only one sends reports at a time.
+3. **The switch** stops submissions and stays off after a restart. The link is kept. Turn it on again on the same account to continue. The other bot is not affected.
 4. **Unlink** asks for confirmation before removing the selected local binding. If your token expires, unlink it and enter a valid replacement. Use the bot's own controls to revoke access on the server.
 
-![Simulated Tuoz1 start status, submission times and retries](docs/images/hex-herald-2.2.10-reports-en.png)
+![Both report bots with their own switches, the game start status, and the submission times and retries of the last matches](docs/images/hex-herald-2.2.12-reports-en.png)
 
 The example uses simulated data. For the last three matches, the clock starts when Hex Herald detects the end of the game. The first send and reply times show where the wait happened. **Handed to the bot** means the bot received the report. Only **The bot confirmed the broadcast** means that it reported playback. A match that was not taken shows the reason.
 
 **From 2.2.10 on, unsent matches are kept.** Close League right after the game, switch accounts, restart or update the app, or restart League in the middle of a game: the match still goes out later, up to 12 hours after it ended. Hex Herald's own bot accepts matches for two hours.
 
-You can return to the lobby. Hex Herald waits up to 15 minutes for verified results. If the bot cannot be reached, it tries again after two seconds and then once a minute. If the bot refuses the token or the account is not linked yet, it tries every five minutes. These retries end after two hours. If the bot cannot find you in voice, it tries once a minute for up to 30 minutes. Time while the app is closed does not count. Windows encrypts unsent matches on this PC. Pausing reports or unlinking deletes them.
+You can return to the lobby. Hex Herald waits up to 15 minutes for verified results. If the bot cannot be reached, it tries again after two seconds and then once a minute. If the bot refuses the token or the account is not linked yet, it tries every five minutes. These retries end after two hours. If the bot cannot find you in voice, it tries once a minute for up to 30 minutes. Time while the app is closed does not count. Windows encrypts unsent matches on this PC. Turning a bot off or unlinking it deletes the ones that wait for that bot.
 
 | Service | Data sent when enabled |
 | --- | --- |
