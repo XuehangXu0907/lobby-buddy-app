@@ -1,14 +1,14 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.9](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.9)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.10](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.10)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.9](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.9/HexHerald-2.2.9-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.10](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.10/HexHerald-2.2.10-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## What changed in 2.2.9
+## What changed in 2.2.10
 
-Your custom games have a [leaderboard](#customs-leaderboard) for tonight, 7, 30 and 90 days. You can join the shared one with a click, without an invitation. The home screen shows your last game, and builds in the game shop name the augments they suit. Ratings and team balancing work as in 2.2.8.
+Match reports no longer get lost. If you close League, switch accounts, or restart or update the app, matches that were not sent yet [go out later](#link-discord-reports-once). Data for Tuoz1 now travels over an encrypted connection. Ratings and team balancing work as in 2.2.9.
 
 ## Review a match
 
@@ -161,33 +161,38 @@ For **damage** on a five-player team, dealing 20% of your team’s damage to cha
 ## Data and privacy
 
 - **Add builds to the game shop** changes the item set list in your League account, and only the one set named Hex Herald. The backup of your list stays on this PC and has no account number in it.
-- Windows encrypts the local profile cache, favorites and personal records separately for each account. Exporting anonymous diagnostics creates a local file. You decide whether to share it.
+- Windows encrypts the local profile cache, favorites and personal records separately for each account. Exporting anonymous diagnostics creates a local file. You decide whether to share it. It includes the state of your last three reports, without account names, match IDs or tokens.
 - Hex Herald uses the local League client and Riot match history services. Text recognition runs locally. Screenshots are not uploaded. Settings live in `%LOCALAPPDATA%\LobbyBuddy-Rust`. A [resg.top](https://resg.top/) statistics snapshot is bundled. Refresh stats separately from app updates in **Data and diagnostics**.
 - **The shared leaderboard is off by default.** **My rating** and your own ranks work without it and upload nothing. After you agree, Hex Herald sends your eligible customs of the last 90 days and later ones over HTTPS: start time to the minute, length, and for all ten players the game name, side, champion, result, kills, assists and damage. The game name, without the tag, and the totals are public.
 - The organizer also receives your current rating and your rating before each custom game. Account and match numbers are sent only as codes made with the leaderboard's own key. Tags, chat, screenshots, sign-in data and matchmade games are not sent. The data is stored with Cloudflare: games for 90 days, ratings for 60 days, backups for up to 30 more. Deleting removes your ratings, games only you sent and your name from the ranking. Copies others have saved cannot be taken back.
+
 ## Link Discord reports once
 
 **Game start and post-match reports share one Tuoz1 switch.** If your link is active, you do not need to enter the token again. Hex Herald checks your account, current match and team before sending the start notification. Tuoz1 decides whether to open predictions. You can see its reply in Settings. Pausing reports stops both notifications.
 
-If you still have an older HTTPS binding, review the data sent over HTTP before choosing **Resume reports**. Your Hex Herald device binding keeps its existing settings.
+From 2.2.10 on, data for Tuoz1 goes only to the encrypted address `https://api.tuoz1bot.com`. If it cannot be reached, Hex Herald waits and never falls back to plain HTTP. Existing links keep working without a new verification.
 
 1. Sign in to League and open **Settings → Discord match reports**. Select **Tuoz1 match reports** or **Hex Herald**. Check what will be sent, enter your token and choose **Verify and enable**. For Hex Herald, use `/绑定` in Discord to get a pairing code.
 2. Windows encrypts the token on this PC for the current user. Quitting, restarting Windows and updating the app preserve your choice. Reports are tied to the original League account.
 3. **Pause reports** stops submissions and stays paused after a restart. Choose **Resume reports** on the same account to continue. Pause before switching services. Both can keep a binding but only one sends reports at a time.
 4. **Unlink** asks for confirmation before removing the selected local binding. If your token expires, unlink it and enter a valid replacement. Use the bot's own controls to revoke access on the server.
 
-![Simulated Tuoz1 start status, submission times and retries](docs/images/hex-herald-2.1.4-reports-en.png)
+![Simulated Tuoz1 start status, submission times and retries](docs/images/hex-herald-2.2.10-reports-en.png)
 
-The example uses simulated data. For the last three matches, the clock starts when Hex Herald detects the end of the game. The first send and reply times show where the wait happened. An accepted report means Tuoz1 received it. Only a broadcast receipt confirms that the bot reported playback.
+The example uses simulated data. For the last three matches, the clock starts when Hex Herald detects the end of the game. The first send and reply times show where the wait happened. **Handed to the bot** means the bot received the report. Only **The bot confirmed the broadcast** means that it reported playback. A match that was not taken shows the reason.
 
-You can return to the lobby. Hex Herald waits up to 15 minutes for verified results. A network error or timeout triggers one quick retry after two seconds. Further network retries run once a minute for up to two hours. If Tuoz1 cannot find you in voice, it retries once a minute for up to 30 minutes. Each match is handled separately. Pausing or quitting clears pending reports.
+**From 2.2.10 on, unsent matches are kept.** Close League right after the game, switch accounts, restart or update the app, or restart League in the middle of a game: the match still goes out later, up to 12 hours after it ended. Hex Herald's own bot accepts matches for two hours.
+
+You can return to the lobby. Hex Herald waits up to 15 minutes for verified results. If the bot cannot be reached, it tries again after two seconds and then once a minute. If the bot refuses the token or the account is not linked yet, it tries every five minutes. These retries end after two hours. If the bot cannot find you in voice, it tries once a minute for up to 30 minutes. Time while the app is closed does not count. Windows encrypts unsent matches on this PC. Pausing reports or unlinking deletes them.
 
 | Service | Data sent when enabled |
 | --- | --- |
 | Tuoz1 | Your account, match ID and allied lineup at game start. Account IDs and results for all ten players after the match. |
 | Hex Herald | Identifiers and results for your team in matchmaking or all ten players in a custom game |
 
-Reports are off by default and separate from the customs leaderboard. Tuoz1 uses unencrypted HTTP for the plugin token, your Riot ID, match ID, allied lineup and ten players' results. These can be intercepted or changed in transit. Hex Herald's own reporting service and the leaderboard use HTTPS. Keep tokens, pairing codes and settings files out of GitHub issues.
+Reports are off by default and separate from the customs leaderboard. Both report services and the leaderboard use HTTPS. Tuoz1 receives the plugin token, your Riot ID, match ID, allied lineup and ten players' results. Keep tokens, pairing codes and settings files out of GitHub issues.
+
+**If you run your own Discord bot**, the PC that has run its voice program gets a **Voice announcements** switch. No other PC shows it. While it is on, the voice program starts and stops with Hex Herald. The app only remembers where the program is and does not read the bot's token.
 
 ## Legacy source and license
 
