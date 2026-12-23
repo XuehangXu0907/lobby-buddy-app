@@ -1,14 +1,14 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.8](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.8)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.9](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.9)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.8](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.8/HexHerald-2.2.8-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.9](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.9/HexHerald-2.2.9-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## What changed in 2.2.8
+## What changed in 2.2.9
 
-Hex Herald can save its suggested builds as a League item set, so you can [buy them inside the game shop](#builds-in-the-game-shop). The switch is off by default. Ratings and team balancing work as in 2.2.7.
+Your custom games have a [leaderboard](#customs-leaderboard) for tonight, 7, 30 and 90 days. You can join the shared one with a click, without an invitation. The home screen shows your last game, and builds in the game shop name the augments they suit. Ratings and team balancing work as in 2.2.8.
 
 ## Review a match
 
@@ -24,7 +24,18 @@ Each team is evaluated separately using this match alone. Winning gives no bonus
 
 - Open **My matches**, look up a Riot ID or select a teammate's portrait. Each row shows the result, KDA, augments and items. **Shared matches** lets you find games as allies or opponents.
 - Select a match, then an underlined player name to follow a verified public Riot ID. Use the path at the top or press Esc to go back. History loads in batches, up to 1,000 games from the last 60 days when available from League.
-- **Tonight** tracks eligible customs with a verified pre-game lineup and result. Team splits show how reliable the available data is. You can also review past SIDO predictions, save frequent contacts, compare bench picks and explore your augment results by champion. The shop can highlight the next item based on your inventory, gold and augments.
+- **Ranks** in the top bar opens the [customs leaderboard](#customs-leaderboard). **Tonight** tracks eligible customs with a verified pre-game lineup and result. Team splits show how reliable the available data is. You can also review past SIDO predictions, save frequent contacts, compare bench picks and explore your augment results by champion. The shop can highlight the next item based on your inventory, gold and augments.
+
+## Customs leaderboard
+
+**New in 2.2.9** · Select **Ranks** in the top bar to see places, wins, win rate, average damage and fight participation for tonight, 7, 30 or 90 days, plus the best duos and your toughest opponents. Only ARAM Mayhem 5v5 customs with ten real players count. Games you played while Hex Herald was closed are filled in from your own League history. This part stays on your PC.
+
+**Join the leaderboard** to rank your games together with everybody's, including games you did not play. Everybody who uses Hex Herald can join without an invitation. Before anything is sent, one page shows who receives what.
+
+- **It is public.** Your eligible customs of the last 90 days and later ones appear on the [public ranking](https://herald.hexherald-ranklist.workers.dev/board) with the game names and results of all ten players, also of players without Hex Herald. Tell the people you play with before you join.
+- Your current rating and your rating before each custom game go only to the organizer, who uses them to check how accurate the ratings are.
+- Pause, leave or delete at any time under **Leaderboard settings**. The organizer can hide a player or remove a member.
+- One member in a game is enough to count it, so the ranking relies on trust. Do not use it for prizes.
 
 ## Get started
 
@@ -36,7 +47,7 @@ Enter `Name#Tag` on the home screen and press Enter to look up a player. The tea
 
 ![Hex Herald home screen with player search, augment guide and quick settings](docs/images/hex-herald-2.0.11-home-en.png)
 
-**Share** copies the latest EXE link, without your account, game history or pairing code. The **Bug** button lets you write a description. Choose **Copy report** to keep it local. Only **Submit publicly** sends your text and app version to the feedback service, which creates a public GitHub issue without requiring you to sign in. Leave out private details and credentials.
+Under **Settings → Help and feedback**, **Share the app** copies the latest EXE link, without your account, game history or pairing code. **Report a bug** lets you write a description. Choose **Copy report** to keep it local. Only **Submit publicly** sends your text and app version to the feedback service, which creates a public GitHub issue without requiring you to sign in. Leave out private details and credentials.
 
 ## Find a setting
 
@@ -88,7 +99,8 @@ Hex Herald ranks builds by win rate and sample size for your champion in the sit
 
 **New in 2.2.8, off by default** · Turn on **Settings → In-game tips and recognition → Add builds to the game shop**. When you pick an ARAM Mayhem champion, Hex Herald saves one starter, up to three four-item builds and boots as the League item set **Hex Herald**. Open that set in the game shop and click an icon to buy.
 
-- The set is written before the game, so it does not change with your augments or purchases. The strip next to the shop still shows the next item.
+- From 2.2.9 on, the title of a build names up to three augments it suits. Up to three more builds follow for augments that none of the usual ones fit.
+- The set is written before the game, so it does not change with your purchases. The strip next to the shop still shows the next item.
 - Hex Herald only adds, updates or removes its own set. Before it is added for the first time, your list is copied to `item-sets.backup.json` on this PC. Turning the switch off removes the set.
 - Can't find the set in the game shop? Let us know with **Report a bug**.
 
@@ -131,7 +143,7 @@ Fight participation and structure damage account for 8% and 2% of the total. Oth
 
 **Rating trend** shows up to ten recent SIDO+ changes. Select a dot to compare the scores before and after that match and see each component’s weighted contribution. At 60 complete matches, switch to the long view for intervals starting at game 40. Earlier scores are reconstructed on this PC from the current sample and can differ from what you originally saw. No sharing is required.
 
-SIDO+ uses complete ten-player scoreboards from up to 200 eligible ARAM Mayhem matches over the last 60 days. Custom games, early surrenders, duplicates and games under five minutes are excluded. With fewer than 40 complete games or a partial history, **≈** marks an estimate. Players with no usable data stay unrated and count as 50 for balancing. Group sync has not changed. The local custom-game validation record keeps the original SIDO calculation so past results remain comparable.
+SIDO+ uses complete ten-player scoreboards from up to 200 eligible ARAM Mayhem matches over the last 60 days. Custom games, early surrenders, duplicates and games under five minutes are excluded. With fewer than 40 complete games or a partial history, **≈** marks an estimate. Players with no usable data stay unrated and count as 50 for balancing. The local custom-game validation record keeps the original SIDO calculation so past results remain comparable.
 
 The eight outer values on the radar compare your performance with your teammates, with 50 as the team average. The center uses the selected rating model. Tier thresholds stay the same. Turn off **Loading scores and tiers** under **Champion select and loading** to keep just win rate and KDA.
 
@@ -151,8 +163,8 @@ For **damage** on a five-player team, dealing 20% of your team’s damage to cha
 - **Add builds to the game shop** changes the item set list in your League account, and only the one set named Hex Herald. The backup of your list stays on this PC and has no account number in it.
 - Windows encrypts the local profile cache, favorites and personal records separately for each account. Exporting anonymous diagnostics creates a local file. You decide whether to share it.
 - Hex Herald uses the local League client and Riot match history services. Text recognition runs locally. Screenshots are not uploaded. Settings live in `%LOCALAPPDATA%\LobbyBuddy-Rust`. A [resg.top](https://resg.top/) statistics snapshot is bundled. Refresh stats separately from app updates in **Data and diagnostics**.
-- **Group sync is off by default.** You can use **My rating** without joining a group. A host needs a private HTTPS receiver. Use a one-time invitation in Data and diagnostics, review the recipient, domain, account and scope, then authorize. The running app prioritizes post-game sync and checks for gaps every 30 minutes. Switching accounts pauses the original account's uploads. You can pause, revoke or request deletion.
-- The receiver gets your rating summary and data to validate registered custom games, including a group alias, game fingerprint, pre-game score, outcome, duration and team kill totals. Friends may recognize an alias. The group does not receive game account IDs, names, login credentials, chat or full scoreboards.
+- **The shared leaderboard is off by default.** **My rating** and your own ranks work without it and upload nothing. After you agree, Hex Herald sends your eligible customs of the last 90 days and later ones over HTTPS: start time to the minute, length, and for all ten players the game name, side, champion, result, kills, assists and damage. The game name, without the tag, and the totals are public.
+- The organizer also receives your current rating and your rating before each custom game. Account and match numbers are sent only as codes made with the leaderboard's own key. Tags, chat, screenshots, sign-in data and matchmade games are not sent. The data is stored with Cloudflare: games for 90 days, ratings for 60 days, backups for up to 30 more. Deleting removes your ratings, games only you sent and your name from the ranking. Copies others have saved cannot be taken back.
 ## Link Discord reports once
 
 **Game start and post-match reports share one Tuoz1 switch.** If your link is active, you do not need to enter the token again. Hex Herald checks your account, current match and team before sending the start notification. Tuoz1 decides whether to open predictions. You can see its reply in Settings. Pausing reports stops both notifications.
@@ -175,7 +187,7 @@ You can return to the lobby. Hex Herald waits up to 15 minutes for verified resu
 | Tuoz1 | Your account, match ID and allied lineup at game start. Account IDs and results for all ten players after the match. |
 | Hex Herald | Identifiers and results for your team in matchmaking or all ten players in a custom game |
 
-Reports are off by default and separate from group sync. Tuoz1 uses unencrypted HTTP for the plugin token, your Riot ID, match ID, allied lineup and ten players' results. These can be intercepted or changed in transit. Hex Herald's own reporting service and group sync continue to use HTTPS. Keep tokens, pairing codes and settings files out of GitHub issues.
+Reports are off by default and separate from the customs leaderboard. Tuoz1 uses unencrypted HTTP for the plugin token, your Riot ID, match ID, allied lineup and ten players' results. These can be intercepted or changed in transit. Hex Herald's own reporting service and the leaderboard use HTTPS. Keep tokens, pairing codes and settings files out of GitHub issues.
 
 ## Legacy source and license
 
