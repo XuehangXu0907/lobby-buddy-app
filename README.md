@@ -1,14 +1,16 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.14](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.14)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.15](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.15)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.14](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.14/HexHerald-2.2.14-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.15](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.15/HexHerald-2.2.15-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## What changed in 2.2.14
+## What changed in 2.2.15
 
-[Reports to the Hex Herald bot](#link-discord-reports-once) now carry everybody's game name: your five players in matchmaking and all ten in a custom game, also players who never linked an account. Until now only people who had linked their account in the server had a name, and the others were shown as champions. Only the name in front of the # is sent. Players who hide their profile are still shown as champions, and the bot deletes names after 30 days. Existing links keep working.
+**Tanking now includes self-mitigated damage.** Until now it only counted the damage that got through. Now it adds what armor, magic resistance, shields and damage reduction held off. The [match review](#review-a-match), match details, the eight-axis chart and reports to the Hex Herald bot all use the sum. Hover over the number in the match details to see both parts. In 462 real matches, 60% of the review scores stayed the same and 97% changed by 3 points or less. Older matches show the new score when you open their review. SIDO+ has not changed.
+
+**The lobby toolbar no longer covers other pages.** When you leave the lobby page for the home page, collection, store or a profile, the toolbar and the ratings beside names hide. They come back with the lobby page.
 
 ## Review a match
 
@@ -16,7 +18,7 @@ Open **Review** on the top bar to revisit up to 20 recent ARAM Mayhem games, inc
 
 Select a player’s score to see how much **Personal**, **Teamwork** and **Pressure** contributed. Hover over a stat to see its weight and impact on the score.
 
-The starting weights are 50% Personal, 35% Teamwork and 15% Pressure. The review can give more weight to tanking, protecting allies, crowd control or fight participation when those are your strengths. Damage taken can count for up to 25%, ally healing and shielding for up to 30% and crowd control for up to 20%. Select a player to see how damage per 1,000 gold and protection affect the score. Missing ally healing and shielding appear as **—**. Self-healing does not count as ally protection.
+The starting weights are 50% Personal, 35% Teamwork and 15% Pressure. The review can give more weight to tanking, protecting allies, crowd control or fight participation when those are your strengths. Tanking can count for up to 25%, ally healing and shielding for up to 30% and crowd control for up to 20%. Tanking is the damage a player took plus self-mitigated damage, the part that armor, magic resistance, shields and damage reduction held off. Select a player to see how damage per 1,000 gold and protection affect the score. Missing ally healing and shielding appear as **—**. Self-healing does not count as ally protection.
 
 Each team is evaluated separately using this match alone. Winning gives no bonus. The review total does not feed into the long-term rating or team balancing.
 
@@ -121,7 +123,7 @@ Hex Herald ranks builds by win rate and sample size for your champion in the sit
 | Loading screen | Each card is matched to a verified public player on either team. The first results show the match count, win rate and KDA. Scores and tiers appear when the full history arrives. Unverified cards keep their original titles. Labels disappear on entering the map. |
 | Player lookup | Press Ctrl+K in the app or use the Riot ID field in a regular League lobby. Enter only looks up the player. Edit the ID to clear the previous result. Open the eight-axis chart in search, lobby hover cards or teammate details. |
 
-**Toolbar position** · The party toolbar sits to the left of League’s copy button. In custom lobbies, the toolbar expands to the left of the Invite button. Updating moves only toolbars that use the default position. Drag the six-dot grip to move a toolbar, or right-click it to reset that lobby type.
+**Toolbar position** · The party toolbar sits to the left of League’s copy button. In custom lobbies, the toolbar expands to the left of the Invite button. Updating moves only toolbars that use the default position. Drag the six-dot grip to move a toolbar, or right-click it to reset that lobby type. The toolbar and the ratings beside names hide while League shows its home page, collection, store, a profile or another page, and come back with the lobby page.
 
 **Player stats** · Hex Herald reads public player information from League first. When icons uniquely identify the party banners, it skips text recognition. A returning teammate’s stats can appear while a new player’s history is loading.
 
