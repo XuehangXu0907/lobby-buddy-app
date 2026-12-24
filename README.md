@@ -1,18 +1,18 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.16](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.16)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.17](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.17)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.16](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.16/HexHerald-2.2.16-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.17](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.17/HexHerald-2.2.17-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## What changed in 2.2.16
+## What changed in 2.2.17
 
-**A [guessing game](#guessing-game) for custom games.** When a custom game begins, a card appears in the League client, for your own games and for those of League friends. A right guess earns coins and a wrong one costs nothing. You need to be on the customs leaderboard.
+**Clicks on portraits in champion select work again.** On some PCs, Hex Herald only sees a picture of League that Windows passes on. When hardly anything moved, such as with only the countdown running, clicking a bench portrait to swap or a teammate's portrait to open their matches often did nothing. The labels below the portraits also went away for a moment every few seconds when the page stood still. Clicks now count and the labels stay.
 
-**Ratings beside names in two scripts.** In custom lobbies, a name with both Chinese and Latin letters sometimes had no rating. It now shows when the part that was read is enough to tell the player from the teammates.
+**League handles the bench until you have your champion.** Hex Herald used to take these clicks without swapping.
 
-**Labels keep up with League.** After a few quiet seconds, Hex Herald used to miss the next change, so labels came half a second to a second late in champion select or back in the lobby. It now hears every change.
+**A click that did not work says so.** Below the portrait you see "Could not finish. Try again." or "Bench changed. Select again."
 
 ## Review a match
 
@@ -86,7 +86,7 @@ Press **Ctrl+F** in Settings and type a term such as \`swap\`, \`boots\` or \`OC
 
 ## Checking labels in League
 
-Select the connection status at the top left, or open **Settings → Data and diagnostics → Environment and display**. Check your Windows version, League connection, window size, scaling and OCR language. Select **Check again**, return to League for a few seconds, then check the results in Hex Herald.
+Select the connection status at the top left, or open **Settings → Data and diagnostics → Environment and display**. Check your Windows version, League connection, window size, scaling and OCR language. Select **Check again**, return to League for a few seconds, then check the results in Hex Herald. On some PCs the client window gives no picture away, and Hex Herald uses one that Windows passes on. A line says so. Once you have clicked portraits in the client, it also shows how many clicks worked.
 
 Lobby ratings, champion select, loading stats, augment tips and shop suggestions are checked separately. Only labels matched on the foreground screen count as verified. Each row shows the latest check this session and verified vs expected labels. Loading stats and ratings are counted separately. Players without available public stats are excluded. Open the shop or an augment offer to check that screen.
 
@@ -135,7 +135,7 @@ Hex Herald ranks builds by win rate and sample size for your champion in the sit
 | Lobby and queue | Enter `Name#Tag` on the party toolbar and press Enter or click **Look up**. Click **Invite** to send an invitation once the player and room are verified, even while stats are loading. Full team stats stay in the app. The stats sit just above each player’s crest, with win rate on the left, rating in the center and KDA on the right. |
 | Custom lobby | **Split Teams** and **Send reminder** sit side by side. Preview or save a lineup, then choose **Confirm & send** to post it to chat. Once both teams are posted, the app and toolbar share a 20-second cooldown. You can still switch sides. Reminders have a separate 5-second cooldown and name only teammates who still need to move. |
 | Player stats in custom lobbies | Scores, KDA and roles line up across both teams. Names that wrap to a second line are read together. A name in two scripts shows once enough of it is recognized. Ambiguous matches stay blank. |
-| Champion select | Compare ally stats, champion win rates and bench options. Click a recognized bench portrait to request one swap. League decides if it succeeds. |
+| Champion select | Compare ally stats, champion win rates and bench options. Click a recognized bench portrait to request one swap. League decides if it succeeds, and handles the bench itself until you have your champion. A click that did not work says so below the portrait. |
 | Loading screen | Each card is matched to a verified public player on either team. The first results show the match count, win rate and KDA. Scores and tiers appear when the full history arrives. Unverified cards keep their original titles. Labels disappear on entering the map. |
 | Player lookup | Press Ctrl+K in the app or use the Riot ID field in a regular League lobby. Enter only looks up the player. Edit the ID to clear the previous result. Open the eight-axis chart in search, lobby hover cards or teammate details. |
 
