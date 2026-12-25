@@ -1,18 +1,18 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.17](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.17)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.18](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.18)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.17](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.17/HexHerald-2.2.17-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.18](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.18/HexHerald-2.2.18-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## What changed in 2.2.17
+## What changed in 2.2.18
 
-**Clicks on portraits in champion select work again.** On some PCs, Hex Herald only sees a picture of League that Windows passes on. When hardly anything moved, such as with only the countdown running, clicking a bench portrait to swap or a teammate's portrait to open their matches often did nothing. The labels below the portraits also went away for a moment every few seconds when the page stood still. Clicks now count and the labels stay.
+**The [guessing game](#guessing-game) also comes with matched games.** A card appears when a matched ARAM Mayhem game begins. If you joined the leaderboard before, the card asks you once in your first matched champion select, and nothing starts before you choose **Turn on**.
 
-**League handles the bench until you have your champion.** Hex Herald used to take these clicks without swapping.
+**Guess early for more coins.** A right guess made before the game starts earns 75. After the start it begins at 50 and falls by 5 every 30 seconds. You can change an answer until the end, and the number of that moment counts. Every wrong guess cancels a right one, and leaving a question out costs nothing.
 
-**A click that did not work says so.** Below the portrait you see "Could not finish. Try again." or "Bench changed. Select again."
+**Guess next to champion select, and change your mind in the game.** The card also waits in the top right corner of the game. Players only guess about their own team and can choose themselves as MVP. **Scapegoat** is new, **Winner** and **Most tanked** are gone, and ratings take the place of win rates.
 
 ## Review a match
 
@@ -47,17 +47,21 @@ Each team is evaluated separately using this match alone. Winning gives no bonus
 
 ### Guessing game
 
-**New in 2.2.16** · Members of the customs leaderboard get a card in the League client whenever an ARAM Mayhem 5v5 custom begins. A right guess earns coins, a wrong one costs nothing, and getting everything right adds 200. Coins only count for the ranking and for titles in Discord. They cannot be bought or turned into money.
+Members of the customs leaderboard get a card in the League client whenever an ARAM Mayhem game begins: 5v5 customs, and since 2.2.18 matched games. A right guess earns coins, and getting everything right adds 200. Coins only count for the ranking and for titles in Discord. They cannot be bought or turned into money.
 
-![The guessing card. Choose the winner at the top, then one of the ten players in each column](docs/images/hex-herald-2.2.16-guess-en.png)
+![The guessing card. The line at the top shows what a right guess earns now, and every player has a circle for each question](docs/images/hex-herald-2.2.18-guess-en.png)
 
 The picture uses simulated data.
 
-- Three questions come every game: the winner, the MVP and the most damage. One more is drawn at random: most tanked, most kills, most assists, most deaths, or whether there will be a pentakill.
-- **Players** guess in champion select. They do not guess the winner and can only choose a teammate as MVP. **League friends who are not playing** guess on the home page or in a lobby until three minutes into the game, and can change their choices until then. The friend in the game needs 2.2.16 or later running and has to be on the leaderboard too.
-- People without the app can guess in Discord when somebody in the game has linked the Hex Herald bot and sits in a voice channel of that server.
-- After the game, the result appears on the end screen, the home page and in the lobby. The MVP is the best review score of each team, and either one counts. Remakes and unfinished games do not count.
-- Drag the card to move it, right-click to put it back, or fold it. Turn it off under **Settings → Lobby and teams → Guessing game**. [Data and privacy](#data-and-privacy) says what it sends.
+- **Early guesses earn more.** An answer given before the game starts earns 75. After the start it begins at 50, falls by 5 every 30 seconds and ends at 25. The pentakill brings less: 45 before the start, then 30, falling by 3. Friends who watch can only guess after the start. You get the number the card showed when you chose. You can change an answer until the end, and the number of that moment counts.
+- **Every wrong guess cancels a right one,** starting with the one worth the least. A question you leave out is not wrong. A game never earns less than 0 and never takes coins you already have, so skip what you are not sure about.
+- Every game asks for the MVP, the scapegoat and the most damage. One more is drawn at random: most kills, most assists, most deaths, or whether there will be a pentakill. The MVP has the highest review score of a team, and the scapegoat the lowest.
+- **Players** can guess from the first second of champion select, on the right side of the client. In the game, a line in the top right corner opens the card again. They only guess about their own five. They can choose themselves as MVP, but not as scapegoat or for the most deaths. If somebody in a matched champion select hides their name, the round begins with the game.
+- **League friends who are not playing** guess about all ten on the home page or in a lobby. Each team has an MVP and a scapegoat, and either one counts. The friend in the game needs Hex Herald running and has to be on the leaderboard too.
+- Guessing ends three minutes into the game. People without the app can guess in Discord when somebody in the game has linked the Hex Herald bot and sits in a voice channel of that server.
+- In matched games, the five opponents go by their champion instead of their name. The number beside each player is the SIDO+ rating. ≈ marks an estimate, and — means there is none.
+- After the game, the result appears on the end screen, the home page and in the lobby. For matched games it also stays until your next champion select. Remakes and unfinished games do not count.
+- Drag the card to move it, right-click to put it back, or fold it. Turn it off under **Settings → Lobby and teams → Guessing game**. **Guess in matched games** below it only covers matched games. [Data and privacy](#data-and-privacy) says what it sends.
 
 ## Get started
 
@@ -188,8 +192,10 @@ For **damage** on a five-player team, dealing 20% of your team’s damage to cha
 - Windows encrypts the local profile cache, favorites and personal records separately for each account. Exporting anonymous diagnostics creates a local file. You decide whether to share it. It includes the state of your last three reports, without account names, match IDs or tokens.
 - Hex Herald uses the local League client and Riot match history services. Text recognition runs locally. Screenshots are not uploaded. Settings live in `%LOCALAPPDATA%\LobbyBuddy-Rust`. A [resg.top](https://resg.top/) statistics snapshot is bundled. Refresh stats separately from app updates in **Data and diagnostics**.
 - **The shared leaderboard is off by default.** **My rating** and your own ranks work without it and upload nothing. After you agree, Hex Herald sends your eligible customs of the last 90 days and later ones over HTTPS: start time to the minute, length, and for all ten players the game name, side, champion, result, kills, assists and damage. The game name, without the tag, and the totals are public.
-- The organizer also receives your current rating and your rating before each custom game. Account and match numbers are sent only as codes made with the leaderboard's own key. Tags, chat, screenshots, sign-in data and matchmade games are not sent. The data is stored with Cloudflare: games for 90 days, ratings for 60 days, backups for up to 30 more. Deleting removes your ratings, games only you sent and your name from the ranking. Copies others have saved cannot be taken back.
-- **The guessing game sends names before the game starts.** It is on by default once you are on the leaderboard. When champion select of a custom game begins, Hex Herald sends the game names of all ten players, without the tag, and their sides. The champions follow when the game starts, and the results when it ends. Once the game has started, Discord and League friends with this app can see the names. While League friends play a custom game, the app asks the service for their round with codes that are not kept. The list of players and everybody's guesses are deleted one day after the game. With **Guessing game** off, none of this is sent.
+- The organizer also receives your current rating and your rating before each custom game. Account and match numbers are sent only as codes made with the leaderboard's own key. Tags, chat, screenshots and sign-in data are not sent. Matched games stay out of the ranking. They are only used for the guessing game, and you can turn that off. The data is stored with Cloudflare: games for 90 days, ratings for 60 days, backups for up to 30 more. Deleting removes your ratings, games only you sent and your name from the ranking. Copies others have saved cannot be taken back.
+- **The guessing game sends names before the game starts.** It is on by default once you are on the leaderboard. When champion select begins, Hex Herald sends game names, without the tag, and sides: all ten in a custom game, only you and your teammates in a matched one. The champions and SIDO+ ratings of all ten follow when the game starts, and the results when it ends. Once the game has started, Discord and League friends with this app can see them. The names of the five opponents in a matched game are not sent. If others hide their name in League, neither their name nor their rating is sent. Yours is sent even then, so that friends can recognize you.
+- If you joined before 2.2.18, no matched game and no rating is sent for the guessing game until you choose **Turn on** on the card.
+- While League friends play ARAM Mayhem, the app asks the service for their round with codes that are not kept. The list of players and everybody's guesses are deleted one day after the game. Results already posted in a Discord channel stay there. With **Guessing game** off, none of this is sent.
 
 ## Link Discord reports once
 
