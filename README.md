@@ -1,18 +1,18 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.18](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.18)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.19](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.19)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.18](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.18/HexHerald-2.2.18-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.19](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.19/HexHerald-2.2.19-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## What changed in 2.2.18
+## What changed in 2.2.19
 
-**The [guessing game](#guessing-game) also comes with matched games.** A card appears when a matched ARAM Mayhem game begins. If you joined the leaderboard before, the card asks you once in your first matched champion select, and nothing starts before you choose **Turn on**.
+**The two sides are now called Team 1 and Team 2.** League uses the same numbers for the two columns of a custom lobby. Team 1 is the left one, and the colours stay. The team list in the lobby chat uses these names as well.
 
-**Guess early for more coins.** A right guess made before the game starts earns 75. After the start it begins at 50 and falls by 5 every 30 seconds. You can change an answer until the end, and the number of that moment counts. Every wrong guess cancels a right one, and leaving a question out costs nothing.
+**Names between bars, such as “ılı”, now get their rating.** The ı is an i without its dot. Text recognition took it for another letter, so that row of a custom lobby stayed empty.
 
-**Guess next to champion select, and change your mind in the game.** The card also waits in the top right corner of the game. Players only guess about their own team and can choose themselves as MVP. **Scapegoat** is new, **Winner** and **Most tanked** are gone, and ratings take the place of win rates.
+**Since 2.2.18, the [guessing game](#guessing-game) also comes with matched games.** A right guess made before the game starts earns 75 coins. After the start it begins at 50 and falls by 5 every 30 seconds. Every wrong guess cancels a right one, and leaving a question out costs nothing.
 
 ## Review a match
 
