@@ -1,16 +1,16 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.2.19 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.19)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.2.20 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.20)
 
 在 League 组队房间的顶栏查战绩、邀请玩家，在自定义房间预览分队、提醒换边。进游戏后，海克斯卡片上方会显示推荐，打开商店还能查看当前英雄的出装建议。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.2.19 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.19/HexHerald-2.2.19-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.2.20 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.20/HexHerald-2.2.20-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## 2.2.19 更新
+## 2.2.20 更新
 
-**蓝队、红队改叫 Team 1 和 Team 2。** 和 League 自定义房间里两列的编号一致，Team 1 是左边那队，颜色不变。发到房间聊天的分队名单也用这两个名字。
+**全屏模式下，游戏里不再显示竞猜卡片。** 有玩家反馈，开着有奖竞猜时，进游戏后会一直闪回桌面。全屏的游戏上面一出现别的窗口，就可能这样。选英雄时照样能猜。想在开打后接着改，请把 League 的窗口模式改成无边框或窗口化。
 
-**名字两边带「ılı」的人也显示评分。** 里面的 ı 是没有点的 i，以前文字识别会认成别的字，自定义房间里那一行就一直空着。
+**从 2.2.19 起，两队叫 Team 1 和 Team 2。** 和 League 自定义房间里两列的编号一致，Team 1 是左边那队。发到房间聊天的分队名单也用这两个名字。
 
 **从 2.2.18 起，匹配局也有[有奖竞猜](#有奖竞猜)。** 开打前猜中一题 +75，开打后从 +50 起，每 30 秒少 5。每猜错一题，就抵掉一题猜对的，没猜的不算错。
 
@@ -56,7 +56,7 @@
 - **越早猜，猜中的币越多。** 开打前选的是 +75，开打后从 +50 起，每 30 秒少 5，最后 30 秒是 +25。会不会出五杀少一些，开打前 +45，开打后从 +30 起，每 30 秒少 3。没上场的人开打后才能猜。选中时卡片上写多少，猜中就拿多少。截止前随时能改，改了按改的时候算。
 - **每猜错一题，就抵掉一题猜对的，** 先抵币最少的。没猜的不算错。一局最少 0 币，以前攒的不会少。没把握的题可以不猜。
 - 每局都有 MVP、战犯和伤害第一，再从击杀最多、助攻最多、死得最多和会不会出五杀里抽一题。MVP 是队里复盘分最高的人，战犯是最低的。
-- **上场的人**一进选人就能猜，卡片展开在客户端右侧。开打后，载入画面和游戏右上角留着一行，点开能改。只猜自己队五个人，MVP 可以选自己，战犯和死得最多不能。匹配选人时有人隐藏了名字，就等开打再猜。
+- **上场的人**一进选人就能猜，卡片展开在客户端右侧。开打后，载入画面和游戏右上角留着一行，点开能改。这时游戏要用无边框或窗口模式，全屏模式下不显示。只猜自己队五个人，MVP 可以选自己，战犯和死得最多不能。匹配选人时有人隐藏了名字，就等开打再猜。
 - **没上场的 League 好友**在客户端首页或房间里猜双方十个人。MVP 和战犯两队各有一个，猜中哪个都算。打这局的那位好友也要开着助手，并加入内战排行榜。
 - 都是开打 3 分钟后截止。上场的人绑定过海克斯传令官机器人，并坐在群里的语音频道时，没装助手的人也能在 Discord 里猜。
 - 匹配局里对面五个人不写名字，写英雄。名字旁边是 SIDO+ 评分，「≈」是暂估，查不到的显示「—」。

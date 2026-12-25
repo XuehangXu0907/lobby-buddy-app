@@ -1,16 +1,16 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.19](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.19)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.20](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.20)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.19](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.19/HexHerald-2.2.19-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.20](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.20/HexHerald-2.2.20-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## What changed in 2.2.19
+## What changed in 2.2.20
 
-**The two sides are now called Team 1 and Team 2.** League uses the same numbers for the two columns of a custom lobby. Team 1 is the left one, and the colours stay. The team list in the lobby chat uses these names as well.
+**The guessing card no longer shows over a game in full screen mode.** A player reported that the game kept dropping to the desktop while the guessing game was on. A game in full screen mode can do that whenever another window appears above it. You can still guess in champion select. To change a guess after the start, set the window mode of League to borderless or windowed.
 
-**Names between bars, such as “ılı”, now get their rating.** The ı is an i without its dot. Text recognition took it for another letter, so that row of a custom lobby stayed empty.
+**Since 2.2.19, the two sides are called Team 1 and Team 2.** League uses the same numbers for the two columns of a custom lobby. Team 1 is the left one. The team list in the lobby chat uses these names as well.
 
 **Since 2.2.18, the [guessing game](#guessing-game) also comes with matched games.** A right guess made before the game starts earns 75 coins. After the start it begins at 50 and falls by 5 every 30 seconds. Every wrong guess cancels a right one, and leaving a question out costs nothing.
 
@@ -56,7 +56,7 @@ The picture uses simulated data.
 - **Early guesses earn more.** An answer given before the game starts earns 75. After the start it begins at 50, falls by 5 every 30 seconds and ends at 25. The pentakill brings less: 45 before the start, then 30, falling by 3. Friends who watch can only guess after the start. You get the number the card showed when you chose. You can change an answer until the end, and the number of that moment counts.
 - **Every wrong guess cancels a right one,** starting with the one worth the least. A question you leave out is not wrong. A game never earns less than 0 and never takes coins you already have, so skip what you are not sure about.
 - Every game asks for the MVP, the scapegoat and the most damage. One more is drawn at random: most kills, most assists, most deaths, or whether there will be a pentakill. The MVP has the highest review score of a team, and the scapegoat the lowest.
-- **Players** can guess from the first second of champion select, on the right side of the client. In the game, a line in the top right corner opens the card again. They only guess about their own five. They can choose themselves as MVP, but not as scapegoat or for the most deaths. If somebody in a matched champion select hides their name, the round begins with the game.
+- **Players** can guess from the first second of champion select, on the right side of the client. In the game, a line in the top right corner opens the card again. That needs borderless or windowed mode. They only guess about their own five. They can choose themselves as MVP, but not as scapegoat or for the most deaths. If somebody in a matched champion select hides their name, the round begins with the game.
 - **League friends who are not playing** guess about all ten on the home page or in a lobby. Each team has an MVP and a scapegoat, and either one counts. The friend in the game needs Hex Herald running and has to be on the leaderboard too.
 - Guessing ends three minutes into the game. People without the app can guess in Discord when somebody in the game has linked the Hex Herald bot and sits in a voice channel of that server.
 - In matched games, the five opponents go by their champion instead of their name. The number beside each player is the SIDO+ rating. ≈ marks an estimate, and — means there is none.
