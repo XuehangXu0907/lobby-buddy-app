@@ -1,92 +1,115 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.2.20](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.2.20)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.3.0](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.3.0)
 
-Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. Hex Herald runs without Pengu Loader.
+Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. After the game, see everybody's score and the MVP right in the League client. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.2.20](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.2.20/HexHerald-2.2.20-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.3.0](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.3.0/HexHerald-2.3.0-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## What changed in 2.2.20
+## What changed in 2.3.0
 
-**The guessing card no longer shows over a game in full screen mode.** A player reported that the game kept dropping to the desktop while the guessing game was on. A game in full screen mode can do that whenever another window appears above it. You can still guess in champion select. To change a guess after the start, set the window mode of League to borderless or windowed.
+**Hex Herald opens as a large window.** A column at the left lists every page and the nine groups of the settings, one click away. The home page shows the scores of your last game, the top five of the leaderboard and the common switches. If you prefer the small window, drag it narrow and it looks as it did before.
+
+![The home page of 2.3.0. All pages and settings groups at the left, the last game and the leaderboard in the middle, optional steps and quick settings at the right](docs/images/hex-herald-2.3.0-home-en.png)
+
+The picture uses simulated data.
+
+**On your first visit, look at the top right of the home page.** **Still to set up** lists only what is missing. Gold entries are needed, and one press turns them on.
+
+**Read the review right in the League client.** After every ARAM Mayhem game, a card beside the end screen lists everybody's score, share of the damage and kills, and marks the MVP and the worst player. The results of the [guessing game](#guessing-game) are marked in the same table.
+
+**In the game, the guessing card opens by itself at the upper left,** even if you have answered everything in champion select. You can change your guesses for three minutes, or close the card with **×**. It needs borderless or windowed mode and stays away in full screen mode.
 
 **Since 2.2.19, the two sides are called Team 1 and Team 2.** League uses the same numbers for the two columns of a custom lobby. Team 1 is the left one. The team list in the lobby chat uses these names as well.
 
-**Since 2.2.18, the [guessing game](#guessing-game) also comes with matched games.** A right guess made before the game starts earns 75 coins. After the start it begins at 50 and falls by 5 every 30 seconds. Every wrong guess cancels a right one, and leaving a question out costs nothing.
-
 ## Review a match
 
-Open **Review** on the top bar to revisit up to 20 recent ARAM Mayhem games, including custom 5v5s. The first view shows your five players. **All 10** adds the other side, with each player still compared only with their own teammates.
+Open **Match review** in the left column to revisit up to 20 recent ARAM Mayhem games, including custom 5v5s. All ten players are at the left. The details of the selected one are at the right, starting with you. Each player is still compared only with their own teammates.
 
-Select a player’s score to see how much **Personal**, **Teamwork** and **Pressure** contributed. Hover over a stat to see its weight and impact on the score.
+The details show how much **Personal**, **Teamwork** and **Pressure** contributed. Hover over a stat to see its weight and impact on the score.
 
 The starting weights are 50% Personal, 35% Teamwork and 15% Pressure. The review can give more weight to tanking, protecting allies, crowd control or fight participation when those are your strengths. Tanking can count for up to 25%, ally healing and shielding for up to 30% and crowd control for up to 20%. Tanking is the damage a player took plus self-mitigated damage, the part that armor, magic resistance, shields and damage reduction held off. Select a player to see how damage per 1,000 gold and protection affect the score. Missing ally healing and shielding appear as **—**. Self-healing does not count as ally protection.
 
 Each team is evaluated separately using this match alone. Winning gives no bonus. The review total does not feed into the long-term rating or team balancing.
 
+### The review in the League client
+
+**New in 2.3.0** · After every ARAM Mayhem game, matched or custom 5v5, a **Review** card appears beside the League end screen. You do not have to join the leaderboard, and it also comes with the guessing game turned off. The last card in the picture of the [guessing game](#guessing-game) shows what it looks like.
+
+- It lists everybody's review score, share of the team's damage and kills, best score first. 🏆 marks the MVP of each team, 🍲 the worst player, and the main reason stands below the name. Custom games show both teams, matched games only yours.
+- After you leave the end screen, the card stays on the client's home page and in lobbies for ten minutes, or until your next champion select. **×** closes it for this game.
+- Remakes, games under five minutes, games with bots and other modes have none. **≈** in front of a score means that League did not send all the data.
+- Turn it off under **Settings → Guesses and review → Review card after a game**.
+
 ## Find games you played together
 
 - Open **My matches**, look up a Riot ID or select a teammate's portrait. Each row shows the result, KDA, augments and items. **Shared matches** lets you find games as allies or opponents.
 - Select a match, then an underlined player name to follow a verified public Riot ID. Use the path at the top or press Esc to go back. History loads in batches, up to 1,000 games from the last 60 days when available from League.
-- **Ranks** in the top bar opens the [customs leaderboard](#customs-leaderboard). **Tonight** tracks eligible customs with a verified pre-game lineup and result. Team splits show how reliable the available data is. You can also review past SIDO predictions, save frequent contacts, compare bench picks and explore your augment results by champion. The shop can highlight the next item based on your inventory, gold and augments.
+- **Customs leaderboard** in the left column opens the [ranking](#customs-leaderboard). **Tonight** tracks eligible customs with a verified pre-game lineup and result. Team splits show how reliable the available data is. You can also review past SIDO predictions, save frequent contacts, compare bench picks and explore your augment results by champion. The shop can highlight the next item based on your inventory, gold and augments.
 
 ## Customs leaderboard
 
-**New in 2.2.9** · Select **Ranks** in the top bar to see places, wins, win rate, average damage and fight participation for tonight, 7, 30 or 90 days, plus the best duos and your toughest opponents. Only ARAM Mayhem 5v5 customs with ten real players count. Games you played while Hex Herald was closed are filled in from your own League history. This part stays on your PC.
+**New in 2.2.9** · Select **Customs leaderboard** in the left column to see places, wins, win rate, average damage and fight participation for tonight, 7, 30 or 90 days, plus the best duos and your toughest opponents. Only ARAM Mayhem 5v5 customs with ten real players count. Games you played while Hex Herald was closed are filled in from your own League history. This part stays on your PC.
 
 **Join the leaderboard** to rank your games together with everybody's, including games you did not play. Everybody who uses Hex Herald can join without an invitation. Before anything is sent, one page shows who receives what.
 
-**From 2.2.11 on, Hex Herald introduces it once.** The first time you open the app after the update, the window below appears when you are idle and leads you through joining. Choose **Not now** and it does not come back. You can still join from **Ranks** in the top bar. Members and people who left do not see it. After a new installation, the setup guide comes first and the introduction at the next start.
+**From 2.2.11 on, Hex Herald introduces it once.** The first time you open the app after the update, the window below appears when you are idle and leads you through joining. Choose **Not now** and it does not come back. You can still join from **Customs leaderboard** in the left column. Members and people who left do not see it. After a new installation, the setup guide comes first and the introduction at the next start.
 
-![The window that introduces the leaderboard. Next shows who can see what](docs/images/hex-herald-2.2.11-join-en.png)
+![The window that introduces the leaderboard. Next shows who can see what](docs/images/hex-herald-2.3.0-join-en.png)
 
 - **It is public.** Your eligible customs of the last 90 days and later ones appear on the [public ranking](https://herald.hexherald-ranklist.workers.dev/board) with the game names and results of all ten players, also of players without Hex Herald. Tell the people you play with before you join.
-- Your current rating and your rating before each custom game go only to the organizer, who uses them to check how accurate the ratings are.
+- Your current rating and your rating before each custom game go only to the organizer, who uses them to check how accurate the ratings are. The guessing game shows your current rating.
 - Pause, leave or delete at any time under **Leaderboard settings**. The organizer can hide a player or remove a member.
 - One member in a game is enough to count it, so the ranking relies on trust. Do not use it for prizes.
 
 ### Guessing game
 
-Members of the customs leaderboard get a card in the League client whenever an ARAM Mayhem game begins: 5v5 customs, and since 2.2.18 matched games. A right guess earns coins, and getting everything right adds 200. Coins only count for the ranking and for titles in Discord. They cannot be bought or turned into money.
+Members of the customs leaderboard get a card in the League client whenever an ARAM Mayhem game begins, custom 5v5s and matched games alike. A right guess earns coins, and getting everything right adds 200. Coins only count for the ranking and for titles in Discord. They cannot be bought or turned into money.
 
-![The guessing card. The line at the top shows what a right guess earns now, and every player has a circle for each question](docs/images/hex-herald-2.2.18-guess-en.png)
+![The three stages of the card: press a circle in champion select, the card opens by itself in the game, and the review afterwards shows the results in the same table](docs/images/hex-herald-2.3.0-guess-en.png)
 
 The picture uses simulated data.
 
-- **Early guesses earn more.** An answer given before the game starts earns 75. After the start it begins at 50, falls by 5 every 30 seconds and ends at 25. The pentakill brings less: 45 before the start, then 30, falling by 3. Friends who watch can only guess after the start. You get the number the card showed when you chose. You can change an answer until the end, and the number of that moment counts.
-- **Every wrong guess cancels a right one,** starting with the one worth the least. A question you leave out is not wrong. A game never earns less than 0 and never takes coins you already have, so skip what you are not sure about.
-- Every game asks for the MVP, the scapegoat and the most damage. One more is drawn at random: most kills, most assists, most deaths, or whether there will be a pentakill. The MVP has the highest review score of a team, and the scapegoat the lowest.
-- **Players** can guess from the first second of champion select, on the right side of the client. In the game, a line in the top right corner opens the card again. That needs borderless or windowed mode. They only guess about their own five. They can choose themselves as MVP, but not as scapegoat or for the most deaths. If somebody in a matched champion select hides their name, the round begins with the game.
-- **League friends who are not playing** guess about all ten on the home page or in a lobby. Each team has an MVP and a scapegoat, and either one counts. The friend in the game needs Hex Herald running and has to be on the leaderboard too.
+- **Early guesses earn more.** An answer given before the game starts earns 75. After the start it begins at 50, falls by 5 every 30 seconds and ends at 25. The pentakill brings less: 45 before the start, then 30, falling by 3. Friends who watch can only guess after the start. The title bar of the card shows what a right guess earns now, and you get the number of the moment you chose. You can change an answer until the end, and the number of that moment counts.
+- **Every wrong guess cancels a right one,** starting with the one worth the least. A question you leave out is not wrong. A game never earns less than 0 and never takes coins you already have, so skip what you are not sure about. Hover over the title bar to read this rule.
+- Every game asks for the MVP, the worst player and the most damage. One more is drawn at random: most kills, most assists, most deaths, or whether there will be a pentakill. The MVP has the highest review score of a team, and the worst player the lowest.
+- **Players** can guess from the first second of champion select, on the right side of the client. In the game, the card opens by itself at the upper left, even if everything is answered, and you can still change your guesses. **—** folds it to one line, **×** closes it. Closed in champion select, it opens again in the game. Closed in the game, it stays away for this game. It needs borderless or windowed mode and does not show in full screen mode.
+- Players only guess about their own five. They can choose themselves as MVP, but not as the worst player or for the most deaths. If somebody in a matched champion select hides their name, the round begins with the game.
+- **League friends who are not playing** guess about all ten on the home page or in a lobby. Each team has an MVP and a worst player, and either one counts. The friend in the game needs Hex Herald running and has to be on the leaderboard too.
 - Guessing ends three minutes into the game. People without the app can guess in Discord when somebody in the game has linked the Hex Herald bot and sits in a voice channel of that server.
 - In matched games, the five opponents go by their champion instead of their name. The number beside each player is the SIDO+ rating. ≈ marks an estimate, and — means there is none.
-- After the game, the result appears on the end screen, the home page and in the lobby. For matched games it also stays until your next champion select. Remakes and unfinished games do not count.
-- Drag the card to move it, right-click to put it back, or fold it. Turn it off under **Settings → Lobby and teams → Guessing game**. **Guess in matched games** below it only covers matched games. [Data and privacy](#data-and-privacy) says what it sends.
+- The result of your own game is marked on the [review card](#the-review-in-the-league-client): a green ring for a right guess, a red one for a wrong guess, and at the bottom how many were right and wrong and the coins you got. The result of a friend's game appears on the client's home page and in lobbies. For matched games it also stays until your next champion select. Remakes and unfinished games do not count.
+- Drag the card to move it, or right-click to put it back. Turn it off under **Settings → Guesses and review → Guessing game**. **Guess in matched games** below it only covers matched games. [Data and privacy](#data-and-privacy) says what it sends.
 
 ## Get started
 
 1. Run `HexHerald.exe` directly, or use the MSI for Start menu and desktop shortcuts. Pick one download. `LobbyBuddy.exe` is the same file under the name League Forge looks for.
 2. Sign in to League and set the game to **Borderless** or **Windowed**. Hex Herald checks for Windows text recognition, WebView2 and the Visual C++ x64 runtime. If a component is missing, confirm the download. Windows may ask for administrator approval.
-3. On a first install or your first upgrade from Lobby Buddy, a three-step guide appears when you are idle. Preview the settings before saving. Reopen **Quick setup** from the gear menu at any time.
+3. On a first install or your first upgrade from Lobby Buddy, a three-step guide appears when you are idle. Preview the settings before saving. Reopen **Quick setup** at the top right of the settings page at any time.
+4. Look at **Still to set up** at the top right of the home page. Gold entries are needed: text recognition, the League overlay and the window mode of the game. Only what is missing appears, one press turns it on, and the number beside **Settings** counts what is left. **Optional** has the customs leaderboard, Discord match reports and Start with Windows. Choose **Hide** if you do not want them.
 
-Enter `Name#Tag` on the home screen and press Enter to look up a player. The team preview, champion select, augment guide and settings share one **390 × 414** window. Press Esc to go back. Drag an edge to resize. The pin keeps the window on top without resizing it.
-
-![Hex Herald home screen with player search, the last game, your place in the leaderboard and quick settings](docs/images/hex-herald-2.2.11-home-en.png)
+![The home page on the first visit. The top right lists what is still to set up](docs/images/hex-herald-2.3.0-first-en.png)
 
 The picture uses simulated data.
 
-**Share** in the top bar copies the link to the latest release page, where friends choose the EXE or the installer. The link carries no account, game history or pairing code. Under **Settings → Help and feedback**, **Report a bug** lets you write a description. Choose **Copy report** to keep it local. Only **Submit publicly** sends your text and app version to the feedback service, which creates a public GitHub issue without requiring you to sign in. Leave out private details and credentials.
+The window opens at **1240 × 800** and shrinks to fit a smaller screen. Enter `Name#Tag` on the home page and press Enter to look up a player, or press Ctrl+K on any other page. Ctrl+1 to Ctrl+7 switch pages, and Esc goes back. The window remembers its size and place. Below a width of 900 pixels it becomes the small window, with the navigation at the top. The pin at the bottom left keeps the window on top without resizing it.
+
+**Share** at the bottom left copies the link to the latest release page, where friends choose the EXE or the installer. The link carries no account, game history or pairing code. Under **Settings → Help and feedback**, **Report a bug** lets you write a description. Choose **Copy report** to keep it local. Only **Submit publicly** sends your text and app version to the feedback service, which creates a public GitHub issue without requiring you to sign in. Leave out private details and credentials.
 
 ## Find a setting
 
-Open the gear menu for **Quick settings**. The eight switches cover auto-accept, the League overlay, player scores and team averages, loading screen stats, augment recommendations, item recommendations, and the two startup options. Scroll down for **Language and window** and all other settings.
+The column at the left lists nine groups below **Settings**: General, Lobby and teams, Champion select, Loading screen, In game, Guesses and review, Discord match reports, Data and diagnostics, and Help and feedback. Select one to go straight to it. The groups in the middle follow the course of a game.
+
+The 13 most common switches are also on the home page under **Quick settings**, and the current stage of your game lights up. The app language, the startup options and automatic updates are under **General**.
+
+![The settings page. Optional steps at the top, and below them every switch in groups](docs/images/hex-herald-2.3.0-settings-en.png)
 
 - **Start with Windows** launches Hex Herald when you sign in to your Windows account.
 - **Start in the system tray** hides the window on launch. Double-click the tray icon or open Hex Herald again to bring it back. **Close to tray** controls what happens when you close the window.
 
 Enable both for a quiet launch at sign-in. Both default to off for a new installation. Upgrades consolidate recognized, enabled Lobby Buddy and Hex Herald startup entries for the current user. Entries disabled by Windows stay disabled. To re-enable them, open **Windows Settings → Apps → Startup**. Automatic updates preserve the current window state.
 
-Press **Ctrl+F** in Settings and type a term such as \`swap\`, \`boots\` or \`OCR\`. If a switch needs another option enabled, you can turn it on in the same results. Press **Esc** to clear the search and return to your previous position. Press it again to go back.
+Press **Ctrl+F** in Settings and type a term such as `swap`, `boots` or `OCR`. If a switch needs another option enabled, you can turn it on in the same results. Press **Esc** to clear the search and return to your previous position. Press it again to go back.
 
 ## Checking labels in League
 
@@ -110,7 +133,7 @@ The guide includes 240 local descriptions. For example, Clown College lists its 
 - **Reroll tips** keep your best offer and mark one weaker slot **Reroll** only when the full set is identified, the button is available and enough same-rarity alternatives look stronger. No reroll is suggested if the best card is A or higher. The choice stays with you.
 - Before your first pick, the upper row suggests a partner. Once you have augments, look for teal synergy or coral conflict tips. Ratings and game counts stay aligned when you reroll or turn tips off.
 - Viego keeps his augment recommendations and owned augments through possessions. If you start the app during a possession and the client cannot confirm the lineup, the app corrects the champion when Viego returns to his own body.
-- Missing a label? Move the pointer away, wait for the reroll to finish and check the recognition language in Settings. The app keeps trying when focus moves away. Minimizing the game, exclusive fullscreen and obscured cards can prevent recognition.
+- Missing a label? Move the pointer away, wait for the reroll to finish and check the text recognition language under **Settings → In game**. The app keeps trying when focus moves away. Minimizing the game, exclusive fullscreen and obscured cards can prevent recognition.
 
 ## Item suggestions in the shop
 
@@ -118,25 +141,25 @@ The guide includes 240 local descriptions. For example, Clown College lists its 
 
 Hex Herald ranks builds by win rate and sample size for your champion in the site-wide **top 10%** group on [ResG](https://www.resg.top/). The strip shows game counts only. Each set appears once in its highest-ranked purchase order. Starters and four-item builds require at least 30 games. When fewer than three boots meet that threshold, gray counts mark smaller samples. This filter leaves champion win rates, augment recommendations and SIDO ratings unchanged.
 
-**Builds for your augments** gives extra weight to recorded sets that fit your chosen augments, inventory and the visible enemy lineup. Teal outlines mark matching items. With Steel Your Heart, look for Heartsteel. Back to Basics lowers the priority of unpurchased items that rely on your ultimate. Counts still describe the original paths, pooled across augments. You can switch build and reroll tips separately in **Settings → In-game tips and recognition**.
+**Builds for your augments** gives extra weight to recorded sets that fit your chosen augments, inventory and the visible enemy lineup. Teal outlines mark matching items. With Steel Your Heart, look for Heartsteel. Back to Basics lowers the priority of unpurchased items that rely on your ultimate. Counts still describe the original paths, pooled across augments. You can switch build and reroll tips separately in **Settings → In game**.
 
-- Turn **Item recommendations** on or off under **Settings → Quick settings**.
+- Turn **Item recommendations** on or off under **Settings → In game**. **Shop items** in the quick settings on the home page is the same switch.
 - **Settings → Data and diagnostics** shows separate versions and dates for champion and augment stats and for item suggestions. New installations check daily. Upgrades preserve your setting. Select **Update** to check now. Offline, the app uses the newest valid local data.
 
 ### Builds in the game shop
 
-**New in 2.2.8, off by default** · Turn on **Settings → In-game tips and recognition → Add builds to the game shop**. When you pick an ARAM Mayhem champion, Hex Herald saves one starter, up to three four-item builds and boots as the League item set **Hex Herald**. Open that set in the game shop and click an icon to buy.
+**New in 2.2.8, off by default** · Turn on **Settings → In game → Add builds to the game shop**. When you pick an ARAM Mayhem champion, Hex Herald saves one starter, up to three four-item builds and boots as the League item set **Hex Herald**. Open that set in the game shop and click an icon to buy.
 
 - From 2.2.9 on, the title of a build names up to three augments it suits. Up to three more builds follow for augments that none of the usual ones fit.
 - The set is written before the game, so it does not change with your purchases. The strip next to the shop still shows the next item.
 - Hex Herald only adds, updates or removes its own set. Before it is added for the first time, your list is copied to `item-sets.backup.json` on this PC. Turning the switch off removes the set.
-- Can't find the set in the game shop? Let us know with **Report a bug**.
+- Can't find the set in the game shop? Let us know under **Settings → Help and feedback → Report a bug**.
 
 ## In League
 
 | Stage | What you can do |
 | --- | --- |
-| Lobby and queue | Enter `Name#Tag` on the party toolbar and press Enter or click **Look up**. Click **Invite** to send an invitation once the player and room are verified, even while stats are loading. Full team stats stay in the app. The stats sit just above each player’s crest, with win rate on the left, rating in the center and KDA on the right. |
+| Lobby and queue | Enter `Name#Tag` on the party toolbar and press Enter or click **Look up**. Click **Invite** to send an invitation once the player and room are verified, even while stats are loading. The app's home page lists the recent win rate, KDA, number of games and rating of your party at the top. The stats sit just above each player’s crest, with win rate on the left, rating in the center and KDA on the right. |
 | Custom lobby | **Split Teams** and **Send reminder** sit side by side. Preview or save a lineup, then choose **Confirm & send** to post it to chat. Once both teams are posted, the app and toolbar share a 20-second cooldown. You can still switch sides. Reminders have a separate 5-second cooldown and name only teammates who still need to move. |
 | Player stats in custom lobbies | Scores, KDA and roles line up across both teams. Names that wrap to a second line are read together. A name in two scripts shows once enough of it is recognized. Ambiguous matches stay blank. |
 | Champion select | Compare ally stats, champion win rates and bench options. Click a recognized bench portrait to request one swap. League decides if it succeeds, and handles the bench itself until you have your champion. A click that did not work says so below the portrait. |
@@ -165,7 +188,7 @@ Hover over a player’s name or stats for details. When you have played together
 
 **SIDO+ is the rating everywhere**: lobbies, champion select, player search, loading cards and automatic team balancing. Since 2.2.13 there is no choice of model. If you had chosen original SIDO or V3.2, you get SIDO+ after the update. Your visibility settings stay as they are.
 
-Under **Find player → My rating**, see your score and four weighted contributions. Personal performance counts for 40–50%, teamwork for 10–20%, allied performance for 20% and opponent suppression for 20%. **Settings → Lobby and teams → How ratings work** has a short explanation.
+Under **Find player → My rating**, see your score and four weighted contributions. Personal performance counts for 40–50%, teamwork for 10–20%, allied performance for 20% and opponent suppression for 20%. **Settings → Data and diagnostics → How ratings work** has a short explanation.
 
 Fight participation and structure damage account for 8% and 2% of the total. Other players on the same champion in your sample determine how much weight goes to effective tanking and protection (up to 6% combined) and control (up to 4%). Unused weight stays with personal performance. Win rate and KDA earn no extra points. These weights are specific to Hex Herald. Regular teammates can affect the estimates.
 
@@ -173,13 +196,14 @@ Fight participation and structure damage account for 8% and 2% of the total. Oth
 
 SIDO+ uses complete ten-player scoreboards from up to 200 eligible ARAM Mayhem matches over the last 60 days. Custom games, early surrenders, duplicates and games under five minutes are excluded. With fewer than 40 complete games or a partial history, **≈** marks an estimate. Players with no usable data stay unrated and count as 50 for balancing. The local custom-game validation record keeps the original SIDO calculation so past results remain comparable.
 
-The eight outer values on the radar compare your performance with your teammates, with 50 as the team average. The center shows your SIDO+ rating. Tier thresholds stay the same. Turn off **Loading scores and tiers** under **Champion select and loading** to keep just win rate and KDA.
+The eight outer values on the radar compare your performance with your teammates, with 50 as the team average. The center shows your SIDO+ rating. Tier thresholds stay the same. Turn off **Loading scores and tiers** under **Settings → Loading screen** to keep just win rate and KDA.
 
 For **damage** on a five-player team, dealing 20% of your team’s damage to champions earns 50 points for that game. A 32% share earns 80 points. A share of 40% or more earns 100. The profile averages these individual game scores, halving the weight every 20 games back.
 
 ## Updates and window behavior
 
-- **Settings → Data and diagnostics → Automatically update and restart the app** is on by default. Hex Herald checks at startup and every six hours. Choose **Check for a new version** to check sooner. Only the helper restarts after verification, even during queue, champion select or a game. Labels may briefly disappear.
+- **Settings → General → Automatically update and restart the app** is on by default. Hex Herald checks at startup and every six hours. Choose **Check for a new version** to check sooner. Only the helper restarts after verification, even during queue, champion select or a game. Labels may briefly disappear.
+- From 2.3.0 on, the window remembers its size, its place and whether it was maximized. The first update to 2.3.0 replaces the small window with the large one. If you make it smaller afterwards, it stays that way.
 - Starting with 2.0.7, an open window comes to the front once on its original display and leaves keyboard focus where it was. Minimized and tray windows stay that way. Double-click the tray icon to reopen the window or right-click it to exit.
 - Versions 2.0.5, 2.0.6 and 2.0.7 can upgrade directly. Older installations may first apply a cached update or ask you to restart. If there is no updater, use the MSI. League Forge users can update the standalone app from Apps. If you used the old Pengu plugin, install the standalone app separately and disable duplicate labels.
 - After an update, only the current and previous versions stay on your PC. Older program files are deleted. Settings, authorizations and cached match history are kept.
@@ -190,7 +214,7 @@ For **damage** on a five-player team, dealing 20% of your team’s damage to cha
 
 - **Add builds to the game shop** changes the item set list in your League account, and only the one set named Hex Herald. The backup of your list stays on this PC and has no account number in it.
 - Windows encrypts the local profile cache, favorites and personal records separately for each account. Exporting anonymous diagnostics creates a local file. You decide whether to share it. It includes the state of your last three reports, without account names, match IDs or tokens.
-- Hex Herald uses the local League client and Riot match history services. Text recognition runs locally. Screenshots are not uploaded. Settings live in `%LOCALAPPDATA%\LobbyBuddy-Rust`. A [resg.top](https://resg.top/) statistics snapshot is bundled. Refresh stats separately from app updates in **Data and diagnostics**.
+- Hex Herald uses the local League client and Riot match history services. Text recognition runs locally. Screenshots are not uploaded. The review card is also read and shown only on this PC. Settings live in `%LOCALAPPDATA%\LobbyBuddy-Rust`. A [resg.top](https://resg.top/) statistics snapshot is bundled. Refresh stats separately from app updates in **Data and diagnostics**.
 - **The shared leaderboard is off by default.** **My rating** and your own ranks work without it and upload nothing. After you agree, Hex Herald sends your eligible customs of the last 90 days and later ones over HTTPS: start time to the minute, length, and for all ten players the game name, side, champion, result, kills, assists and damage. The game name, without the tag, and the totals are public.
 - The organizer also receives your current rating and your rating before each custom game. Account and match numbers are sent only as codes made with the leaderboard's own key. Tags, chat, screenshots and sign-in data are not sent. Matched games stay out of the ranking. They are only used for the guessing game, and you can turn that off. The data is stored with Cloudflare: games for 90 days, ratings for 60 days, backups for up to 30 more. Deleting removes your ratings, games only you sent and your name from the ranking. Copies others have saved cannot be taken back.
 - **The guessing game sends names before the game starts.** It is on by default once you are on the leaderboard. When champion select begins, Hex Herald sends game names, without the tag, and sides: all ten in a custom game, only you and your teammates in a matched one. The champions and SIDO+ ratings of all ten follow when the game starts, and the results when it ends. Once the game has started, Discord and League friends with this app can see them. The names of the five opponents in a matched game are not sent. If others hide their name in League, neither their name nor their rating is sent. Yours is sent even then, so that friends can recognize you.
@@ -210,7 +234,7 @@ From 2.2.10 on, data for Tuoz1 goes only to the encrypted address `https://api.t
 3. **The switch** stops submissions and stays off after a restart. The link is kept. Turn it on again on the same account to continue. The other bot is not affected.
 4. **Unlink** asks for confirmation before removing the selected local binding. If your token expires, unlink it and enter a valid replacement. Use the bot's own controls to revoke access on the server.
 
-![Both report bots with their own switches, the game start status, and the submission times and retries of the last matches](docs/images/hex-herald-2.2.12-reports-en.png)
+![Both report bots with their own switches, the game start status, and the submission times and retries of the last matches](docs/images/hex-herald-2.3.0-reports-en.png)
 
 The example uses simulated data. For the last three matches, the clock starts when Hex Herald detects the end of the game. The first send and reply times show where the wait happened. **Handed to the bot** means the bot received the report. Only **The bot confirmed the broadcast** means that it reported playback. A match that was not taken shows the reason.
 
