@@ -1,14 +1,14 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.4.4](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.4)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.4.5](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.5)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. After the game, see everybody's score and the MVP right in the League client. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.4.4](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.4/HexHerald-2.4.4-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.4.5](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.5/HexHerald-2.4.5-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## What changed in 2.4.4
+## What changed in 2.4.5
 
-Jinx, Lux, Ahri and Thresh now match the other five chibi icons. Select the portrait in the upper left to change the window, taskbar and tray icons together. Small icons show the face. Larger ones show the champion holding three augment cards.
+Hex Herald now checks update.hexherald.com for signed updates and downloads each patch from download.hexherald.com. If the first check times out, DNS fails or the server returns a 5xx error, the app tries GitHub. A withdrawn update or an invalid signature stops the update. Your existing update preferences stay in place.
 
 ## Language and match reports
 
@@ -227,7 +227,7 @@ For **damage** on a five-player team, dealing 20% of your team’s damage to cha
 - Versions 2.0.5, 2.0.6 and 2.0.7 can upgrade directly. Older installations may first apply a cached update or ask you to restart. If there is no updater, use the MSI. League Forge users can update the standalone app from Apps. If you used the old Pengu plugin, install the standalone app separately and disable duplicate labels.
 - After an update, only the current and previous versions stay on your PC. Older program files are deleted. Settings, authorizations and cached match history are kept.
 - From 2.2.7 on, a new version that fails to start three times in a row is replaced by the last one that worked. Hex Herald tells you and skips the failed version until a newer one is out.
-- The updater checks an Ed25519 signature and SHA-256 hashes. The EXE and MSI do not yet have Windows publisher signatures, so Windows may show an unknown publisher warning. Download from this repository's releases.
+- The updater checks an Ed25519 signature and SHA-256 hashes. The EXE and MSI do not yet have Windows publisher signatures, so Windows may show an unknown publisher warning. Download from [hexherald.com](https://hexherald.com/) or this repository’s releases.
 
 ## Data and privacy
 

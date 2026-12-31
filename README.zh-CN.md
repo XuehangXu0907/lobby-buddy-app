@@ -1,14 +1,14 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.4.4 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.4)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.4.5 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.5)
 
 在 League 组队房间的顶栏查战绩、邀请玩家，在自定义房间预览分队、提醒换边。进游戏后，海克斯卡片上方会显示推荐，打开商店还能查看当前英雄的出装建议。打完一局，客户端里直接列出每个人的评分和 MVP。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.4.4 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.4/HexHerald-2.4.4-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.4.5 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.5/HexHerald-2.4.5-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## 2.4.4 更新
+## 2.4.5 更新
 
-金克丝、拉克丝、阿狸和锤石也拿起了三张海克斯卡。点左上角头像即可切换九款 Q 版图标，窗口、任务栏和托盘图标会一起更换。小图标只显示头像，方便辨认。
+助手优先从 update.hexherald.com 获取签名清单，从 download.hexherald.com 下载对应的补丁。仅当首次检查遇到域名解析失败、超时或服务器 5xx 错误时，才会尝试 GitHub。补丁已撤回或签名无效时会停止更新。原有自动更新设置保持不变。
 
 ## 语言与战报
 
@@ -231,7 +231,7 @@ SIDO+ 使用近 60 天内最多 200 场有效海克斯大乱斗匹配中的完�
 - 更新成功后只保留当前版本和上一个版本，更早的程序文件会自动删除。设置、授权和战绩缓存不受影响。
 - 从 2.2.7 起，如果新版连续 3 次启动都没能正常运行，助手会换回上一个能用的版本并提示，之后跳过出问题的版本，等更新的版本再升级。
 - 2.0.5、2.0.6 和 2.0.7 可直接升级。更早版本可能先应用已缓存的版本，或提示退出重开。没有更新入口时可直接安装 MSI。League Forge 用户可从「应用」更新独立版。旧版 Pengu 插件需要另装独立版，请关闭重复显示的选项。
-- 自动更新校验 Ed25519 签名和 SHA-256。MSI 和 EXE 尚未使用 Windows 发布者证书签名，系统可能提示发布者未知。请从本仓库的正式发布页下载。
+- 自动更新校验 Ed25519 签名和 SHA-256。MSI 和 EXE 尚未使用 Windows 发布者证书签名，系统可能提示发布者未知。请从[官网](https://hexherald.com/)或本仓库的正式发布页下载。
 
 ## 数据与隐私
 
