@@ -1,24 +1,33 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.4.2](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.2)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.4.3](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.3)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. After the game, see everybody's score and the MVP right in the League client. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.4.2](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.2/HexHerald-2.4.2-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.4.3](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.3/HexHerald-2.4.3-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## What changed in 2.4.2
+## What changed in 2.4.3
 
-**Pick a champion theme.** Select the portrait in the upper left and choose Ashe, Teemo, Yasuo, Lucian or Tahm Kench. The home banner, colors and Windows icons change together. Hex Herald remembers your choice.
+**Change language** with the globe in the upper left. Each option uses its own name. Choose 简体中文, 繁體中文, English or 한국어. Team chat and text recognition keep their language settings.
 
-![The Teemo theme showing the home page, recent results and quick settings](docs/images/hex-herald-2.4.2-themes-en.png)
+**Open My report on the home page.** See your record today, your win streak and your highest score. Select one of the last ten champion portraits to revisit a game.
 
-The screenshot uses sample matches. Your theme only changes how the app looks. Augment grades and item suggestions still follow the champion you play.
+![Home with the Ahri theme, today's results and ten recent games](docs/images/hex-herald-2.4.3-home-en.png)
 
-The window and system tray use a small portrait. Larger icons show the champion holding three augment cards. The EXE file keeps its Ashe icon. Pinned shortcuts may also keep their previous icon.
+- Sort **Champions** by score, win rate or games played. **Partners** shows who you often play with and against. It counts players you met at least twice in recent reviews.
+- Select the star on a match to save it or add a note. Search **Highlights** by champion or note. Your notes stay on this PC.
+- **Year in review** shows your active days, time played, most played champions and best match. It counts games verified on this PC. A dash marks a month with no records.
+- Preview nine themes from the portrait in the upper left. Jinx, Lux, Ahri and Thresh join the original five. You can adjust the background opacity or choose a random theme at launch. The window, taskbar and tray icons follow your choice.
+
+These screenshots use sample games. Theme choices do not affect in-game recommendations.
 
 ## Review a match
 
-Open **Match review** in the left column to revisit up to 20 recent ARAM Mayhem games, including custom 5v5s. All ten players are at the left. The details of the selected one are at the right, starting with you. Each player is still compared only with their own teammates.
+Open **Match review** and search by champion, player or date. The list covers the latest 20 eligible ARAM Mayhem games, including custom 5v5s. Select a player to see their contribution and honors within their team.
+
+![Review with the recent match list, a personal comparison and an augment recap](docs/images/hex-herald-2.4.3-review-en.png)
+
+**Compare & picks** shows how you did compared with earlier games on the same champion. The recap shows confirmed picks and any offers and rerolls the app observed. Grades and synergies use the current guide. Select **Items & stats** to see the build for the same game.
 
 The details show how much **Personal**, **Teamwork** and **Pressure** contributed. Hover over a stat to see its weight and impact on the score.
 

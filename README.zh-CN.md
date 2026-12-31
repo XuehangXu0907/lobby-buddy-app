@@ -1,24 +1,33 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.4.2 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.2)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.4.3 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.3)
 
 在 League 组队房间的顶栏查战绩、邀请玩家，在自定义房间预览分队、提醒换边。进游戏后，海克斯卡片上方会显示推荐，打开商店还能查看当前英雄的出装建议。打完一局，客户端里直接列出每个人的评分和 MVP。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.4.2 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.2/HexHerald-2.4.2-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.4.3 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.3/HexHerald-2.4.3-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## 2.4.2 更新
+## 2.4.3 更新
 
-**点左上角头像，切换英雄主题。** 艾希、提莫、亚索、卢锡安和塔姆各有一套首页背景、横幅和配色。助手会记住你的选择，下次打开时继续使用。
+**切换语言**　点左上角的地球图标，直接选简体中文、繁體中文、English 或 한국어。队伍聊天和文字识别语言保持原样。
 
-![提莫主题的首页、上局战绩和常用设置](docs/images/hex-herald-2.4.2-themes-zh.png)
+**在首页打开「个人战报」**，查看今天的胜负、连胜和最高分。点最近十局的英雄头像，直接回看对应的比赛。
 
-图中使用模拟战绩。主题只改变外观，海克斯和出装依然按你这局玩的英雄推荐。
+![阿狸主题的首页、今日战报和最近十局](docs/images/hex-herald-2.4.3-home-zh.png)
 
-窗口、任务栏和托盘图标会一起换。小图标显示头像，大图标保留手里的三张海克斯卡。文件夹里的 EXE 仍显示艾希，已固定的快捷方式可能沿用原图标。
+- 在「英雄排行」按均分、胜率或场次排序。「好友默契」会列出近期复盘中至少同场两次的队友和对手。
+- 点对局旁的星标收藏或写备注。在「精彩收藏」里可以按英雄或备注搜索。备注只保存在本机。
+- 「年度报告」会列出活跃天数、对局时长、常用英雄和最佳对局。只统计本机已核实的记录，横线表示当月没有记录。
+- 点左上角头像可预览九款主题，这次新增金克丝、拉克丝、阿狸和锤石。你可以调整背景透明度，或在每次启动时随机选择主题。窗口、任务栏和托盘图标跟随主题切换。
+
+截图使用模拟对局。主题只改变外观，海克斯和出装依然按当局英雄推荐。
 
 ## 看一局里谁贡献了什么
 
-点左边的 **对局复盘**，可翻看最近 20 场符合条件的海克斯大乱斗匹配和自定义内战。左边列出双方十个人，右边是选中的那个人的明细，先显示你自己。每名玩家仍只和本队队友比较。
+打开 **对局复盘**，按英雄、玩家或日期搜索最近 20 场符合条件的海克斯大乱斗匹配和自定义内战。点一名玩家就能看他在本队的贡献和荣誉。
+
+![近期对局列表、同英雄历史对比和海克斯选择回顾](docs/images/hex-herald-2.4.3-review-zh.png)
+
+点「对比与选卡」，查看自己用同一英雄时的历史表现。海克斯回顾会显示已确认的选择，以及助手当时记录的候选和刷新。评级和联动按当前图鉴计算。点「出装与战绩」查看同一场的装备。
 
 明细写着**个人、协作、施压**各贡献了多少分。鼠标移到具体数据上，还能看到它的权重和对总分的影响。
 
