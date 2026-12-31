@@ -1,14 +1,14 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.4.5 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.5)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.4.6 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.6)
 
 在 League 组队房间的顶栏查战绩、邀请玩家，在自定义房间预览分队、提醒换边。进游戏后，海克斯卡片上方会显示推荐，打开商店还能查看当前英雄的出装建议。打完一局，客户端里直接列出每个人的评分和 MVP。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.4.5 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.5/HexHerald-2.4.5-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.4.6 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.6/HexHerald-2.4.6-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## 2.4.5 更新
+## 2.4.6 更新
 
-助手优先从 update.hexherald.com 获取签名清单，从 download.hexherald.com 下载对应的补丁。仅当首次检查遇到域名解析失败、超时或服务器 5xx 错误时，才会尝试 GitHub。补丁已撤回或签名无效时会停止更新。原有自动更新设置保持不变。
+「对局复盘」现在可以在独立窗口里查看最近 20 场比赛。按 Ctrl+F 搜英雄、玩家或日期，也可以按胜负和模式筛选，再点选双方玩家查看评分。海克斯三选一的推荐标签改用 Direct2D 和 DirectWrite 绘制，评分和识别规则不变。
 
 ## 语言与战报
 

@@ -1,14 +1,14 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.4.5](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.5)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.4.6](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.6)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. After the game, see everybody's score and the MVP right in the League client. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.4.5](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.5/HexHerald-2.4.5-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.4.6](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.6/HexHerald-2.4.6-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## What changed in 2.4.5
+## What changed in 2.4.6
 
-Hex Herald now checks update.hexherald.com for signed updates and downloads each patch from download.hexherald.com. If the first check times out, DNS fails or the server returns a 5xx error, the app tries GitHub. A withdrawn update or an invalid signature stops the update. Your existing update preferences stay in place.
+Open Match Review in its own window to search your last 20 games by champion, player or date. Filter by result or queue, then select a player to see their score. In ARAM Mayhem, Hex Herald now draws the three augment recommendations with Direct2D and DirectWrite. The scoring and recognition rules stay the same.
 
 ## Language and match reports
 
