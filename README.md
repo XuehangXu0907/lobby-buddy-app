@@ -1,34 +1,26 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.4.0](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.0)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.4.1](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.1)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. After the game, see everybody's score and the MVP right in the League client. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.4.0](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.0/HexHerald-2.4.0-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.4.1](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.1/HexHerald-2.4.1-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## What changed in 2.4.0
+## What changed in 2.4.1
 
-**One click joins the customs leaderboard and the match reports.** Choose **Join leaderboard and reports**, agree once and confirm with Discord on the page that opens in your browser. There is no code to copy. [Customs leaderboard and match reports](#customs-leaderboard-and-match-reports) has the steps.
+**The customs leaderboard and the Discord reports share one page.** Joining, the switches, the pairing code and leaving are all under **Customs leaderboard**. Settings keep one line that leads there. **Post a report of every game in Discord** and **Count my custom games for the leaderboard** are two switches, and one does not change the other. Leaving ends both. If they are on already, there is nothing to do.
 
-![The leaderboard of 2.4.0. The title says which server it belongs to, and every player has points, MVPs and pentakills](docs/images/hex-herald-2.4.0-board-en.png)
+![The leaderboard and report settings of 2.4.1. The switch of the reports with the last games at the top, the switch of the leaderboard and the way out below](docs/images/hex-herald-2.4.1-reports-en.png)
 
 The picture uses simulated data.
 
-**Every Discord server has a leaderboard of its own.** Your custom games count for the server you are in. If you are in more than one, you choose, and you can change it later.
+**You can have the reports alone.** Choose **Join leaderboard and reports**, and on the page where you agree, press **Reports only**. That connects Discord without the leaderboard.
 
-**Points, MVPs and pentakills are on the leaderboard.** A win gives 60 points, an MVP 30 and a pentakill 50. Places still follow the win rate. After a game, an open leaderboard updates by itself.
+**Champions show their win rate again.** Portraits and cards in champion select, the guide and the home page have it back. 2.4.0 had changed the champions to tiers as well, and that went too far. Augments still show a tier only, because Riot does not allow other software to show win rates for them.
 
-**Augments and champions show a tier instead of a win rate.** Riot does not allow other software to show win rates for augments, and the champions changed with them. Portraits and cards in champion select, the guide and the home page use tiers from SSS to ZZZ. Your own win rate and the ones on the customs leaderboard stay.
+**A new icon.** It is Ashe with a silver, a prismatic and a gold augment. The title bar and the tray are too small for that and show her head. If you used the installer, the desktop and the Start menu keep the old icon until you run the new installer once.
 
-**One press for the recommended settings.** A new line at the top right of the home page, **Recommended settings**, says what it would turn on. **Turn all on** does it at once, and you can undo it until your next game starts. A new installation offers it on the welcome page.
-
-**The public web page only names people who joined.** The leaderboard inside the server and in the app stays complete.
-
-**Members do not have to join again.** If you have not connected Discord yet, one line on the page offers **Connect Discord**.
-
-**An update no longer closes both versions.** If you are dragging the old window or have a menu open when the new version is ready, it waits until you let go.
-
-**Recordings can get the labels back.** Recording software only captures the game itself, so the labels of Hex Herald are missing. A recorder can now ask for them. Hex Herald then saves them as pictures with their place and time, to lay them over the video later. The recorder has to support this, and OBS does not do it by itself.
+**From 2.4.0.** One step joins the leaderboard and the reports, every Discord server has a leaderboard of its own, and it has points, MVPs and pentakills. See [Customs leaderboard and match reports](#customs-leaderboard-and-match-reports). One press on the home page turns on the recommended settings. A recorder can ask Hex Herald to save its labels as pictures with their place and time, to lay them over the video later. The recorder has to support this, and OBS does not do it by itself.
 
 **Since 2.2.19, the two sides are called Team 1 and Team 2.** League uses the same numbers for the two columns of a custom lobby. Team 1 is the left one. The team list in the lobby chat uses these names as well.
 
@@ -67,17 +59,18 @@ Select **Customs leaderboard** in the left column to see places, wins, win rate,
 2. Your browser opens. Confirm there with Discord. If you are in several servers, the page asks which one counts.
 3. A few seconds later, the app shows the server it is connected to.
 
-If the browser does not open, go to **Settings → Discord match reports** and choose **Browser does not open? Use a pairing code**. Then use `/join` in Discord and press **Use a pairing code** to get one. Until Discord is connected, your custom games count for no leaderboard. **Connect Discord** on the same page picks up where you left off.
+If the browser does not open, choose **Use a pairing code** on the same page. Then use `/join` in Discord and press **Use a pairing code** there to get one. Until Discord is connected, your custom games count for no leaderboard. **Connect Discord** on the same page picks up where you left off.
 
 **Hex Herald introduces it once after an update.** The first time you open the app after the update, the window below appears when you are idle and leads you through joining. Choose **Not now** and it does not come back. You can still join from **Customs leaderboard** in the left column. Members and people who left do not see it. After a new installation, the setup guide comes first and the introduction at the next start.
 
-![The window that introduces the leaderboard and the reports. Next shows who can see what](docs/images/hex-herald-2.4.0-join-en.png)
+![The window that introduces the leaderboard and the reports. Next shows who can see what](docs/images/hex-herald-2.4.1-join-en.png)
 
 - **Which server counts.** Your custom games count for one server: the one you choose, or else the one you joined first. To change it, use `/standings` in the other Discord server and press **Count them here**. If you joined before 2.4.0, you stay on the same leaderboard.
 - **Who can see you.** People in the server see the game names and results of all ten players, also of players without Hex Herald. Every leaderboard also has a public web page. Its address is under the leaderboard in Discord, and it only shows people who joined, until they leave. Tell the people you play with before you join.
 - **Points.** A win gives 60, an MVP 30 and a pentakill 50. They do not change the places. MVPs and pentakills only count in games with a report.
 - Your current rating and your rating before each custom game go only to the organizer, who uses them to check how accurate the ratings are. The guessing game shows your current rating.
-- Pause, leave or delete at any time under **Leaderboard settings**. The organizer can hide a player or remove a member. The reports have their own switch under **Settings → Discord match reports**.
+- **Two switches and one way out.** Under **Leaderboard and report settings**, **Post a report of every game in Discord** and **Count my custom games for the leaderboard** work on their own. Leave there, or leave and delete. Both also stop the reports in Discord. The organizer can hide a player or remove a member.
+- **Reports only.** Press **Reports only** on the page where you agree to stay off the leaderboard. **Join the leaderboard** adds it later.
 - One member in a game is enough to count it, so the ranking relies on trust. Do not use it for prizes.
 
 ### Guessing game
@@ -107,7 +100,7 @@ The picture uses simulated data.
 4. Look at **Still to set up** at the top right of the home page. Gold entries are needed: text recognition, the League overlay and the window mode of the game. Only what is missing appears, one press turns it on, and the number beside **Settings** counts what is left. **Optional** has the recommended settings, the leaderboard with the reports, and Start with Windows. Choose **Hide** if you do not want them.
 5. The line **Recommended settings** says what it would turn on. After a new installation that is auto-accept, a flashing taskbar when a match is found, player scores with team averages, switching sides by the team split in chat, and builds in the game shop. **Turn all on** does it at once. If text recognition is missing, it is installed as well and Windows asks once. Nothing is turned off, and the places and languages you chose stay as they are. You can undo it on the same line until your next game starts.
 
-![The home page on the first visit. The top right lists what is still to set up](docs/images/hex-herald-2.4.0-first-en.png)
+![The home page on the first visit. The top right lists what is still to set up](docs/images/hex-herald-2.4.1-first-en.png)
 
 The picture uses simulated data.
 
@@ -121,7 +114,7 @@ The column at the left lists nine groups below **Settings**: General, Lobby and 
 
 The 13 most common switches are also on the home page under **Quick settings**, and the current stage of your game lights up. The app language, the startup options and automatic updates are under **General**.
 
-![The settings page. Optional steps at the top, and below them every switch in groups](docs/images/hex-herald-2.4.0-settings-en.png)
+![The settings page. Optional steps at the top, and below them every switch in groups](docs/images/hex-herald-2.4.1-settings-en.png)
 
 - **Start with Windows** launches Hex Herald when you sign in to your Windows account.
 - **Start in the system tray** hides the window on launch. Double-click the tray icon or open Hex Herald again to bring it back. **Close to tray** controls what happens when you close the window.
@@ -158,7 +151,7 @@ The guide includes 240 local descriptions. For example, Clown College lists its 
 
 **New in 2.0.19** · Open the ARAM Mayhem shop with an empty inventory in the first 90 seconds to compare three starter bundles. After your first purchase, the same slim strip shows three four-item builds followed by three boot choices on the right. Teal checks track what you own, including sales and undos. Closing the shop hides the strip. You make all purchases.
 
-Hex Herald ranks builds by win rate and sample size for your champion in the site-wide **top 10%** group on [ResG](https://www.resg.top/). The strip shows game counts only. Each set appears once in its highest-ranked purchase order. Starters and four-item builds require at least 30 games. When fewer than three boots meet that threshold, gray counts mark smaller samples. This filter leaves champion tiers, augment recommendations and SIDO ratings unchanged.
+Hex Herald ranks builds by win rate and sample size for your champion in the site-wide **top 10%** group on [ResG](https://www.resg.top/). The strip shows game counts only. Each set appears once in its highest-ranked purchase order. Starters and four-item builds require at least 30 games. When fewer than three boots meet that threshold, gray counts mark smaller samples. This filter leaves champion win rates, augment recommendations and SIDO ratings unchanged.
 
 **Builds for your augments** gives extra weight to recorded sets that fit your chosen augments, inventory and the visible enemy lineup. Teal outlines mark matching items. With Steel Your Heart, look for Heartsteel. Back to Basics lowers the priority of unpurchased items that rely on your ultimate. Counts still describe the original paths, pooled across augments. You can switch build and reroll tips separately in **Settings → In game**.
 
@@ -181,7 +174,7 @@ Hex Herald ranks builds by win rate and sample size for your champion in the sit
 | Lobby and queue | Enter `Name#Tag` on the party toolbar and press Enter or click **Look up**. Click **Invite** to send an invitation once the player and room are verified, even while stats are loading. The app's home page lists the recent win rate, KDA, number of games and rating of your party at the top. The stats sit just above each player’s crest, with win rate on the left, rating in the center and KDA on the right. |
 | Custom lobby | **Split Teams** and **Send reminder** sit side by side. Preview or save a lineup, then choose **Confirm & send** to post it to chat. Once both teams are posted, the app and toolbar share a 20-second cooldown. You can still switch sides. Reminders have a separate 5-second cooldown and name only teammates who still need to move. |
 | Player stats in custom lobbies | Scores, KDA and roles line up across both teams. Names that wrap to a second line are read together. A name in two scripts shows once enough of it is recognized. Ambiguous matches stay blank. |
-| Champion select | Compare ally stats, champion tiers and bench options. Click a recognized bench portrait to request one swap. League decides if it succeeds, and handles the bench itself until you have your champion. A click that did not work says so below the portrait. |
+| Champion select | Compare ally stats, champion win rates and bench options. Click a recognized bench portrait to request one swap. League decides if it succeeds, and handles the bench itself until you have your champion. A click that did not work says so below the portrait. |
 | Loading screen | Each card is matched to a verified public player on either team. The first results show the match count, win rate and KDA. Scores and tiers appear when the full history arrives. Unverified cards keep their original titles. Labels disappear on entering the map. |
 | Player lookup | Press Ctrl+K in the app or use the Riot ID field in a regular League lobby. Enter only looks up the player. Edit the ID to clear the previous result. Open the eight-axis chart in search, lobby hover cards or teammate details. |
 
@@ -197,11 +190,11 @@ Hover over a player’s name or stats for details. When you have played together
 
 ![Party banner statistics with and without a shared match history](docs/images/hex-herald-2.1.7-party-en.png)
 
-**Hex Herald** reads card titles together to catch short names such as VI. If League confirms the full pool, Hex Herald can fill a single missing name by matching the other cards. On very narrow windows, hover for pick rate.
+**Hex Herald** reads card titles together to catch short names such as VI. If League confirms the full pool, Hex Herald can fill a single missing name by matching the other cards. On very narrow windows, win rate stays visible and pick rate appears when you hover.
 
 **Loading cards in 2.0.20**　Hex Herald checks skin artwork, profile icons and summoner spells locally before reading names. This helps with Korean, Vietnamese, long names and mixed scripts. Verified cards can load their stats while other cards retry. Players with hidden or duplicate names or conflicting information keep the original title.
 
-**Champion select** uses the champion IDs from League to look up tiers. All champions of the patch are ranked together, from SSS at the top to ZZZ at the bottom. Ally and bench labels appear without hovering and stay in place when another player swaps. Hex Herald checks portrait positions and reads card or teammate names only where needed. With the app set to Simplified Chinese and League set to Chinese (Malaysia), the app uses the local names and titles of all 173 champions.
+**Champion select** uses the champion IDs from League to look up win rates. Ally and bench labels appear without hovering and stay in place when another player swaps. Hex Herald checks portrait positions and reads card or teammate names only where needed. With the app set to Simplified Chinese and League set to Chinese (Malaysia), the app uses the local names and titles of all 173 champions.
 
 <a id="sido-plus"></a>
 
@@ -242,18 +235,18 @@ For **damage** on a five-player team, dealing 20% of your team’s damage to cha
 
 ## Link Discord reports once
 
-**From 2.2.12 on, Hex Herald and Tuoz1 can both be on.** Each bot has its own row and switch in Settings, and each gets every match. If one cannot be reached or its token expires, the other goes on. If both bots are in the same Discord server, each match is announced twice. Turn one off if you want to hear only the other.
+**From 2.2.12 on, Hex Herald and Tuoz1 can both be on.** The switch of Hex Herald is on the leaderboard page and the one of Tuoz1 in Settings, and each gets every match. If one cannot be reached or its token expires, the other goes on. If both bots are in the same Discord server, each match is announced twice. Turn one off if you want to hear only the other.
 
 **Game start and post-match reports share one Tuoz1 switch.** If your link is active, you do not need to enter the token again. Hex Herald checks your account, current match and team before sending the start notification. Tuoz1 decides whether to open predictions. You can see its reply in Settings. Turning Tuoz1 off stops both notifications.
 
 From 2.2.10 on, data for Tuoz1 goes only to the encrypted address `https://api.tuoz1bot.com`. If it cannot be reached, Hex Herald waits and never falls back to plain HTTP. Existing links keep working without a new verification.
 
-1. Sign in to League and open **Settings → Discord match reports**. **Hex Herald**: choose **Connect Discord**, read what is sent, choose **Agree and connect** and confirm with Discord in your browser. If you connected while joining the leaderboard, there is nothing left to do. If the browser does not open, choose **Browser does not open? Use a pairing code** and use `/join` in Discord to get one. **Tuoz1**: choose **Link bot**, check what will be sent, paste the plugin token and choose **Verify and enable**.
+1. **Hex Herald**: sign in to League, select **Customs leaderboard** in the left column and choose **Join leaderboard and reports**. [Customs leaderboard and match reports](#customs-leaderboard-and-match-reports) has the steps. **Tuoz1**: open **Settings → Discord match reports**, choose **Link bot**, check what will be sent, paste the plugin token and choose **Verify and enable**.
 2. Windows encrypts the token on this PC for the current user. Quitting, restarting Windows and updating the app preserve your choice. Reports are tied to the original League account.
 3. **The switch** stops submissions and stays off after a restart. The link is kept. Turn it on again on the same account to continue. The other bot is not affected.
-4. **Unlink** asks for confirmation before removing the selected local binding. If your token expires, unlink it and enter a valid replacement. Use the bot's own controls to revoke access on the server.
+4. **Unlink** asks for confirmation before removing the selected local binding. For members of the leaderboard, the link of Hex Herald goes away when they leave it, without a button of its own. If your token expires, unlink it and enter a valid replacement. Use the bot's own controls to revoke access on the server.
 
-![Both report bots with their own switches, the game start status, and the submission times and retries of the last matches](docs/images/hex-herald-2.4.0-reports-en.png)
+![Discord match reports in Settings. One line for Hex Herald, and below it Tuoz1 with the game start status and the submission times and retries of the last matches](docs/images/hex-herald-2.4.1-tuoz1-en.png)
 
 The example uses simulated data. For the last three matches, the clock starts when Hex Herald detects the end of the game. The first send and reply times show where the wait happened. **Handed to the bot** means the bot received the report. Only **The bot confirmed the broadcast** means that it reported playback. A match that was not taken shows the reason.
 
