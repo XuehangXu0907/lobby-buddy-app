@@ -1,23 +1,27 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.4.3 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.3)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.4.4 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.4)
 
 在 League 组队房间的顶栏查战绩、邀请玩家，在自定义房间预览分队、提醒换边。进游戏后，海克斯卡片上方会显示推荐，打开商店还能查看当前英雄的出装建议。打完一局，客户端里直接列出每个人的评分和 MVP。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.4.3 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.3/HexHerald-2.4.3-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.4.4 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.4/HexHerald-2.4.4-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## 2.4.3 更新
+## 2.4.4 更新
+
+金克丝、拉克丝、阿狸和锤石也拿起了三张海克斯卡。点左上角头像即可切换九款 Q 版图标，窗口、任务栏和托盘图标会一起更换。小图标只显示头像，方便辨认。
+
+## 语言与战报
 
 **切换语言**　点左上角的地球图标，直接选简体中文、繁體中文、English 或 한국어。队伍聊天和文字识别语言保持原样。
 
 **在首页打开「个人战报」**，查看今天的胜负、连胜和最高分。点最近十局的英雄头像，直接回看对应的比赛。
 
-![阿狸主题的首页、今日战报和最近十局](docs/images/hex-herald-2.4.3-home-zh.png)
+![阿狸主题的首页、今日战报和最近十局](docs/images/hex-herald-2.4.4-home-zh.png)
 
 - 在「英雄排行」按均分、胜率或场次排序。「好友默契」会列出近期复盘中至少同场两次的队友和对手。
 - 点对局旁的星标收藏或写备注。在「精彩收藏」里可以按英雄或备注搜索。备注只保存在本机。
 - 「年度报告」会列出活跃天数、对局时长、常用英雄和最佳对局。只统计本机已核实的记录，横线表示当月没有记录。
-- 点左上角头像可预览九款主题，这次新增金克丝、拉克丝、阿狸和锤石。你可以调整背景透明度，或在每次启动时随机选择主题。窗口、任务栏和托盘图标跟随主题切换。
+- 点左上角头像可预览九款主题。你可以调整背景透明度，或在每次启动时随机选择主题。窗口、任务栏和托盘图标跟随主题切换。
 
 截图使用模拟对局。主题只改变外观，海克斯和出装依然按当局英雄推荐。
 
@@ -25,7 +29,7 @@
 
 打开 **对局复盘**，按英雄、玩家或日期搜索最近 20 场符合条件的海克斯大乱斗匹配和自定义内战。点一名玩家就能看他在本队的贡献和荣誉。
 
-![近期对局列表、同英雄历史对比和海克斯选择回顾](docs/images/hex-herald-2.4.3-review-zh.png)
+![近期对局列表、同英雄历史对比和海克斯选择回顾](docs/images/hex-herald-2.4.4-review-zh.png)
 
 点「对比与选卡」，查看自己用同一英雄时的历史表现。海克斯回顾会显示已确认的选择，以及助手当时记录的候选和刷新。评级和联动按当前图鉴计算。点「出装与战绩」查看同一场的装备。
 
