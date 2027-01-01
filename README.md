@@ -1,14 +1,14 @@
 # Hex Herald · 海克斯传令官
 
-English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.4.6](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.6)
+English · [简体中文](README.zh-CN.md)　|　Windows 10 / 11 x64　|　[What's new in 2.4.7](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.7)
 
 Look up players and invite them from the League party toolbar. In custom lobbies, preview teams and remind players to switch sides. In ARAM Mayhem, compare augments above the cards and open the shop for item suggestions. After the game, see everybody's score and the MVP right in the League client. Hex Herald runs without Pengu Loader.
 
-**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.4.6](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.6/HexHerald-2.4.6-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[Download the latest EXE](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)** · [Windows installer 2.4.7](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.7/HexHerald-2.4.7-Setup-x64.msi) · [All releases](https://github.com/XuehangXu0907/lobby-buddy-app/releases) · [Report a bug](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## What changed in 2.4.6
+## What changed in 2.4.7
 
-Open Match Review in its own window to search your last 20 games by champion, player or date. Filter by result or queue, then select a player to see their score. In ARAM Mayhem, Hex Herald now draws the three augment recommendations with Direct2D and DirectWrite. The scoring and recognition rules stay the same.
+Hold Tab in ARAM Mayhem to see pre-match ratings beside champion portraits. Entries stay blank if the champion or rating cannot be confirmed. The main window, lobby toolbar and prediction cards now use a native interface. Hex Herald imports your encrypted match history and saves only changed records.
 
 ## Language and match reports
 
@@ -102,7 +102,7 @@ The picture uses simulated data.
 ## Get started
 
 1. Run `HexHerald.exe` directly, or use the MSI for Start menu and desktop shortcuts. Pick one download. `LobbyBuddy.exe` is the same file under the name League Forge looks for.
-2. Sign in to League and set the game to **Borderless** or **Windowed**. Hex Herald checks for Windows text recognition, WebView2 and the Visual C++ x64 runtime. If a component is missing, confirm the download. Windows may ask for administrator approval.
+2. Sign in to League and set the game to **Borderless** or **Windowed**. Hex Herald checks for Windows text recognition and the Visual C++ x64 runtime. If a component is missing, confirm the download. Windows may ask for administrator approval.
 3. On a first install or your first upgrade from Lobby Buddy, a three-step guide appears when you are idle. Preview the settings before saving, or choose **Turn all on** on the first page to start with the recommended ones. Reopen **Quick setup** at the top right of the settings page at any time.
 4. Look at **Still to set up** at the top right of the home page. Gold entries are needed: text recognition, the League overlay and the window mode of the game. Only what is missing appears, one press turns it on, and the number beside **Settings** counts what is left. **Optional** has the recommended settings, the leaderboard with the reports, and Start with Windows. Choose **Hide** if you do not want them.
 5. The line **Recommended settings** says what it would turn on. After a new installation that is auto-accept, a flashing taskbar when a match is found, player scores with team averages, switching sides by the team split in chat, and builds in the game shop. **Turn all on** does it at once. If text recognition is missing, it is installed as well and Windows asks once. Nothing is turned off, and the places and languages you chose stay as they are. You can undo it on the same line until your next game starts.

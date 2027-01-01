@@ -1,14 +1,14 @@
 # 海克斯传令官 · Hex Herald
 
-[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.4.6 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.6)
+[English](README.md) · 简体中文　|　Windows 10 / 11 x64　|　[2.4.7 更新记录](https://github.com/XuehangXu0907/lobby-buddy-app/releases/tag/v2.4.7)
 
 在 League 组队房间的顶栏查战绩、邀请玩家，在自定义房间预览分队、提醒换边。进游戏后，海克斯卡片上方会显示推荐，打开商店还能查看当前英雄的出装建议。打完一局，客户端里直接列出每个人的评分和 MVP。无需安装 Pengu Loader。
 
-**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.4.6 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.6/HexHerald-2.4.6-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
+**[下载最新版免安装程序](https://github.com/XuehangXu0907/lobby-buddy-app/releases/latest/download/HexHerald.exe)**　·　[下载 2.4.7 安装包](https://github.com/XuehangXu0907/lobby-buddy-app/releases/download/v2.4.7/HexHerald-2.4.7-Setup-x64.msi)　·　[全部版本](https://github.com/XuehangXu0907/lobby-buddy-app/releases)　·　[反馈问题](https://github.com/XuehangXu0907/lobby-buddy-app/issues)
 
-## 2.4.6 更新
+## 2.4.7 更新
 
-「对局复盘」现在可以在独立窗口里查看最近 20 场比赛。按 Ctrl+F 搜英雄、玩家或日期，也可以按胜负和模式筛选，再点选双方玩家查看评分。海克斯三选一的推荐标签改用 Direct2D 和 DirectWrite 绘制，评分和识别规则不变。
+在海克斯大乱斗中按住 Tab，可在计分板的英雄头像旁查看赛前评分。头像或评分无法确认时，该位置留空。主窗口、房间工具条和竞猜卡片已改用原生界面。个人战绩会从原有加密存档导入，之后只保存有变化的记录。
 
 ## 语言与战报
 
@@ -102,7 +102,7 @@
 ## 第一次使用
 
 1. 免安装版直接运行 `HexHerald.exe`。希望从开始菜单启动就选 MSI。两者任选一个即可，发布页的 `LobbyBuddy.exe` 是留给 League Forge 的同一份程序。
-2. 登录 League，把游戏设为**无边框**或**窗口**模式。助手会检查 Windows 文字识别语言、WebView2 和 Visual C++ x64。缺少组件时按提示确认下载，Windows 可能要求管理员批准。
+2. 登录 League，把游戏设为**无边框**或**窗口**模式。助手会检查 Windows 文字识别语言和 Visual C++ x64。缺少组件时按提示确认下载，Windows 可能要求管理员批准。
 3. 首次安装或从 Lobby Buddy 首次升级后，空闲时会显示三步教程。可以先预览，点「保存并完成」应用设置。不想一步步看，在第一页点「一键设置」，直接用推荐设置。以后从设置页右上角的「新手教程」重新打开。
 4. 看首页右上角的「还需要设置」。金色的是必须的：文字识别组件、League 界面显示、游戏窗口模式。没弄好的才会出现，点按钮就能开，左边「设置」旁的数字是还差几项。「可选」里是推荐设置、内战榜和战报、开机自启，不想要就点「不再提示」。
 5. 推荐设置那一行写着会打开哪几项。新装的助手是自动接受对局、匹配成功时闪烁任务栏、玩家评分与队伍均分、按聊天分队自动换边、推荐出装写入游戏商店。点「一键设置」一次全开，缺文字识别时也一起装，Windows 会问一次。它不关掉任何东西，自己选过的显示位置和语言都不变。下一局开始前可以在同一行撤销。
